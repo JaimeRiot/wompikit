@@ -1,0 +1,34 @@
+{
+  "name": "@wompikit/cli",
+  "version": "0.1.1",
+  "description": "Developer Experience CLI tool for Wompi Central America: diagnostics, local webhook receiver, and test event simulation",
+  "license": "MIT",
+  "author": "Jaime Flores <dev@wompikit.dev>",
+  "sideEffects": false,
+  "type": "module",
+  "bin": {
+    "wompikit": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@wompikit/core": "workspace:*",
+    "@wompikit/types": "workspace:*",
+    "@wompikit/webhooks": "workspace:*",
+    "commander": "^14.0.0",
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.2",
+    "vitest": "^5.0.1"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "@wompikit/dte",
+  "version": "0.1.1",
+  "description": "Electronic Invoicing (DTE) adapter for El Salvador Ministry of Finance (Hacienda) and WompiKit",
+  "sideEffects": false,
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup",
+    "clean": "rm -rf dist",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.9",
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.2",
+    "vitest": "^5.0.1"
+  }
+}

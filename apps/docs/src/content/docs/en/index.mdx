@@ -1,0 +1,82 @@
+---
+title: WompiKit — Community SDK for Wompi El Salvador
+description: TypeScript SDK, notification validation, CLI and UI components for integrating Wompi payments in El Salvador.
+template: splash
+hero:
+  tagline: "TypeScript tools for Wompi integrations: typed client, notification validation, CLI and UI components."
+  image:
+    file: ../../../assets/wompikit-hero.svg
+  actions:
+    - text: Quick start
+      link: /en/getting-started/quickstart/
+      icon: right-arrow
+      variant: primary
+    - text: View on GitHub
+      link: https://github.com/JaimeRiot/openpisv
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## What is included
+
+<CardGrid stagger>
+  <Card title="Typed client" icon="seti:typescript">
+    Types for the 48 HTTP calls of the Wompi El Salvador API and runtime validation with Zod in `@wompikit/core`.
+  </Card>
+  <Card title="Verified notifications" icon="shield">
+    HMAC-SHA256 signature validation with constant-time comparison and a 300-second tolerance window against replayed events.
+  </Card>
+  <Card title="Credential renewal" icon="setting">
+    A single token renewal in flight at a time to avoid `429` errors when several requests try to renew simultaneously.
+  </Card>
+  <Card title="Developer tools" icon="rocket">
+    CLI with `wompikit doctor`, `wompikit listen` and `wompikit test webhook`, plus project scaffolding with `create-wompikit`.
+  </Card>
+</CardGrid>
+
+## Main guides
+
+<CardGrid>
+  <LinkCard
+    title="CLI and create-wompikit"
+    description="Generate a project linked to the monorepo, diagnose your credentials and test signed webhooks locally."
+    href="/en/guides/cli/"
+  />
+  <LinkCard
+    title="React components"
+    description="WompiProvider, card form, 3D Secure, payment status and hooks from @wompikit/react."
+    href="/en/guides/react/"
+  />
+  <LinkCard
+    title="Checkout"
+    description="Checkout with cart, coupons, shipping, taxes and confirmation using @wompikit/checkout."
+    href="/en/guides/checkout/"
+  />
+  <LinkCard
+    title="Card tokenization"
+    description="How to create, list and delete tokens, use the React form and understand the limits of tokenization in Wompi."
+    href="/en/guides/tokenization/"
+  />
+  <LinkCard
+    title="Wompi SV API limitations"
+    description="What the API does not expose (refunds, disputes, settlements, sandbox, success-only notifications) and how to work with each limit."
+    href="/en/guides/limitations/"
+  />
+</CardGrid>
+
+## Quick install
+
+The packages are not published on npm yet. From the repository:
+
+```bash
+git clone https://github.com/JaimeRiot/openpisv.git
+cd openpisv
+pnpm install && pnpm build
+
+# Generate a project linked to the local packages
+node packages/create-wompikit/dist/index.js my-store --local
+```
+
+See [Installation](/en/getting-started/installation) for requirements and the commands once they are published.

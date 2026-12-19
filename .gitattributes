@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.ts text diff=typescript
+*.tsx text diff=typescript
+*.js text
+*.json text
+*.md text
+*.svg text
