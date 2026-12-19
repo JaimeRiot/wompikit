@@ -1,4 +1,5 @@
 ---
+
 title: Inicio Rápido
 description: Crea tu primer enlace de pago y recibe la notificación del cobro con WompiKit.
 ---
@@ -95,7 +96,7 @@ Wompi **solo envía webhooks de transacciones exitosas**: no recibirás notifica
 
 ## 4. Probar en Desarrollo
 
-Wompi no tiene un *sandbox*: el modo de prueba se activa por negocio en el panel de Wompi. Para saber si el negocio está en desarrollo usa `estaProductivo` de `business.get()` (`false` = modo desarrollo); **no** te fíes de `esReal`, que llegó `true` incluso en modo desarrollo (verificado contra el API real). Para simular un rechazo, envía el CVV `111` en un pago normal (no aplica a 3DS ni al cobro tokenizado).
+Wompi no tiene un _sandbox_: el modo de prueba se activa por negocio en el panel de Wompi. Para saber si el negocio está en desarrollo usa `estaProductivo` de `business.get()` (`false` = modo desarrollo); **no** te fíes de `esReal`, que llegó `true` incluso en modo desarrollo (verificado contra el API real). Para simular un rechazo, envía el CVV `111` en un pago normal (no aplica a 3DS ni al cobro tokenizado).
 
 Para probar tu endpoint de webhooks localmente, usa la CLI de WompiKit:
 

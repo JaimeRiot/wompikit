@@ -92,15 +92,15 @@ La documentación detallada de la API, sus restricciones y los flujos soportados
 
 ## Estado del proyecto
 
-| Área | Estado | Notas |
-| --- | --- | --- |
-| `@wompikit/core`, `@wompikit/types`, `@wompikit/webhooks` | Estable (`1.x`) | Cliente tipado, validación Zod, firma HMAC y protección contra repetición |
-| `@wompikit/react`, `@wompikit/checkout` | Estable (`1.x`) | Componentes accesibles y flujo de checkout con carrito, cupones y envío |
-| `@wompikit/cli`, `create-wompikit` | Activo (`0.1.x`) | Diagnóstico, receptor local de webhooks y generación de proyectos |
-| `@wompikit/billing`, `analytics`, `fraud-rules`, `dte`, `whatsapp` | Activo (`0.1.x`–`0.2.x`) | Módulos de operación con cobertura de pruebas propia |
-| `sdks/php`, `sdks/python` | Paridad parcial | Cubren enlaces de pago, transacciones y webhooks; el SDK TypeScript tiene la cobertura completa |
-| `apps/docs`, `apps/playground`, `apps/cloud` | Activo | Documentación bilingüe, entorno de prueba y panel de demostración |
-| `apps/api` | Beta privada | Backend multi-tenant con Hono, Drizzle y SQLite; no está conectado a `apps/cloud` |
+| Área                                                               | Estado                   | Notas                                                                                           |
+| ------------------------------------------------------------------ | ------------------------ | ----------------------------------------------------------------------------------------------- |
+| `@wompikit/core`, `@wompikit/types`, `@wompikit/webhooks`          | Estable (`1.x`)          | Cliente tipado, validación Zod, firma HMAC y protección contra repetición                       |
+| `@wompikit/react`, `@wompikit/checkout`                            | Estable (`1.x`)          | Componentes accesibles y flujo de checkout con carrito, cupones y envío                         |
+| `@wompikit/cli`, `create-wompikit`                                 | Activo (`0.1.x`)         | Diagnóstico, receptor local de webhooks y generación de proyectos                               |
+| `@wompikit/billing`, `analytics`, `fraud-rules`, `dte`, `whatsapp` | Activo (`0.1.x`–`0.2.x`) | Módulos de operación con cobertura de pruebas propia                                            |
+| `sdks/php`, `sdks/python`                                          | Paridad parcial          | Cubren enlaces de pago, transacciones y webhooks; el SDK TypeScript tiene la cobertura completa |
+| `apps/docs`, `apps/playground`, `apps/cloud`                       | Activo                   | Documentación bilingüe, entorno de prueba y panel de demostración                               |
+| `apps/api`                                                         | Beta privada             | Backend multi-tenant con Hono, Drizzle y SQLite; no está conectado a `apps/cloud`               |
 
 El estado de integración continua se refleja en el badge superior. Las verificaciones locales son `pnpm lint`, `pnpm typecheck`, `pnpm test` y `pnpm build`.
 
@@ -140,15 +140,15 @@ flowchart TB
 
 ### Capas y modularidad
 
-| Capa | Paquetes | Responsabilidad | Depende de |
-| --- | --- | --- | --- |
-| Fundación | `@wompikit/types` | Contratos TypeScript de la API y de los eventos | — |
-| Integración | `@wompikit/core`, `@wompikit/webhooks` | Cliente HTTP, OAuth2, reintentos, validación de firma y eventos | `types` |
-| Interfaz | `@wompikit/react`, `@wompikit/checkout` | Formulario de tarjeta, 3D Secure, estados de pago y checkout | `core`, `types` |
-| Operación | `@wompikit/billing`, `analytics`, `fraud-rules`, `dte`, `whatsapp` | Suscripciones, métricas, riesgo, documentos tributarios y notificaciones | `core`, `billing` o `types` según el módulo |
-| Herramientas | `@wompikit/cli`, `create-wompikit` | Diagnóstico, receptor de webhooks, pruebas firmadas y scaffolding | `core`, `webhooks`, `types` |
-| Aplicaciones | `apps/docs`, `apps/playground`, `apps/cloud`, `apps/api` | Documentación, entorno de prueba, demostración y backend gestionado | Paquetes del workspace |
-| SDKs alternativos | `sdks/php`, `sdks/python` | Implementaciones independientes para backends PHP y Python | Ninguna dependencia del workspace |
+| Capa              | Paquetes                                                           | Responsabilidad                                                          | Depende de                                  |
+| ----------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------- |
+| Fundación         | `@wompikit/types`                                                  | Contratos TypeScript de la API y de los eventos                          | —                                           |
+| Integración       | `@wompikit/core`, `@wompikit/webhooks`                             | Cliente HTTP, OAuth2, reintentos, validación de firma y eventos          | `types`                                     |
+| Interfaz          | `@wompikit/react`, `@wompikit/checkout`                            | Formulario de tarjeta, 3D Secure, estados de pago y checkout             | `core`, `types`                             |
+| Operación         | `@wompikit/billing`, `analytics`, `fraud-rules`, `dte`, `whatsapp` | Suscripciones, métricas, riesgo, documentos tributarios y notificaciones | `core`, `billing` o `types` según el módulo |
+| Herramientas      | `@wompikit/cli`, `create-wompikit`                                 | Diagnóstico, receptor de webhooks, pruebas firmadas y scaffolding        | `core`, `webhooks`, `types`                 |
+| Aplicaciones      | `apps/docs`, `apps/playground`, `apps/cloud`, `apps/api`           | Documentación, entorno de prueba, demostración y backend gestionado      | Paquetes del workspace                      |
+| SDKs alternativos | `sdks/php`, `sdks/python`                                          | Implementaciones independientes para backends PHP y Python               | Ninguna dependencia del workspace           |
 
 ### Principios de diseño
 
@@ -192,20 +192,20 @@ wompikit/
 
 Todas las librerías npm comparten los mismos requisitos: Node.js `^22.12.0`, `^24.0.0` o `>=26.0.0` y pnpm `11.25.0` (recomendado). Los paquetes aún no están publicados en npm: los comandos `pnpm add` de la tabla describen la instalación cuando salga el primer release. Hoy, desde el repositorio, usa `create-wompikit --local` o enlaza los paquetes con `link:` y `overrides` (consulta [Empieza aquí](#empieza-aquí) e [Instalación](apps/docs/src/content/docs/es/getting-started/installation.md)).
 
-| Paquete | Instalación | Uso principal |
-| --- | --- | --- |
-| `@wompikit/types` | `pnpm add @wompikit/types` | Tipos de la API, entradas, salidas y eventos |
-| `@wompikit/core` | `pnpm add @wompikit/core` | Cliente HTTP, OAuth2, reintentos y recursos de Wompi |
-| `@wompikit/webhooks` | `pnpm add @wompikit/webhooks` | Validación de firma, anti-repetición y parser de eventos |
-| `@wompikit/react` | `pnpm add @wompikit/react` | Formulario de tarjeta, 3D Secure y hooks de React |
-| `@wompikit/checkout` | `pnpm add @wompikit/checkout @wompikit/react` | Checkout completo con carrito, cupones y envío |
-| `@wompikit/billing` | `pnpm add @wompikit/billing` | Planes, suscripciones, facturas y reintentos |
-| `@wompikit/analytics` | `pnpm add @wompikit/analytics` | Métricas de ingresos, cohortes y conciliación |
-| `@wompikit/fraud-rules` | `pnpm add @wompikit/fraud-rules` | Evaluación de riesgo con reglas y listas |
-| `@wompikit/dte` | `pnpm add @wompikit/dte` | Construcción y validación de DTE de El Salvador |
-| `@wompikit/whatsapp` | `pnpm add @wompikit/whatsapp` | Mensajes y plantillas de WhatsApp Business |
-| `@wompikit/cli` | `pnpm add -D @wompikit/cli` o `npx wompikit` | Diagnóstico y pruebas locales |
-| `create-wompikit` | `pnpm create wompikit` o `npx create-wompikit` | Generador de proyectos |
+| Paquete                 | Instalación                                    | Uso principal                                            |
+| ----------------------- | ---------------------------------------------- | -------------------------------------------------------- |
+| `@wompikit/types`       | `pnpm add @wompikit/types`                     | Tipos de la API, entradas, salidas y eventos             |
+| `@wompikit/core`        | `pnpm add @wompikit/core`                      | Cliente HTTP, OAuth2, reintentos y recursos de Wompi     |
+| `@wompikit/webhooks`    | `pnpm add @wompikit/webhooks`                  | Validación de firma, anti-repetición y parser de eventos |
+| `@wompikit/react`       | `pnpm add @wompikit/react`                     | Formulario de tarjeta, 3D Secure y hooks de React        |
+| `@wompikit/checkout`    | `pnpm add @wompikit/checkout @wompikit/react`  | Checkout completo con carrito, cupones y envío           |
+| `@wompikit/billing`     | `pnpm add @wompikit/billing`                   | Planes, suscripciones, facturas y reintentos             |
+| `@wompikit/analytics`   | `pnpm add @wompikit/analytics`                 | Métricas de ingresos, cohortes y conciliación            |
+| `@wompikit/fraud-rules` | `pnpm add @wompikit/fraud-rules`               | Evaluación de riesgo con reglas y listas                 |
+| `@wompikit/dte`         | `pnpm add @wompikit/dte`                       | Construcción y validación de DTE de El Salvador          |
+| `@wompikit/whatsapp`    | `pnpm add @wompikit/whatsapp`                  | Mensajes y plantillas de WhatsApp Business               |
+| `@wompikit/cli`         | `pnpm add -D @wompikit/cli` o `npx wompikit`   | Diagnóstico y pruebas locales                            |
+| `create-wompikit`       | `pnpm create wompikit` o `npx create-wompikit` | Generador de proyectos                                   |
 
 ### @wompikit/types
 
@@ -398,9 +398,7 @@ pnpm add @wompikit/fraud-rules
 import { FraudEngine, rule } from "@wompikit/fraud-rules";
 
 const engine = new FraudEngine({
-  rules: [
-    rule("Monto alto").when("amountCents", ">=", 100000).setAction("manual_review", 40),
-  ],
+  rules: [rule("Monto alto").when("amountCents", ">=", 100000).setAction("manual_review", 40)],
 });
 
 const result = engine.evaluate({
@@ -693,13 +691,13 @@ pnpm install
 pnpm build
 ```
 
-| Servicio | Puerto | Comando | Requisitos |
-| --- | --- | --- | --- |
-| Documentación | `4321` | `pnpm --filter @wompikit/docs dev` | Ninguno |
-| Playground | `3001` | `pnpm --filter @wompikit/playground dev` | Opcional: credenciales de Wompi en `.env.local` |
-| Panel de demostración | `3003` | `pnpm --filter @wompikit/cloud dev` | Ninguno |
-| API multi-tenant | `4000` | `pnpm --filter @wompikit/api dev` | `JWT_SECRET`, `WOMPIKIT_ENCRYPTION_KEY`, `PORTAL_SECRET` |
-| CLI `listen` | `4242` | `node packages/cli/dist/index.js listen` | Ninguno; escucha solo en `127.0.0.1` |
+| Servicio              | Puerto | Comando                                  | Requisitos                                               |
+| --------------------- | ------ | ---------------------------------------- | -------------------------------------------------------- |
+| Documentación         | `4321` | `pnpm --filter @wompikit/docs dev`       | Ninguno                                                  |
+| Playground            | `3001` | `pnpm --filter @wompikit/playground dev` | Opcional: credenciales de Wompi en `.env.local`          |
+| Panel de demostración | `3003` | `pnpm --filter @wompikit/cloud dev`      | Ninguno                                                  |
+| API multi-tenant      | `4000` | `pnpm --filter @wompikit/api dev`        | `JWT_SECRET`, `WOMPIKIT_ENCRYPTION_KEY`, `PORTAL_SECRET` |
+| CLI `listen`          | `4242` | `node packages/cli/dist/index.js listen` | Ninguno; escucha solo en `127.0.0.1`                     |
 
 Verificaciones del monorepo:
 
@@ -734,12 +732,12 @@ Para cobros con tarjeta desde el backend, el flujo es equivalente: se tokeniza l
 
 ## Aplicaciones del monorepo
 
-| Aplicación | Puerto | Qué hace | Runtime necesario |
-| --- | --- | --- | --- |
-| `apps/docs` | `4321` | Documentación bilingüe con búsqueda Pagefind | Ninguno en producción: archivos estáticos |
-| `apps/playground` | `3001` | Pago guiado, enlaces, tokenización, notificaciones y 3D Secure con datos simulados | Node.js por sus rutas `/api/*` |
-| `apps/cloud` | `3003` | Panel de demostración con datos de ejemplo; no procesa pagos ni guarda credenciales | Node.js o exportación estática |
-| `apps/api` | `4000` | Backend multi-tenant con autenticación, credenciales cifradas, enlaces, transacciones, billing, analítica y webhooks | Node.js y volumen persistente para SQLite |
+| Aplicación        | Puerto | Qué hace                                                                                                             | Runtime necesario                         |
+| ----------------- | ------ | -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| `apps/docs`       | `4321` | Documentación bilingüe con búsqueda Pagefind                                                                         | Ninguno en producción: archivos estáticos |
+| `apps/playground` | `3001` | Pago guiado, enlaces, tokenización, notificaciones y 3D Secure con datos simulados                                   | Node.js por sus rutas `/api/*`            |
+| `apps/cloud`      | `3003` | Panel de demostración con datos de ejemplo; no procesa pagos ni guarda credenciales                                  | Node.js o exportación estática            |
+| `apps/api`        | `4000` | Backend multi-tenant con autenticación, credenciales cifradas, enlaces, transacciones, billing, analítica y webhooks | Node.js y volumen persistente para SQLite |
 
 ### Documentación (`apps/docs`)
 
@@ -766,15 +764,15 @@ Servicio Hono con Drizzle y SQLite. Expone `/health` y los grupos `/v1/auth`, `/
 
 El modelo de despliegue es independiente por artefacto: no es necesario desplegar todo el monorepo junto. La referencia completa está en [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 
-| Artefacto | Resultado del build | Destino típico | Estado persistente |
-| --- | --- | --- | --- |
-| `packages/*` | `dist/` | npm mediante Changesets | No |
-| `apps/docs` | `apps/docs/dist` estático | CDN, Nginx, Netlify, Cloudflare Pages, GitHub Pages | No |
-| `apps/playground` | `.next/` | VPS con Node.js, Vercel, Render, Railway, Fly.io | No |
-| `apps/cloud` | `.next/` | Igual que playground o exportación estática | No |
-| `apps/api` | `dist/index.js` | VPS con Node.js, contenedor o PaaS con volumen | SQLite en volumen persistente |
-| `sdks/php` | Código fuente | Composer, Packagist o inclusión directa | No |
-| `sdks/python` | Código fuente | PyPI, `pip install ./sdks/python` o vendor | No |
+| Artefacto         | Resultado del build       | Destino típico                                      | Estado persistente            |
+| ----------------- | ------------------------- | --------------------------------------------------- | ----------------------------- |
+| `packages/*`      | `dist/`                   | npm mediante Changesets                             | No                            |
+| `apps/docs`       | `apps/docs/dist` estático | CDN, Nginx, Netlify, Cloudflare Pages, GitHub Pages | No                            |
+| `apps/playground` | `.next/`                  | VPS con Node.js, Vercel, Render, Railway, Fly.io    | No                            |
+| `apps/cloud`      | `.next/`                  | Igual que playground o exportación estática         | No                            |
+| `apps/api`        | `dist/index.js`           | VPS con Node.js, contenedor o PaaS con volumen      | SQLite en volumen persistente |
+| `sdks/php`        | Código fuente             | Composer, Packagist o inclusión directa             | No                            |
+| `sdks/python`     | Código fuente             | PyPI, `pip install ./sdks/python` o vendor          | No                            |
 
 ### Servidor Node.js en VPS
 
@@ -942,20 +940,20 @@ El SDK de PHP cubre enlaces de pago, consulta de transacciones, peticiones gené
 
 ## Variables de entorno
 
-| Variable | Dónde se usa | Obligatoria | Descripción |
-| --- | --- | --- | --- |
-| `WOMPI_CLIENT_ID` | SDKs, playground, API | Sí para operar con Wompi | Client ID del aplicativo |
-| `WOMPI_CLIENT_SECRET` | SDKs, playground, API | Sí para operar con Wompi | Client Secret; solo en servidor |
-| `WOMPI_WEBHOOK_SECRET` | Webhooks, playground, CLI | Recomendada | Secreto para validar `wompi_hash` |
-| `NEXT_PUBLIC_DOCS_URL` | Playground | No | URL del enlace a documentación |
-| `PORT` | API | No | Puerto HTTP; por defecto `4000` |
-| `DATABASE_PATH` | API | No | Archivo SQLite; por defecto `:memory:` |
-| `JWT_SECRET` | API | Sí | Firma de sesiones JWT, mínimo 32 caracteres |
-| `WOMPIKIT_ENCRYPTION_KEY` | API | Sí | Clave AES-256-GCM en hex de 64 o base64 de 44 |
-| `PORTAL_SECRET` | API | Sí | Firma de sesiones del portal de clientes |
-| `CORS_ALLOWED_ORIGINS` | API | Producción | Orígenes permitidos separados por comas |
-| `PORTAL_RETURN_URL_ALLOWLIST` | API | No | Dominios permitidos para retorno del portal |
-| `TRUSTED_PROXY_HOPS` | API | No | Número de proxies confiables delante de la API |
+| Variable                      | Dónde se usa              | Obligatoria              | Descripción                                    |
+| ----------------------------- | ------------------------- | ------------------------ | ---------------------------------------------- |
+| `WOMPI_CLIENT_ID`             | SDKs, playground, API     | Sí para operar con Wompi | Client ID del aplicativo                       |
+| `WOMPI_CLIENT_SECRET`         | SDKs, playground, API     | Sí para operar con Wompi | Client Secret; solo en servidor                |
+| `WOMPI_WEBHOOK_SECRET`        | Webhooks, playground, CLI | Recomendada              | Secreto para validar `wompi_hash`              |
+| `NEXT_PUBLIC_DOCS_URL`        | Playground                | No                       | URL del enlace a documentación                 |
+| `PORT`                        | API                       | No                       | Puerto HTTP; por defecto `4000`                |
+| `DATABASE_PATH`               | API                       | No                       | Archivo SQLite; por defecto `:memory:`         |
+| `JWT_SECRET`                  | API                       | Sí                       | Firma de sesiones JWT, mínimo 32 caracteres    |
+| `WOMPIKIT_ENCRYPTION_KEY`     | API                       | Sí                       | Clave AES-256-GCM en hex de 64 o base64 de 44  |
+| `PORTAL_SECRET`               | API                       | Sí                       | Firma de sesiones del portal de clientes       |
+| `CORS_ALLOWED_ORIGINS`        | API                       | Producción               | Orígenes permitidos separados por comas        |
+| `PORTAL_RETURN_URL_ALLOWLIST` | API                       | No                       | Dominios permitidos para retorno del portal    |
+| `TRUSTED_PROXY_HOPS`          | API                       | No                       | Número de proxies confiables delante de la API |
 
 Las plantillas están en [`apps/api/.env.example`](apps/api/.env.example) y [`apps/playground/.env.example`](apps/playground/.env.example).
 

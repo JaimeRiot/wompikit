@@ -22,16 +22,7 @@ export interface TransactionContext {
 }
 
 export type ComparisonOperator =
-  | ">"
-  | ">="
-  | "<"
-  | "<="
-  | "=="
-  | "!="
-  | "in"
-  | "not_in"
-  | "contains"
-  | "regex";
+  ">" | ">=" | "<" | "<=" | "==" | "!=" | "in" | "not_in" | "contains" | "regex";
 
 export interface RuleCondition {
   field: keyof TransactionContext | string;

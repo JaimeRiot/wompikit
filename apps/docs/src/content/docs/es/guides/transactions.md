@@ -1,4 +1,5 @@
 ---
+
 title: Transacciones
 description: Consulta de transacciones, creación directa y flujo 3D Secure con WompiKit.
 ---
@@ -69,12 +70,12 @@ Las transacciones creadas en **modo desarrollo no aparecen** en este listado (s�
 
 El tipo `ResultadoTransaccion` de `@wompikit/types` define cuatro valores:
 
-| Resultado | Significado | Acción recomendada |
-|---|---|---|
-| `ExitosaAprobada` | El cobro fue aprobado. | Entregar el producto o activar la suscripción. |
-| `ExitosaDeclinada` | La transacción fue declinada por el banco emisor. | Pedir al cliente otro método de pago. |
-| `Fallida` | Error técnico en la pasarela o la red bancaria. | Registrar el incidente y reintentar con `idExterno`. |
-| `Pendiente` | La transacción aún no tiene resultado definitivo. | Esperar el webhook o volver a consultar por ID. |
+| Resultado          | Significado                                       | Acción recomendada                                   |
+| ------------------ | ------------------------------------------------- | ---------------------------------------------------- |
+| `ExitosaAprobada`  | El cobro fue aprobado.                            | Entregar el producto o activar la suscripción.       |
+| `ExitosaDeclinada` | La transacción fue declinada por el banco emisor. | Pedir al cliente otro método de pago.                |
+| `Fallida`          | Error técnico en la pasarela o la red bancaria.   | Registrar el incidente y reintentar con `idExterno`. |
+| `Pendiente`        | La transacción aún no tiene resultado definitivo. | Esperar el webhook o volver a consultar por ID.      |
 
 :::note
 **Discrepancia spec vs API real:** el OpenAPI declara `resultadoTransaccion` y `formaPago` como enteros, pero el detalle (`GET /TransaccionCompra/{id}`) y el listado los devuelven como **strings** (`"ExitosaAprobada"`, `"PagoNormal"`) — verificado contra el API real. Por eso `TransactionDetail` y `TransactionOutput` usan `ResultadoTransaccionApi` / `FormaPagoApi`, que aceptan ambas representaciones; normalízalas con `normalizeResultadoTransaccion()` de `@wompikit/react`. Los códigos numéricos siguen vigentes donde el spec los declara como entrada (`qr.finalize`, `transactions.create`).
@@ -112,18 +113,18 @@ El contrato del API es:
 }
 ```
 
-| Campo | Requerido | Descripción |
-|---|---|---|
+| Campo                  | Requerido   | Descripción                                                                                                                               |
+| ---------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | `tarjetaCreditoDebido` | Condicional | Objeto con `numeroTarjeta`, `cvv`, `mesVencimiento` y `anioVencimiento`. El número no puede iniciar con `3` (Amex excluido en esta ruta). |
-| `monto` | Sí | Monto en dólares, mayor a `0.01`. |
-| `emailCliente` | Sí | Correo del cliente para notificaciones. |
-| `nombreCliente` | Sí | Nombre del cliente. |
-| `formaPago` | No | `0` = PagoNormal, `1` = Puntos, `2` = Cuotas, `3` = Bitcoin, `4` = QuickPay. |
-| `configuracion` | No | Notificaciones y webhook de la transacción (ver tabla abajo). |
-| `datosAdicionales` | No | Pares clave/valor que se incluyen en reportes y webhooks. |
-| `cantidadCuotas` | No | Número de cuotas cuando `formaPago` es `Cuotas`. |
-| `idExterno` | No | Identificador propio (máx. 50 caracteres) para reconciliación. |
-| `idGrupoTarjetas` | No | Restringe la transacción a un grupo de tarjetas del panel. |
+| `monto`                | Sí          | Monto en dólares, mayor a `0.01`.                                                                                                         |
+| `emailCliente`         | Sí          | Correo del cliente para notificaciones.                                                                                                   |
+| `nombreCliente`        | Sí          | Nombre del cliente.                                                                                                                       |
+| `formaPago`            | No          | `0` = PagoNormal, `1` = Puntos, `2` = Cuotas, `3` = Bitcoin, `4` = QuickPay.                                                              |
+| `configuracion`        | No          | Notificaciones y webhook de la transacción (ver tabla abajo).                                                                             |
+| `datosAdicionales`     | No          | Pares clave/valor que se incluyen en reportes y webhooks.                                                                                 |
+| `cantidadCuotas`       | No          | Número de cuotas cuando `formaPago` es `Cuotas`.                                                                                          |
+| `idExterno`            | No          | Identificador propio (máx. 50 caracteres) para reconciliación.                                                                            |
+| `idGrupoTarjetas`      | No          | Restringe la transacción a un grupo de tarjetas del panel.                                                                                |
 
 La respuesta (`CrearTransaccionCompraOutput`) incluye `idTransaccion`, `esReal`, `esAprobada`, `codigoAutorizacion`, `mensaje`, `formaPago`, `monto` e `idExterno`.
 
@@ -133,12 +134,12 @@ La respuesta (`CrearTransaccionCompraOutput`) incluye `idTransaccion`, `esReal`,
 
 ### Objeto `configuracion`
 
-| Campo | Descripción |
-|---|---|
-| `emailsNotificacion` | Correos separados por coma que reciben notificación de la transacción. |
-| `urlWebhook` | Webhook específico para esta transacción (se invoca solo si es exitosa). |
-| `telefonosNotificacion` | Teléfonos separados por coma para notificaciones. |
-| `notificarTransaccionCliente` | Si Wompi envía un correo al cliente tras un pago exitoso. |
+| Campo                         | Descripción                                                              |
+| ----------------------------- | ------------------------------------------------------------------------ |
+| `emailsNotificacion`          | Correos separados por coma que reciben notificación de la transacción.   |
+| `urlWebhook`                  | Webhook específico para esta transacción (se invoca solo si es exitosa). |
+| `telefonosNotificacion`       | Teléfonos separados por coma para notificaciones.                        |
+| `notificarTransaccionCliente` | Si Wompi envía un correo al cliente tras un pago exitoso.                |
 
 ---
 
@@ -173,19 +174,19 @@ El flujo con 3DS es el recomendado para cobros directos con tarjeta:
 }
 ```
 
-| Campo | Requerido | Descripción |
-|---|---|---|
-| `tarjetaCreditoDebido` | Condicional | Datos de la tarjeta (`numeroTarjeta`, `cvv`, `mesVencimiento`, `anioVencimiento`) o `datosTarjetaTokenizada` (`cvv`, `token`). |
-| `monto` | Sí | Monto en dólares, mayor a `0.01`. |
-| `urlRedirect` | Sí | URL a la que se redirige al pagador al terminar. |
-| `nombre`, `apellido` | Sí | Nombres y apellidos del cliente. |
-| `email` | Sí | Correo del cliente. |
-| `ciudad`, `direccion`, `codigoPostal` | Sí | Datos de facturación del cliente. |
-| `idPais`, `idRegion` | Sí | Códigos ISO del país y la región; consúltalos con `wompi.regions.list()`. |
-| `telefono` | Sí | Teléfono del cliente (solo dígitos). |
-| `configuracion` | No | Igual que en la transacción sin 3DS. |
-| `datosAdicionales` | No | Pares clave/valor incluidos en reportes y webhooks. |
-| `idExterno` | No | Identificador propio (máx. 50 caracteres) para reconciliación. |
+| Campo                                 | Requerido   | Descripción                                                                                                                    |
+| ------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `tarjetaCreditoDebido`                | Condicional | Datos de la tarjeta (`numeroTarjeta`, `cvv`, `mesVencimiento`, `anioVencimiento`) o `datosTarjetaTokenizada` (`cvv`, `token`). |
+| `monto`                               | Sí          | Monto en dólares, mayor a `0.01`.                                                                                              |
+| `urlRedirect`                         | Sí          | URL a la que se redirige al pagador al terminar.                                                                               |
+| `nombre`, `apellido`                  | Sí          | Nombres y apellidos del cliente.                                                                                               |
+| `email`                               | Sí          | Correo del cliente.                                                                                                            |
+| `ciudad`, `direccion`, `codigoPostal` | Sí          | Datos de facturación del cliente.                                                                                              |
+| `idPais`, `idRegion`                  | Sí          | Códigos ISO del país y la región; consúltalos con `wompi.regions.list()`.                                                      |
+| `telefono`                            | Sí          | Teléfono del cliente (solo dígitos).                                                                                           |
+| `configuracion`                       | No          | Igual que en la transacción sin 3DS.                                                                                           |
+| `datosAdicionales`                    | No          | Pares clave/valor incluidos en reportes y webhooks.                                                                            |
+| `idExterno`                           | No          | Identificador propio (máx. 50 caracteres) para reconciliación.                                                                 |
 
 La respuesta (`CrearTransaccion3dsOutputDto`) incluye `idTransaccion`, `esReal`, `urlCompletarPago3Ds`, `monto` e `idExterno`.
 

@@ -1,4 +1,5 @@
 ---
+
 title: "@wompikit/core"
 description: Referencia de la clase WompiClient, sus recursos y utilidades en @wompikit/core.
 ---
@@ -37,22 +38,22 @@ El SDK **solo reintenta `GET`**. Wompi no implementa idempotencia del lado del s
 
 ### Recursos Disponibles
 
-| Propiedad | Endpoints | Descripción |
-|---|---|---|
-| `wompi.paymentLinks` | `/EnlacePago` | Crear, listar (con filtros de vigencia, nombre, aplicativo, activo e ids), consultar, actualizar, activar/desactivar y gestionar imágenes (`multipart/form-data`, con `esPrincipal`) de enlaces de pago. |
-| `wompi.recurring` | `/EnlacePagoRecurrente` | Enlaces de cobro recurrente, suscriptores, desactivación y gestión de imágenes. |
-| `wompi.transactions` | `/TransaccionCompra` | Crear (con o sin 3DS, tokenizada o VISA Direct), listar (con filtros de fechas, montos, cuenta, forma de pago, resultado, email y aplicativo), consultar y anular transferencias VISA Direct. |
-| `wompi.tokenization` | `/Tokenizacion` | Tokenizar tarjetas, listar las tokenizadas (paginado) y eliminarlas. |
-| `wompi.qr` | `/TransaccionCompra/PagoQr` | Crear y finalizar transacciones de pago con QR Wompi. |
-| `wompi.bitcoin` | `/TransaccionCompra/Bitcoin` | Crear transacciones de pago con Bitcoin. |
-| `wompi.quickPay` | `/TransaccionCompra/Quick-pay` | Crear cobros Quick Pay (QR generado a partir de un enlace). |
-| `wompi.account` | `/Cuenta` | Consultar la cuenta, eliminarla y actualizar su dirección. |
-| `wompi.business` | `/Aplicativo` | Datos del aplicativo (`get`, `getById`) y activación de mPOS. |
-| `wompi.tapOnPhone` | `/Cuenta/{idAplicativo}/TapOnPhone` | Enrolar o eliminar un dispositivo Tap on Phone. |
-| `wompi.mpos` | `/Mpos`, `/TransaccionCompra/Mpos` | Solicitar, registrar, activar y desactivar terminales; cobros por chip o banda; firma multipart; envío de comprobante por correo. |
-| `wompi.statistics` | `/TransaccionCompra/estadistica/diaria` | Estadísticas diarias de transacciones. |
-| `wompi.receipts` | `/TransaccionCompra/{id}/comprobante` | Comprobante de una transacción. |
-| `wompi.regions` | `/api/Regiones` | Regiones ISO (departamentos y municipios) para direcciones. |
+| Propiedad            | Endpoints                               | Descripción                                                                                                                                                                                              |
+| -------------------- | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `wompi.paymentLinks` | `/EnlacePago`                           | Crear, listar (con filtros de vigencia, nombre, aplicativo, activo e ids), consultar, actualizar, activar/desactivar y gestionar imágenes (`multipart/form-data`, con `esPrincipal`) de enlaces de pago. |
+| `wompi.recurring`    | `/EnlacePagoRecurrente`                 | Enlaces de cobro recurrente, suscriptores, desactivación y gestión de imágenes.                                                                                                                          |
+| `wompi.transactions` | `/TransaccionCompra`                    | Crear (con o sin 3DS, tokenizada o VISA Direct), listar (con filtros de fechas, montos, cuenta, forma de pago, resultado, email y aplicativo), consultar y anular transferencias VISA Direct.            |
+| `wompi.tokenization` | `/Tokenizacion`                         | Tokenizar tarjetas, listar las tokenizadas (paginado) y eliminarlas.                                                                                                                                     |
+| `wompi.qr`           | `/TransaccionCompra/PagoQr`             | Crear y finalizar transacciones de pago con QR Wompi.                                                                                                                                                    |
+| `wompi.bitcoin`      | `/TransaccionCompra/Bitcoin`            | Crear transacciones de pago con Bitcoin.                                                                                                                                                                 |
+| `wompi.quickPay`     | `/TransaccionCompra/Quick-pay`          | Crear cobros Quick Pay (QR generado a partir de un enlace).                                                                                                                                              |
+| `wompi.account`      | `/Cuenta`                               | Consultar la cuenta, eliminarla y actualizar su dirección.                                                                                                                                               |
+| `wompi.business`     | `/Aplicativo`                           | Datos del aplicativo (`get`, `getById`) y activación de mPOS.                                                                                                                                            |
+| `wompi.tapOnPhone`   | `/Cuenta/{idAplicativo}/TapOnPhone`     | Enrolar o eliminar un dispositivo Tap on Phone.                                                                                                                                                          |
+| `wompi.mpos`         | `/Mpos`, `/TransaccionCompra/Mpos`      | Solicitar, registrar, activar y desactivar terminales; cobros por chip o banda; firma multipart; envío de comprobante por correo.                                                                        |
+| `wompi.statistics`   | `/TransaccionCompra/estadistica/diaria` | Estadísticas diarias de transacciones.                                                                                                                                                                   |
+| `wompi.receipts`     | `/TransaccionCompra/{id}/comprobante`   | Comprobante de una transacción.                                                                                                                                                                          |
+| `wompi.regions`      | `/api/Regiones`                         | Regiones ISO (departamentos y municipios) para direcciones.                                                                                                                                              |
 
 Además, la instancia expone `wompi.authManager` (gestión de tokens OAuth2) y `wompi.httpClient` (cliente HTTP de bajo nivel).
 

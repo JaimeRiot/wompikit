@@ -1,4 +1,5 @@
 ---
+
 title: Installation
 description: How to install and configure WompiKit in your Node.js, Next.js, Express, or TypeScript project.
 ---
@@ -7,15 +8,15 @@ WompiKit is designed as a modular architecture where you only install the packag
 
 ## Core packages
 
-| Package | Purpose | Size |
-|---|---|---|
-| `@wompikit/core` | Typed HTTP client, OAuth2 with single-flight, automatic retries, and Wompi SV resources. | ≈10 kB gzip (≈48 kB uncompressed) |
-| `@wompikit/types` | Canonical TypeScript definitions for the public Wompi OpenAPI spec (48 HTTP calls to the API, 50 public SDK methods). | Types + `WompiErrorCode` (≈0.3 kB gzip runtime) |
-| `@wompikit/webhooks` | Cryptographic webhook validator and discriminated event parser. | ≈2 kB gzip (≈6.4 kB uncompressed) |
-| `@wompikit/react` | Card form, 3D Secure, payment status and React hooks. | — |
-| `@wompikit/checkout` | Checkout with cart, coupons, shipping, taxes and confirmation. | — |
-| `@wompikit/cli` | Developer CLI, diagnostics (`doctor`), and local event simulation. | Dev tool |
-| `create-wompikit` | Project generator with `nextjs-app`, `express-api` and `node-script` templates. | Quickstart CLI |
+| Package              | Purpose                                                                                                               | Size                                            |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| `@wompikit/core`     | Typed HTTP client, OAuth2 with single-flight, automatic retries, and Wompi SV resources.                              | ≈10 kB gzip (≈48 kB uncompressed)               |
+| `@wompikit/types`    | Canonical TypeScript definitions for the public Wompi OpenAPI spec (48 HTTP calls to the API, 50 public SDK methods). | Types + `WompiErrorCode` (≈0.3 kB gzip runtime) |
+| `@wompikit/webhooks` | Cryptographic webhook validator and discriminated event parser.                                                       | ≈2 kB gzip (≈6.4 kB uncompressed)               |
+| `@wompikit/react`    | Card form, 3D Secure, payment status and React hooks.                                                                 | —                                               |
+| `@wompikit/checkout` | Checkout with cart, coupons, shipping, taxes and confirmation.                                                        | —                                               |
+| `@wompikit/cli`      | Developer CLI, diagnostics (`doctor`), and local event simulation.                                                    | Dev tool                                        |
+| `create-wompikit`    | Project generator with `nextjs-app`, `express-api` and `node-script` templates.                                       | Quickstart CLI                                  |
 
 :::note
 Sizes are measured on the ESM build in `dist/` (default gzip level) and are approximate: they change with every release.

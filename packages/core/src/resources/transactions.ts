@@ -16,7 +16,7 @@ import type {
 } from "@wompikit/types";
 import { z } from "zod";
 import { WompiError } from "../errors.js";
-import { type HttpClient, compactQuery } from "../http.js";
+import { compactQuery, type HttpClient } from "../http.js";
 
 const cardSchema = z.object({
   numeroTarjeta: z.string().min(13).max(19),

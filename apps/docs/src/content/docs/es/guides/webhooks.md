@@ -1,4 +1,5 @@
 ---
+
 title: Webhooks y Firma Criptográfica
 description: Recepción segura de notificaciones de pago con validación HMAC y verificación de la URL de redirect.
 ---
@@ -25,7 +26,11 @@ Wompi **solo notifica transacciones exitosas**. No existen webhooks de transacci
   "Cantidad": 1,
   "EsProductiva": false,
   "Aplicativo": { "Nombre": "Mi Tienda", "Url": "https://mitienda.com", "Id": "d432aef2-..." },
-  "EnlacePago": { "Id": 66, "IdentificadorEnlaceComercio": "ORD-1001", "NombreProducto": "Camisa Azul" },
+  "EnlacePago": {
+    "Id": 66,
+    "IdentificadorEnlaceComercio": "ORD-1001",
+    "NombreProducto": "Camisa Azul"
+  },
   "cliente": { "Nombre": "Ana Pérez", "Email": "ana@ejemplo.com" }
 }
 ```
@@ -172,10 +177,10 @@ const event = await handler.handle(rawBody, signature);
 
 Además del webhook, Wompi agrega parámetros de resultado a la URL de redirect (`urlRedirect`). Los parámetros y el orden de concatenación para el hash **dependen del origen del pago**:
 
-| Origen | Parámetros en la URL |
-|---|---|
+| Origen                         | Parámetros en la URL                                                                                   |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------ |
 | API (`/TransaccionCompra/3Ds`) | `idTransaccion`, `monto`, `esReal`, `formaPago`, `esAprobada`, `codigoAutorizacion`, `mensaje`, `hash` |
-| Enlace de pago (`/EnlacePago`) | `identificadorEnlaceComercio`, `idTransaccion`, `idEnlace`, `monto`, `hash` |
+| Enlace de pago (`/EnlacePago`) | `identificadorEnlaceComercio`, `idTransaccion`, `idEnlace`, `monto`, `hash`                            |
 
 El `hash` es el HMAC-SHA256 (hexadecimal) de la concatenación de los parámetros **en este orden exacto**, usando el API Secret como llave:
 

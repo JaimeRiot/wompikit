@@ -119,7 +119,7 @@ export async function runDoctor(options: DoctorOptions = {}): Promise<DoctorResu
     });
     authEndpointReachable = res.status !== 0;
     console.log(` ${pc.green("✓")} Conectividad con OAuth (id.wompi.sv): OK (${res.status})`);
-  } catch (err) {
+  } catch {
     console.log(` ${pc.red("✗")} No se pudo conectar con id.wompi.sv`);
   }
 
@@ -130,7 +130,7 @@ export async function runDoctor(options: DoctorOptions = {}): Promise<DoctorResu
     apiEndpointReachable = res.status !== 0;
     serverDate = res.headers.get("date");
     console.log(` ${pc.green("✓")} Conectividad con API (api.wompi.sv): OK (${res.status})`);
-  } catch (err) {
+  } catch {
     console.log(` ${pc.red("✗")} No se pudo conectar con api.wompi.sv`);
   }
 

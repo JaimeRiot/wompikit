@@ -1,5 +1,3 @@
-import { toDecimal } from "@wompikit/core";
-import React from "react";
 import { useWompiContext } from "../context/WompiContext.js";
 
 import { ZapIcon } from "./icons.js";

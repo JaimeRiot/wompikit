@@ -2,7 +2,7 @@
 
 import type { WompiRegion } from "@wompikit/types";
 import type React from "react";
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useState } from "react";
 
 export interface CloudContextType {
   region: WompiRegion;

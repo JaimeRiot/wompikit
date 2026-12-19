@@ -1,4 +1,5 @@
 ---
+
 title: Instalación
 description: Cómo instalar y configurar WompiKit en tu proyecto de Node.js, Next.js, Express o TypeScript.
 ---
@@ -7,15 +8,15 @@ WompiKit está diseñado como una arquitectura modular donde instalas únicament
 
 ## Paquetes principales
 
-| Paquete | Propósito | Tamaño |
-|---|---|---|
-| `@wompikit/core` | Cliente HTTP tipado, OAuth2 con single-flight, reintentos automáticos y recursos de Wompi SV. | ≈10 kB gzip (≈48 kB sin comprimir) |
-| `@wompikit/types` | Definiciones canónicas TypeScript para el OpenAPI público de Wompi (48 llamadas HTTP al API, 50 métodos públicos del SDK). | Tipos + `WompiErrorCode` (≈0.3 kB gzip de runtime) |
-| `@wompikit/webhooks` | Validador criptográfico de webhooks y parser de eventos discriminados. | ≈2 kB gzip (≈6.4 kB sin comprimir) |
-| `@wompikit/react` | Formulario de tarjeta, 3D Secure, estados de pago y hooks de React. | — |
-| `@wompikit/checkout` | Checkout con carrito, cupones, envío, impuestos y confirmación. | — |
-| `@wompikit/cli` | CLI de productividad, diagnósticos (`doctor`) y simulación local de eventos. | Herramienta de desarrollo |
-| `create-wompikit` | Generador de proyectos con plantillas `nextjs-app`, `express-api` y `node-script`. | CLI de inicio rápido |
+| Paquete              | Propósito                                                                                                                  | Tamaño                                             |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| `@wompikit/core`     | Cliente HTTP tipado, OAuth2 con single-flight, reintentos automáticos y recursos de Wompi SV.                              | ≈10 kB gzip (≈48 kB sin comprimir)                 |
+| `@wompikit/types`    | Definiciones canónicas TypeScript para el OpenAPI público de Wompi (48 llamadas HTTP al API, 50 métodos públicos del SDK). | Tipos + `WompiErrorCode` (≈0.3 kB gzip de runtime) |
+| `@wompikit/webhooks` | Validador criptográfico de webhooks y parser de eventos discriminados.                                                     | ≈2 kB gzip (≈6.4 kB sin comprimir)                 |
+| `@wompikit/react`    | Formulario de tarjeta, 3D Secure, estados de pago y hooks de React.                                                        | —                                                  |
+| `@wompikit/checkout` | Checkout con carrito, cupones, envío, impuestos y confirmación.                                                            | —                                                  |
+| `@wompikit/cli`      | CLI de productividad, diagnósticos (`doctor`) y simulación local de eventos.                                               | Herramienta de desarrollo                          |
+| `create-wompikit`    | Generador de proyectos con plantillas `nextjs-app`, `express-api` y `node-script`.                                         | CLI de inicio rápido                               |
 
 :::note
 Los tamaños están medidos sobre el build ESM de `dist/` (gzip con nivel por defecto) y son aproximados: varían con cada release.

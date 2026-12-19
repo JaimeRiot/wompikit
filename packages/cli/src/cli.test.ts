@@ -135,7 +135,7 @@ describe("@wompikit/cli Test Suite", () => {
     let capturedHeaders: Headers | null = null;
     let capturedBody: string | null = null;
 
-    const mockFetch = vi.fn().mockImplementation(async (url: string, init?: RequestInit) => {
+    const mockFetch = vi.fn().mockImplementation(async (_url: string, init?: RequestInit) => {
       capturedHeaders = new Headers(init?.headers);
       capturedBody = init?.body as string;
       return new Response(JSON.stringify({ ok: true }), { status: 200 });

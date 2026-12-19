@@ -3,7 +3,7 @@ import { toCents, toDecimal } from "@wompikit/core";
 import { nanoid } from "nanoid";
 import { handleFailedPayment, handleSuccessfulPayment } from "./dunning.js";
 import { createInvoice, markInvoiceAsPaid } from "./invoices.js";
-import { type PortalSession, createPortalSession, verifyPortalSession } from "./portal.js";
+import { createPortalSession, type PortalSession, verifyPortalSession } from "./portal.js";
 import { calculatePlanPrice, calculateProration } from "./proration.js";
 import type {
   CreateCustomerInput,

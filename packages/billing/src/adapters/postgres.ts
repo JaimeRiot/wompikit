@@ -214,9 +214,9 @@ export class PostgresAdapter implements StorageAdapter {
     return res.rows.map((r) => this.mapRowToSubscription(r));
   }
 
-  async listSubscriptions(filter?: { status?: SubscriptionStatus | undefined }): Promise<
-    Subscription[]
-  > {
+  async listSubscriptions(filter?: {
+    status?: SubscriptionStatus | undefined;
+  }): Promise<Subscription[]> {
     let res: PostgresQueryResult<Record<string, unknown>>;
     if (filter?.status) {
       res = await this.client.query<Record<string, unknown>>(

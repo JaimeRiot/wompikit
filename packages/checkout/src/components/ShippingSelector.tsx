@@ -1,4 +1,3 @@
-import type React from "react";
 import { useWompiCheckout } from "../context/CheckoutContext.js";
 
 export function ShippingSelector() {

@@ -78,10 +78,7 @@ export interface LedgerItem {
 }
 
 export type DiscrepancyType =
-  | "amount_mismatch"
-  | "missing_in_settlement"
-  | "unexpected_settlement"
-  | "currency_mismatch";
+  "amount_mismatch" | "missing_in_settlement" | "unexpected_settlement" | "currency_mismatch";
 
 export interface ReconciliationDiscrepancy {
   type: DiscrepancyType;

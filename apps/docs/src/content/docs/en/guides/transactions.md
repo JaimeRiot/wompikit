@@ -1,4 +1,5 @@
 ---
+
 title: Transactions
 description: Transaction lookups, direct charges, and the 3D Secure flow with WompiKit.
 ---
@@ -69,12 +70,12 @@ Transactions created in **development mode do not appear** in this listing (they
 
 The `ResultadoTransaccion` type in `@wompikit/types` defines four values:
 
-| Result | Meaning | Recommended action |
-|---|---|---|
-| `ExitosaAprobada` | The charge was approved. | Fulfill the order or grant subscription access. |
+| Result             | Meaning                                           | Recommended action                                 |
+| ------------------ | ------------------------------------------------- | -------------------------------------------------- |
+| `ExitosaAprobada`  | The charge was approved.                          | Fulfill the order or grant subscription access.    |
 | `ExitosaDeclinada` | The transaction was declined by the issuing bank. | Prompt the user for an alternative payment method. |
-| `Fallida` | Technical gateway or banking network error. | Log the incident and retry with `idExterno`. |
-| `Pendiente` | The transaction has no final result yet. | Wait for the webhook or query it by ID again. |
+| `Fallida`          | Technical gateway or banking network error.       | Log the incident and retry with `idExterno`.       |
+| `Pendiente`        | The transaction has no final result yet.          | Wait for the webhook or query it by ID again.      |
 
 :::note
 **Spec vs live API discrepancy:** the OpenAPI spec declares `resultadoTransaccion` and `formaPago` as integers, but the detail endpoint (`GET /TransaccionCompra/{id}`) and the listing return them as **strings** (`"ExitosaAprobada"`, `"PagoNormal"`) — verified against the live API. That is why `TransactionDetail` and `TransactionOutput` use `ResultadoTransaccionApi` / `FormaPagoApi`, which accept both representations; normalize them with `normalizeResultadoTransaccion()` from `@wompikit/react`. Numeric codes remain valid where the spec declares them as input (`qr.finalize`, `transactions.create`).
@@ -112,18 +113,18 @@ The API contract is:
 }
 ```
 
-| Field | Required | Description |
-|---|---|---|
+| Field                  | Required    | Description                                                                                                                                     |
+| ---------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | `tarjetaCreditoDebido` | Conditional | Object with `numeroTarjeta`, `cvv`, `mesVencimiento`, and `anioVencimiento`. The number cannot start with `3` (Amex is excluded on this route). |
-| `monto` | Yes | Amount in dollars, greater than `0.01`. |
-| `emailCliente` | Yes | Customer email for notifications. |
-| `nombreCliente` | Yes | Customer name. |
-| `formaPago` | No | `0` = PagoNormal, `1` = Puntos, `2` = Cuotas, `3` = Bitcoin, `4` = QuickPay. |
-| `configuracion` | No | Transaction notifications and webhook (see table below). |
-| `datosAdicionales` | No | Key/value pairs included in reports and webhooks. |
-| `cantidadCuotas` | No | Number of installments when `formaPago` is `Cuotas`. |
-| `idExterno` | No | Your own identifier (max 50 characters) for reconciliation. |
-| `idGrupoTarjetas` | No | Restricts the transaction to a card group from the panel. |
+| `monto`                | Yes         | Amount in dollars, greater than `0.01`.                                                                                                         |
+| `emailCliente`         | Yes         | Customer email for notifications.                                                                                                               |
+| `nombreCliente`        | Yes         | Customer name.                                                                                                                                  |
+| `formaPago`            | No          | `0` = PagoNormal, `1` = Puntos, `2` = Cuotas, `3` = Bitcoin, `4` = QuickPay.                                                                    |
+| `configuracion`        | No          | Transaction notifications and webhook (see table below).                                                                                        |
+| `datosAdicionales`     | No          | Key/value pairs included in reports and webhooks.                                                                                               |
+| `cantidadCuotas`       | No          | Number of installments when `formaPago` is `Cuotas`.                                                                                            |
+| `idExterno`            | No          | Your own identifier (max 50 characters) for reconciliation.                                                                                     |
+| `idGrupoTarjetas`      | No          | Restricts the transaction to a card group from the panel.                                                                                       |
 
 The response (`CrearTransaccionCompraOutput`) includes `idTransaccion`, `esReal`, `esAprobada`, `codigoAutorizacion`, `mensaje`, `formaPago`, `monto`, and `idExterno`.
 
@@ -133,12 +134,12 @@ The response (`CrearTransaccionCompraOutput`) includes `idTransaccion`, `esReal`
 
 ### The `configuracion` object
 
-| Field | Description |
-|---|---|
-| `emailsNotificacion` | Comma-separated emails notified about the transaction. |
-| `urlWebhook` | Transaction-specific webhook (invoked only if the charge succeeds). |
-| `telefonosNotificacion` | Comma-separated phone numbers for notifications. |
-| `notificarTransaccionCliente` | Whether Wompi emails the customer after a successful payment. |
+| Field                         | Description                                                         |
+| ----------------------------- | ------------------------------------------------------------------- |
+| `emailsNotificacion`          | Comma-separated emails notified about the transaction.              |
+| `urlWebhook`                  | Transaction-specific webhook (invoked only if the charge succeeds). |
+| `telefonosNotificacion`       | Comma-separated phone numbers for notifications.                    |
+| `notificarTransaccionCliente` | Whether Wompi emails the customer after a successful payment.       |
 
 ---
 
@@ -173,19 +174,19 @@ The 3DS flow is the recommended path for direct card charges:
 }
 ```
 
-| Field | Required | Description |
-|---|---|---|
-| `tarjetaCreditoDebido` | Conditional | Card data (`numeroTarjeta`, `cvv`, `mesVencimiento`, `anioVencimiento`) or `datosTarjetaTokenizada` (`cvv`, `token`). |
-| `monto` | Yes | Amount in dollars, greater than `0.01`. |
-| `urlRedirect` | Yes | URL the payer is redirected to when finished. |
-| `nombre`, `apellido` | Yes | Customer first and last names. |
-| `email` | Yes | Customer email. |
-| `ciudad`, `direccion`, `codigoPostal` | Yes | Customer billing details. |
-| `idPais`, `idRegion` | Yes | ISO codes for country and region; fetch them with `wompi.regions.list()`. |
-| `telefono` | Yes | Customer phone (digits only). |
-| `configuracion` | No | Same as the non-3DS transaction. |
-| `datosAdicionales` | No | Key/value pairs included in reports and webhooks. |
-| `idExterno` | No | Your own identifier (max 50 characters) for reconciliation. |
+| Field                                 | Required    | Description                                                                                                           |
+| ------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------- |
+| `tarjetaCreditoDebido`                | Conditional | Card data (`numeroTarjeta`, `cvv`, `mesVencimiento`, `anioVencimiento`) or `datosTarjetaTokenizada` (`cvv`, `token`). |
+| `monto`                               | Yes         | Amount in dollars, greater than `0.01`.                                                                               |
+| `urlRedirect`                         | Yes         | URL the payer is redirected to when finished.                                                                         |
+| `nombre`, `apellido`                  | Yes         | Customer first and last names.                                                                                        |
+| `email`                               | Yes         | Customer email.                                                                                                       |
+| `ciudad`, `direccion`, `codigoPostal` | Yes         | Customer billing details.                                                                                             |
+| `idPais`, `idRegion`                  | Yes         | ISO codes for country and region; fetch them with `wompi.regions.list()`.                                             |
+| `telefono`                            | Yes         | Customer phone (digits only).                                                                                         |
+| `configuracion`                       | No          | Same as the non-3DS transaction.                                                                                      |
+| `datosAdicionales`                    | No          | Key/value pairs included in reports and webhooks.                                                                     |
+| `idExterno`                           | No          | Your own identifier (max 50 characters) for reconciliation.                                                           |
 
 The response (`CrearTransaccion3dsOutputDto`) includes `idTransaccion`, `esReal`, `urlCompletarPago3Ds`, `monto`, and `idExterno`.
 

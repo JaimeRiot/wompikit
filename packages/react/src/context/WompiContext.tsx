@@ -1,5 +1,5 @@
 import { WompiClient, type WompiRegion } from "@wompikit/core";
-import React, { createContext, useContext, useMemo, type ReactNode } from "react";
+import { createContext, type ReactNode, useContext, useMemo } from "react";
 
 export interface WompiContextValue {
   client: WompiClient;

@@ -1,4 +1,5 @@
 ---
+
 title: Pagos Recurrentes y Suscripciones
 description: Creación y gestión de enlaces de pago recurrentes con WompiKit.
 ---
@@ -100,11 +101,11 @@ await wompi.recurring.deactivate("enl_rec_123");
 
 ## Qué no existe
 
-| Capacidad ausente | Alternativa |
-|---|---|
-| Planes con periodicidad configurable (semanal, anual, etc.) | Solo se cobra el `diaDePago` de cada mes |
-| Pruebas gratuitas, prorrateo o dunning | Lógica de negocio propia; el API no los modela |
-| Cobro recurrente iniciado por API con tarjeta tokenizada | `EnlacePagoRecurrente` con afiliación manual del cliente |
-| Eventos de suscripción por webhook | Los webhooks solo notifican transacciones exitosas |
+| Capacidad ausente                                           | Alternativa                                              |
+| ----------------------------------------------------------- | -------------------------------------------------------- |
+| Planes con periodicidad configurable (semanal, anual, etc.) | Solo se cobra el `diaDePago` de cada mes                 |
+| Pruebas gratuitas, prorrateo o dunning                      | Lógica de negocio propia; el API no los modela           |
+| Cobro recurrente iniciado por API con tarjeta tokenizada    | `EnlacePagoRecurrente` con afiliación manual del cliente |
+| Eventos de suscripción por webhook                          | Los webhooks solo notifican transacciones exitosas       |
 
 Ver [Limitaciones de la API de Wompi SV](/es/guides/limitations) para la lista completa.

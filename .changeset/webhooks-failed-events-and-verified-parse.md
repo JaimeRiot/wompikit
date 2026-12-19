@@ -1,6 +1,6 @@
 ---
-"@wompikit/webhooks": minor
----
+
+## "@wompikit/webhooks": minor
 
 Webhook parsing and validation fixes:
 

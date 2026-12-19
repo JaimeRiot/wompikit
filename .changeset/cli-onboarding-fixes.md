@@ -1,6 +1,6 @@
 ---
-"@wompikit/cli": minor
----
+
+## "@wompikit/cli": minor
 
 CLI onboarding fixes:
 

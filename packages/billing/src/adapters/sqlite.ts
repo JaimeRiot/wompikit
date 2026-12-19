@@ -20,10 +20,7 @@ export interface SqliteDatabase {
 }
 
 type TenantScopedTable =
-  | "wompikit_plans"
-  | "wompikit_customers"
-  | "wompikit_subscriptions"
-  | "wompikit_invoices";
+  "wompikit_plans" | "wompikit_customers" | "wompikit_subscriptions" | "wompikit_invoices";
 
 const TENANT_SCOPED_TABLES: TenantScopedTable[] = [
   "wompikit_plans",

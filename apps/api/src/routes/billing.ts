@@ -1,4 +1,4 @@
-import { SqliteAdapter, createBilling } from "@wompikit/billing";
+import { createBilling, SqliteAdapter } from "@wompikit/billing";
 import type { Context } from "hono";
 import { Hono } from "hono";
 import { z } from "zod";

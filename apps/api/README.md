@@ -16,15 +16,15 @@ payment links, transactions, webhook ingestion, analytics and billing.
 
 Copy `.env.example` to `.env` and set at least the three required secrets:
 
-| Variable                      | Required | Description                                                                                                     |
-| ----------------------------- | -------- | --------------------------------------------------------------------------------------------------------------- |
-| `JWT_SECRET`                  | yes      | Signs/verifies session JWTs (HS256). **At least 32 characters.** The API refuses to start without it.            |
-| `WOMPIKIT_ENCRYPTION_KEY`     | yes      | AES-256-GCM key for the credentials vault. **32 bytes as 64 hex chars or base64 (44 chars).** No fallback.       |
+| Variable                      | Required | Description                                                                                                                                                         |
+| ----------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `JWT_SECRET`                  | yes      | Signs/verifies session JWTs (HS256). **At least 32 characters.** The API refuses to start without it.                                                               |
+| `WOMPIKIT_ENCRYPTION_KEY`     | yes      | AES-256-GCM key for the credentials vault. **32 bytes as 64 hex chars or base64 (44 chars).** No fallback.                                                          |
 | `PORTAL_SECRET`               | yes      | Signs customer-portal session tokens. **At least 32 characters.** No fallback: without it the portal routes fail fast instead of signing with a well-known default. |
-| `PORTAL_RETURN_URL_ALLOWLIST` | no       | Comma-separated hostnames accepted as the portal `returnUrl`. When empty, any absolute `https://` URL is allowed. |
-| `TRUSTED_PROXY_HOPS`          | no       | Number of trusted reverse proxies in front of the API. Defaults to `0` (directly exposed): proxy headers are ignored for rate limiting. See below. |
-| `DATABASE_PATH`               | no       | SQLite file path. Defaults to `:memory:` (ephemeral).                                                            |
-| `PORT`                        | no       | HTTP port. Defaults to `4000`.                                                                                   |
+| `PORTAL_RETURN_URL_ALLOWLIST` | no       | Comma-separated hostnames accepted as the portal `returnUrl`. When empty, any absolute `https://` URL is allowed.                                                   |
+| `TRUSTED_PROXY_HOPS`          | no       | Number of trusted reverse proxies in front of the API. Defaults to `0` (directly exposed): proxy headers are ignored for rate limiting. See below.                  |
+| `DATABASE_PATH`               | no       | SQLite file path. Defaults to `:memory:` (ephemeral).                                                                                                               |
+| `PORT`                        | no       | HTTP port. Defaults to `4000`.                                                                                                                                      |
 
 ### Client IP behind a proxy
 

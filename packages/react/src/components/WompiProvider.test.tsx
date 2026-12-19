@@ -1,7 +1,6 @@
-import { render, renderHook } from "@testing-library/react";
-import type React from "react";
+import { renderHook } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { WompiProvider, useWompiClient, useWompiContext } from "../context/WompiContext.js";
+import { useWompiClient, useWompiContext, WompiProvider } from "../context/WompiContext.js";
 
 describe("WompiProvider & Context", () => {
   it("throws error if useWompiContext is called outside WompiProvider", () => {

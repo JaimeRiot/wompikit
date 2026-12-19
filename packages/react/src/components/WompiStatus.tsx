@@ -1,5 +1,4 @@
 import type { TransactionDetail, TransactionResult } from "@wompikit/types";
-import React from "react";
 import { useWompiContext } from "../context/WompiContext.js";
 import { normalizeResultadoTransaccion } from "../utils/transaction-status.js";
 

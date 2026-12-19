@@ -1,4 +1,5 @@
 ---
+
 title: Webhooks & Cryptographic Verification
 description: Securely receiving payment notifications with HMAC validation and redirect URL verification.
 ---
@@ -25,7 +26,11 @@ Wompi **only notifies successful transactions**. There are no webhooks for decli
   "Cantidad": 1,
   "EsProductiva": false,
   "Aplicativo": { "Nombre": "My Store", "Url": "https://mystore.com", "Id": "d432aef2-..." },
-  "EnlacePago": { "Id": 66, "IdentificadorEnlaceComercio": "ORD-1001", "NombreProducto": "Blue Shirt" },
+  "EnlacePago": {
+    "Id": 66,
+    "IdentificadorEnlaceComercio": "ORD-1001",
+    "NombreProducto": "Blue Shirt"
+  },
   "cliente": { "Nombre": "Jane Doe", "Email": "jane@example.com" }
 }
 ```
@@ -171,10 +176,10 @@ const event = await handler.handle(rawBody, signature);
 
 Besides the webhook, Wompi appends result parameters to the redirect URL (`urlRedirect`). The parameters and the hash concatenation order **depend on the payment origin**:
 
-| Origin | URL parameters |
-|---|---|
+| Origin                         | URL parameters                                                                                         |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------ |
 | API (`/TransaccionCompra/3Ds`) | `idTransaccion`, `monto`, `esReal`, `formaPago`, `esAprobada`, `codigoAutorizacion`, `mensaje`, `hash` |
-| Payment link (`/EnlacePago`) | `identificadorEnlaceComercio`, `idTransaccion`, `idEnlace`, `monto`, `hash` |
+| Payment link (`/EnlacePago`)   | `identificadorEnlaceComercio`, `idTransaccion`, `idEnlace`, `monto`, `hash`                            |
 
 The `hash` is the hex HMAC-SHA256 of the concatenation of the parameters **in this exact order**, using the API Secret as the key:
 

@@ -42,27 +42,27 @@ echo "Checkout URL: " . $link["urlEnlace"];
 
 ## Configuration
 
-| Option | Default | Description |
-| --- | --- | --- |
-| `region` | `"sv"` | `sv`, `gt` or `pa`. Selects the API host and default currency. |
-| `baseUrl` | `null` | Overrides **both** the REST API and the OAuth2 auth server (same semantics as the TypeScript SDK). Meant for proxies, mocks and tests; use `https://` in production. |
-| `audience` | `"wompi_api"` | OAuth2 `audience` sent to `/connect/token`. |
-| `timeout` | `60.0` | Per-request timeout in seconds (matches the TS SDK's 60s). |
+| Option     | Default       | Description                                                                                                                                                          |
+| ---------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `region`   | `"sv"`        | `sv`, `gt` or `pa`. Selects the API host and default currency.                                                                                                       |
+| `baseUrl`  | `null`        | Overrides **both** the REST API and the OAuth2 auth server (same semantics as the TypeScript SDK). Meant for proxies, mocks and tests; use `https://` in production. |
+| `audience` | `"wompi_api"` | OAuth2 `audience` sent to `/connect/token`.                                                                                                                          |
+| `timeout`  | `60.0`        | Per-request timeout in seconds (matches the TS SDK's 60s).                                                                                                           |
 
 ## Errors
 
 Every failure raises a `WompiKit\Exceptions\WompiException`. The HTTP status is mapped to a typed subclass, so you can catch precisely what you can handle:
 
-| Status | Exception |
-| --- | --- |
-| 400 | `ValidationException` |
-| 401 | `AuthenticationException` (also used when `/connect/token` answers 400 for bad credentials) |
-| 403 | `AuthorizationException` |
-| 404 | `NotFoundException` |
-| 409 | `ConflictException` |
-| 429 | `RateLimitException` |
-| 5xx | `ServerException` |
-| other >= 300 | `WompiException` |
+| Status       | Exception                                                                                   |
+| ------------ | ------------------------------------------------------------------------------------------- |
+| 400          | `ValidationException`                                                                       |
+| 401          | `AuthenticationException` (also used when `/connect/token` answers 400 for bad credentials) |
+| 403          | `AuthorizationException`                                                                    |
+| 404          | `NotFoundException`                                                                         |
+| 409          | `ConflictException`                                                                         |
+| 429          | `RateLimitException`                                                                        |
+| 5xx          | `ServerException`                                                                           |
+| other >= 300 | `WompiException`                                                                            |
 
 Transport failures (DNS, connection refused, timeout) raise `NetworkException`, and a `2xx` whose body is not valid JSON raises `InvalidResponseException` — never a fake success and never a misleading network error.
 

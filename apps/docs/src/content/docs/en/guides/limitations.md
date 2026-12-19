@@ -1,4 +1,5 @@
 ---
+
 title: Wompi SV API Limitations
 description: Capabilities the Wompi El Salvador API does not expose and how to work around each one.
 ---
@@ -11,21 +12,21 @@ Several of these limitations have no API-level solution: they require manual ste
 
 ## Summary
 
-| # | Limitation | Workaround |
-|---|---|---|
-| 1 | No refund or card void API | Manual refund from the panel; VISA Direct void requires enablement |
-| 2 | No disputes or chargebacks API | Handle manually with Wompi |
-| 3 | No payouts or split payments | A single merchant receives each charge |
-| 4 | No server-side idempotency | Use `idExterno` and reconcile by lookup or webhook |
-| 5 | No settlements API | Wompi panel exports |
-| 6 | No sandbox | Per-business development mode, simulated with CVV `111` |
-| 7 | Webhooks only for successful transactions | Query `GET /TransaccionCompra/{id}` |
-| 8 | CVV required for every tokenized charge | `EnlacePagoRecurrente` with manual affiliation |
-| 9 | USD only | Amounts are in US dollars |
-| 10 | Amex excluded on the non-3DS route | Use 3DS or a payment link |
-| 11 | Nequi, VISA Direct, and non-3DS charges require enablement | Contact Wompi support |
-| 12 | `recurring.get()` answers 403 in development mode | Use `recurring.list()` (a new link lands on the last page) |
-| 13 | The Wompi Guatemala and Panama hosts do not exist | Only El Salvador (`region: "sv"`) is supported |
+| #   | Limitation                                                 | Workaround                                                         |
+| --- | ---------------------------------------------------------- | ------------------------------------------------------------------ |
+| 1   | No refund or card void API                                 | Manual refund from the panel; VISA Direct void requires enablement |
+| 2   | No disputes or chargebacks API                             | Handle manually with Wompi                                         |
+| 3   | No payouts or split payments                               | A single merchant receives each charge                             |
+| 4   | No server-side idempotency                                 | Use `idExterno` and reconcile by lookup or webhook                 |
+| 5   | No settlements API                                         | Wompi panel exports                                                |
+| 6   | No sandbox                                                 | Per-business development mode, simulated with CVV `111`            |
+| 7   | Webhooks only for successful transactions                  | Query `GET /TransaccionCompra/{id}`                                |
+| 8   | CVV required for every tokenized charge                    | `EnlacePagoRecurrente` with manual affiliation                     |
+| 9   | USD only                                                   | Amounts are in US dollars                                          |
+| 10  | Amex excluded on the non-3DS route                         | Use 3DS or a payment link                                          |
+| 11  | Nequi, VISA Direct, and non-3DS charges require enablement | Contact Wompi support                                              |
+| 12  | `recurring.get()` answers 403 in development mode          | Use `recurring.list()` (a new link lands on the last page)         |
+| 13  | The Wompi Guatemala and Panama hosts do not exist          | Only El Salvador (`region: "sv"`) is supported                     |
 
 ---
 
@@ -63,7 +64,7 @@ There is no settlement, liquidation, or bank reconciliation endpoint. `wompi.sta
 
 ## 6. No sandbox: development mode is per business
 
-There is no test host or *sandbox* credentials. To test:
+There is no test host or _sandbox_ credentials. To test:
 
 1. In the Wompi panel, set the business to **development mode**.
 2. By default, every transaction for that business is authorized as successful and **is not charged**.
@@ -75,11 +76,11 @@ There is no test host or *sandbox* credentials. To test:
 
 Do not use `esReal` for this: in a check against the live API (2026-09-27) with the business in development mode, the API responses and the transaction detail came back with **`esReal: true`** while the message read "Esta no es una transacción real…". The reliable flag is **`estaProductivo`** from `business.get()` (or `GET /Aplicativo`): it is `false` while the business is in development.
 
-| Flag | Where | Reliable to detect development mode? |
-|---|---|---|
-| `estaProductivo` | `business.get()` / `GET /Aplicativo`, `/EnlacePago` responses | **Yes** |
-| `EsProductiva` | Webhook payload | Not independently verified; do not use it as the only signal |
-| `esReal` | API responses and transaction detail | **No**: it came back `true` in development mode |
+| Flag             | Where                                                         | Reliable to detect development mode?                         |
+| ---------------- | ------------------------------------------------------------- | ------------------------------------------------------------ |
+| `estaProductivo` | `business.get()` / `GET /Aplicativo`, `/EnlacePago` responses | **Yes**                                                      |
+| `EsProductiva`   | Webhook payload                                               | Not independently verified; do not use it as the only signal |
+| `esReal`         | API responses and transaction detail                          | **No**: it came back `true` in development mode              |
 
 :::danger
 To decide whether a transaction is real, check the application's `estaProductivo` before charging — not the transaction's `esReal` flag.
@@ -142,10 +143,10 @@ That is why `getRegionEndpoints("gt" | "pa")` throws a `WompiError` with code `W
 
 ## What you can do
 
-| Need | How to solve it |
-|---|---|
-| Charge cards without handling sensitive data | [Payment Links](/en/guides/payment-links) |
-| Recurring charges | [Recurring Payments](/en/guides/recurring) with manual affiliation |
-| Confirm a payment succeeded | [Webhooks](/en/guides/webhooks) + [Transactions](/en/guides/transactions) lookup |
-| Test the integration without charging | Per-business development mode (see above) |
-| Reconcile sales | `statistics.daily()` + panel exports |
+| Need                                         | How to solve it                                                                  |
+| -------------------------------------------- | -------------------------------------------------------------------------------- |
+| Charge cards without handling sensitive data | [Payment Links](/en/guides/payment-links)                                        |
+| Recurring charges                            | [Recurring Payments](/en/guides/recurring) with manual affiliation               |
+| Confirm a payment succeeded                  | [Webhooks](/en/guides/webhooks) + [Transactions](/en/guides/transactions) lookup |
+| Test the integration without charging        | Per-business development mode (see above)                                        |
+| Reconcile sales                              | `statistics.daily()` + panel exports                                             |

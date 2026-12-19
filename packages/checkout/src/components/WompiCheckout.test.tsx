@@ -1,7 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { WompiProvider } from "@wompikit/react";
 import type { TokenizeCardOutput } from "@wompikit/types";
-import React from "react";
 import { describe, expect, it, vi } from "vitest";
 import { CheckoutProvider } from "../context/CheckoutContext.js";
 import type { CartItem } from "../types.js";

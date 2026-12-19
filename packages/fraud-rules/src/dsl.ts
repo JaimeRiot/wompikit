@@ -1,11 +1,5 @@
 import { nanoid } from "nanoid";
-import type {
-  ComparisonOperator,
-  FraudAction,
-  FraudRule,
-  RuleCondition,
-  TransactionContext,
-} from "./types.js";
+import type { ComparisonOperator, FraudAction, FraudRule, TransactionContext } from "./types.js";
 
 export class RuleBuilder {
   private rule: FraudRule;

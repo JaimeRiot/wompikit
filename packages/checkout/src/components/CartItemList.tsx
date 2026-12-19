@@ -1,4 +1,3 @@
-import type React from "react";
 import { useWompiCheckout } from "../context/CheckoutContext.js";
 import { ShoppingBagIcon, TrashIcon } from "./icons.js";
 

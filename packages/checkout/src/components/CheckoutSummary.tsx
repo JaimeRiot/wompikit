@@ -1,4 +1,3 @@
-import type React from "react";
 import { useWompiCheckout } from "../context/CheckoutContext.js";
 import { CartItemList } from "./CartItemList.js";
 import { CouponInput, type CouponInputProps } from "./CouponInput.js";

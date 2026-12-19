@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CARD_BRANDS, detectCardBrand } from "./card-brands.js";
+import { detectCardBrand } from "./card-brands.js";
 import { formatCardNumber, formatExpiry, validateExpiry } from "./formatters.js";
 import { validateLuhn } from "./luhn.js";
 

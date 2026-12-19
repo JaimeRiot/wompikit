@@ -6,9 +6,9 @@ import { app } from "../src/app.js";
 import { db } from "../src/db/index.js";
 import { webhookDeliveries, webhooksConfig } from "../src/db/schema.js";
 import {
-  UnsafeWebhookUrlError,
   assertSafeWebhookUrl,
   isPrivateAddress,
+  UnsafeWebhookUrlError,
 } from "../src/utils/url-safety.js";
 
 const PASSWORD = "Password123!";

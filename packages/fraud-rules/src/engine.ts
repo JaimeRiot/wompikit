@@ -1,5 +1,4 @@
 import type {
-  ComparisonOperator,
   FraudAction,
   FraudRule,
   RiskAssessment,
