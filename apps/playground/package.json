@@ -16,7 +16,7 @@
     "@wompikit/react": "workspace:*",
     "@wompikit/types": "workspace:*",
     "@wompikit/webhooks": "workspace:*",
-    "next": "^14.2.24",
+    "next": "^15.5.29",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
