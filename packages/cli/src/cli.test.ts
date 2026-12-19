@@ -374,7 +374,8 @@ describe("@wompikit/cli listen signature enforcement", () => {
 
       expect(res.status).toBe(200);
       await expect(res.json()).resolves.toEqual({ received: true, event: "transaction.approved" });
-      expect(logs.some((line) => line.includes("Monto: no informado"))).toBe(true);
+      // Match the value alone: ANSI color codes may wrap "no informado".
+      expect(logs.some((line) => line.includes("no informado"))).toBe(true);
     });
   });
 
