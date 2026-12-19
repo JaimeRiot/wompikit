@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wompikit"
+version = "0.1.0"
+description = "Community Python SDK for the Wompi El Salvador REST API"
+readme = "README.md"
+authors = [{ name = "Jaime Flores", email = "dev@wompikit.dev" }]
+license = { text = "MIT" }
+requires-python = ">=3.9"
+# Zero external dependencies: the client is built on the standard library (urllib).
+dependencies = []
+
+[project.urls]
+Homepage = "https://wompikit.dev"
+Repository = "https://github.com/JaimeRiot/openpisv"

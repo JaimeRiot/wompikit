@@ -1,0 +1,44 @@
+{
+  "name": "@wompikit/billing",
+  "version": "0.2.0",
+  "description": "Production-grade SaaS billing, subscriptions lifecycle, proration, and dunning engine for Wompi Central America",
+  "license": "MIT",
+  "author": "Jaime Flores <dev@wompikit.dev>",
+  "sideEffects": false,
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./adapters/*": {
+      "types": "./dist/adapters/*.d.ts",
+      "import": "./dist/adapters/*.js",
+      "require": "./dist/adapters/*.cjs"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@wompikit/core": "workspace:*",
+    "@wompikit/types": "workspace:*",
+    "@wompikit/webhooks": "workspace:*",
+    "nanoid": "^5.1.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.9",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.2",
+    "vitest": "^5.0.1"
+  }
+}

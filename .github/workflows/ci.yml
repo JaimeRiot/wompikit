@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Lint, Typecheck, Test & Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v3
+        with:
+          version: 11.25.0
+
+      - name: Setup Node.js (22 LTS)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check code formatting and linting (Biome)
+        run: pnpm lint
+
+      - name: Typecheck (Turborepo)
+        run: pnpm typecheck
+
+      - name: Run unit & integration tests
+        run: pnpm test
+
+      - name: Build all packages
+        run: pnpm build
+
+      - name: Build documentation site
+        run: pnpm --filter @wompikit/docs build
+
+  sdk-python:
+    name: SDK tests (Python)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Python SDK tests (stdlib unittest)
+        working-directory: sdks/python
+        run: python3 -m unittest discover -s tests -v
+
+  sdk-php:
+    name: SDK tests (PHP)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install PHP dependencies
+        working-directory: sdks/php
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Run PHP SDK tests (PHPUnit)
+        working-directory: sdks/php
+        run: vendor/bin/phpunit --no-coverage

@@ -1,0 +1,23 @@
+{
+  "name": "@wompikit/docs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sitio de documentación de WompiKit para Wompi El Salvador",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.32.1",
+    "astro": "^5.4.2",
+    "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.8.2"
+  }
+}

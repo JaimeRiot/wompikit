@@ -1,0 +1,49 @@
+{
+  "name": "@wompikit/checkout",
+  "version": "1.0.0",
+  "description": "Hosted-style drop-in checkout experience with multi-item cart, coupon engine, and shipping calculator for Wompi Central America",
+  "license": "MIT",
+  "author": "Jaime Flores <dev@wompikit.dev>",
+  "sideEffects": ["**/*.css"],
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./styles/*": "./src/styles/*"
+  },
+  "files": ["dist", "src/styles"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@wompikit/core": "workspace:*",
+    "@wompikit/react": "workspace:*",
+    "@wompikit/types": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "jsdom": "^30.0.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.2",
+    "vitest": "^5.0.1"
+  }
+}
