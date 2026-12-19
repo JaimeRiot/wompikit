@@ -1,5 +1,34 @@
 # @wompikit/checkout
 
+## 2.0.0
+
+### Major Changes
+
+- e29c43f: ⚠️ BREAKING: `WompiCheckout` no longer approves a simulated payment when `onProcessPayment` is missing.
+  - **No implicit mock approvals.** When no `onProcessPayment` handler is provided, the checkout now ends in a visible error ("Pago No Procesado" with an explicit "el checkout no tiene un manejador de pagos" message) instead of silently approving a random `AUTH-XXXXXX` payment.
+  - **New `simulatePayment` prop (default `false`).** Demos, playgrounds and tests must opt in explicitly. When enabled without a handler, the checkout approves a simulated payment labelled "Simulación — sin cargo real" and uses a `SIM-` prefixed authorization code, so a simulation can never be confused with a real charge. The payment step also shows a "Modo demo" notice before paying.
+  - `apps/playground` now passes `simulatePayment` explicitly and labels the demo in its UI.
+
+### Patch Changes
+
+- e29c43f: Restore the `"use client"` directive in the published bundles. `treeshake: true` made esbuild drop the banner ("Module level directives cause errors when bundled ... was ignored"), so importing `@wompikit/checkout` from a Next.js Server Component failed. Tree shaking is no longer enabled for this entry (matching `@wompikit/react`) and a regression test now builds the real tsup config and asserts the directive is the first line of both `dist/index.js` and `dist/index.cjs`.
+- e29c43f: Package metadata cleanup: correct `sideEffects` flags, drop unused dependencies, and declare the test runner explicitly.
+  - **`sideEffects` is now declared on every package**: `false` for the libraries with no side-effectful imports, and `["**/*.css"]` for `@wompikit/react` and `@wompikit/checkout`, whose stylesheets consumers import through `./styles/*` (a plain `false` would let bundlers tree-shake the CSS import away).
+  - **Removed unused dependencies** (verified with an import grep across `src/` and `test/`): `@wompikit/types` from `@wompikit/analytics` and `@wompikit/dte`, `zod` from `@wompikit/fraud-rules` and `@wompikit/whatsapp`, `nanoid` from `@wompikit/dte`, and `msw` from `@wompikit/core`.
+  - **`vitest` is now declared** in `@wompikit/core`, `@wompikit/cli`, `create-wompikit`, `@wompikit/types` and `@wompikit/webhooks` (their `test` scripts used it without declaring it), and all packages now pin the same major (`^5.0.1`; `@wompikit/dte`, `@wompikit/fraud-rules` and `@wompikit/whatsapp` were on `^3.0.7`).
+  - `@wompikit/types`' test suite now asserts the real contract instead of self-referential literals: the canonical `WompiErrorCode` map at runtime and the published type surface with `expectTypeOf`, which is checked by `tsc --noEmit`.
+- Updated dependencies [e29c43f]
+- Updated dependencies [e29c43f]
+- Updated dependencies [e29c43f]
+- Updated dependencies [e29c43f]
+- Updated dependencies [e29c43f]
+- Updated dependencies [e29c43f]
+- Updated dependencies [e29c43f]
+- Updated dependencies [e29c43f]
+  - @wompikit/core@2.0.0
+  - @wompikit/types@2.0.0
+  - @wompikit/react@2.0.0
+
 ## 1.0.0
 
 ### Major Changes

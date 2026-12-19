@@ -1,6 +1,6 @@
 {
   "name": "@wompikit/whatsapp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "WhatsApp Business Cloud API transactional notifications for WompiKit",
   "sideEffects": false,
   "type": "module",
