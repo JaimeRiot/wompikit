@@ -33,6 +33,13 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # GitHub's dependency graph cannot resolve versions from a pnpm 11
+      # lockfile (it reports every package with a null version), so the
+      # Dependabot alerts it raises are not reliable. `pnpm audit` reads the
+      # real lockfile and is the authoritative gate.
+      - name: Audit dependencies
+        run: pnpm audit --audit-level=high
+
       - name: Check code formatting and linting (Biome)
         run: pnpm lint
 
