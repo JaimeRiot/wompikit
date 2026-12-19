@@ -39,11 +39,13 @@ jobs:
       - name: Typecheck (Turborepo)
         run: pnpm typecheck
 
-      - name: Run unit & integration tests
-        run: pnpm test
-
+      # Build before tests: create-wompikit --local verifies that packages/*/dist
+      # exists, and it has no workspace dependencies for turbo to build first.
       - name: Build all packages
         run: pnpm build
+
+      - name: Run unit & integration tests
+        run: pnpm test
 
       - name: Build documentation site
         run: pnpm --filter @wompikit/docs build
