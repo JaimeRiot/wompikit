@@ -154,9 +154,13 @@ export default defineConfig({
           link: "/changelog",
         },
       ],
-      social: {
-        github: "https://github.com/JaimeRiot/openpisv",
-      },
+      social: [
+        {
+          icon: "github",
+          label: "GitHub",
+          href: "https://github.com/JaimeRiot/wompikit",
+        },
+      ],
     }),
   ],
 });

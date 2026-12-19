@@ -107,7 +107,7 @@ export const dteDocumentSchema = z.object({
   receptor: dteReceptorSchema,
   cuerpoDocumento: z.array(dteCuerpoItemSchema).min(1),
   resumen: dteResumenSchema,
-  extension: z.record(z.unknown()).optional(),
+  extension: z.record(z.string(), z.unknown()).optional(),
   apendice: z
     .array(
       z.object({

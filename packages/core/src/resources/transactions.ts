@@ -58,7 +58,7 @@ const configurationSchema = z.object({
   notificarTransaccionCliente: z.boolean().nullish(),
 });
 
-const additionalDataSchema = z.record(z.string()).nullish();
+const additionalDataSchema = z.record(z.string(), z.string()).nullish();
 
 const createTransactionSchema = z.object({
   tarjetaCreditoDebido: directChargeCardSchema.nullish(),
@@ -174,7 +174,7 @@ const cancelVisaDirectSchema = z.object({
 
 function validationError(error: z.ZodError): WompiError {
   return WompiError.validation(
-    error.errors.map((e) => `${e.path.join(".")}: ${e.message}`).join(", "),
+    error.issues.map((e) => `${e.path.join(".")}: ${e.message}`).join(", "),
     error
   );
 }

@@ -11,7 +11,7 @@ import type { HttpClient } from "../http.js";
 
 const qrSchema = z.object({
   urlEnlacePago: z.string().url(),
-  datosAdicionales: z.record(z.unknown()).nullish(),
+  datosAdicionales: z.record(z.string(), z.unknown()).nullish(),
 });
 
 const finalizeSchema = z.object({
@@ -20,7 +20,7 @@ const finalizeSchema = z.object({
   codigoAutorizacion: z.string().nullish(),
   identificadorTransaccion: z.string().nullish(),
   mensajeRespuesta: z.string().nullish(),
-  datosAdicionales: z.record(z.unknown()).nullish(),
+  datosAdicionales: z.record(z.string(), z.unknown()).nullish(),
 });
 
 export class QrResource {
@@ -33,7 +33,7 @@ export class QrResource {
     const validated = qrSchema.safeParse(input);
     if (!validated.success) {
       throw WompiError.validation(
-        validated.error.errors.map((e) => `${e.path.join(".")}: ${e.message}`).join(", "),
+        validated.error.issues.map((e) => `${e.path.join(".")}: ${e.message}`).join(", "),
         validated.error
       );
     }
@@ -54,7 +54,7 @@ export class QrResource {
     const validated = finalizeSchema.safeParse(input);
     if (!validated.success) {
       throw WompiError.validation(
-        validated.error.errors.map((e) => `${e.path.join(".")}: ${e.message}`).join(", "),
+        validated.error.issues.map((e) => `${e.path.join(".")}: ${e.message}`).join(", "),
         validated.error
       );
     }

@@ -24,12 +24,12 @@
   },
   "dependencies": {
     "@wompikit/types": "workspace:*",
-    "nanoid": "^5.0.9"
+    "nanoid": "^6.0.2"
   },
   "devDependencies": {
     "@types/node": "^22.13.9",
-    "tsup": "^8.5.0",
-    "typescript": "^5.8.2",
-    "vitest": "^5.0.1"
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
   }
 }

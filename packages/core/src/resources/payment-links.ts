@@ -88,7 +88,7 @@ const createPaymentLinkSchema = z
     configuracion: configuracionSchema.nullish(),
     vigencia: vigenciaSchema.nullish(),
     limitesDeUso: limitesDeUsoSchema.nullish(),
-    datosAdicionales: z.record(z.string()).nullish(),
+    datosAdicionales: z.record(z.string(), z.string()).nullish(),
     idGrupoTarjetas: z.string().max(50).nullish(),
   })
   .strict();
@@ -106,7 +106,7 @@ export class PaymentLinksResource {
     const validated = createPaymentLinkSchema.safeParse(input);
     if (!validated.success) {
       throw WompiError.validation(
-        validated.error.errors.map((e) => `${e.path.join(".")}: ${e.message}`).join(", "),
+        validated.error.issues.map((e) => `${e.path.join(".")}: ${e.message}`).join(", "),
         validated.error
       );
     }

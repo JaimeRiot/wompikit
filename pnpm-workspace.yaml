@@ -8,3 +8,11 @@ allowBuilds:
   esbuild: true
   msw: true
   sharp: true
+
+# Security overrides for transitive dependencies without a patched release
+# available for every consumer (see pnpm audit).
+overrides:
+  cross-spawn: "^7.1.2"
+  fast-uri: "^3.1.9"
+  semver: "^7.8.6"
+  css-what: "^8.1.0"
