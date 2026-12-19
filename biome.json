@@ -51,5 +51,17 @@
     "formatter": {
       "trailingCommas": "none"
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": [
+        "**/.changeset/**",
+        "**/.github/ISSUE_TEMPLATE/**",
+        "**/.github/pull_request_template.md"
+      ],
+      "formatter": {
+        "enabled": false
+      }
+    }
+  ]
 }

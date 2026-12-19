@@ -1,6 +1,6 @@
 ---
-
-## "@wompikit/checkout": major
+"@wompikit/checkout": major
+---
 
 ⚠️ BREAKING: `WompiCheckout` no longer approves a simulated payment when `onProcessPayment` is missing.
 

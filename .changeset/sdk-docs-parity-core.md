@@ -1,6 +1,6 @@
 ---
-
-## "@wompikit/core": major
+"@wompikit/core": major
+---
 
 ⚠️ BREAKING: alineación con la documentación oficial de Wompi (`docs.wompi.sv`, revisada 2026-10-06).
 
