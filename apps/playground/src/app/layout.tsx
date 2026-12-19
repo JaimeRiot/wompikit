@@ -13,7 +13,7 @@ const archivo = Archivo({
 });
 
 const DOCS_URL = process.env.NEXT_PUBLIC_DOCS_URL ?? "http://localhost:4321/es/";
-const REPO_URL = "https://github.com/JaimeRiot/openpisv";
+const REPO_URL = "https://github.com/JaimeRiot/wompikit";
 
 export const metadata: Metadata = {
   title: "WompiKit Playground — Entorno de prueba",

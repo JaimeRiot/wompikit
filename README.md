@@ -6,7 +6,7 @@
 
 Un monorepo modular con librerías independientes para TypeScript, PHP y Python, pensado para equipos que necesitan construir integraciones de pago mantenibles sin repetir la misma infraestructura en cada proyecto.
 
-[![CI](https://github.com/JaimeRiot/openpisv/actions/workflows/ci.yml/badge.svg)](https://github.com/JaimeRiot/openpisv/actions/workflows/ci.yml)
+[![CI](https://github.com/JaimeRiot/wompikit/actions/workflows/ci.yml/badge.svg)](https://github.com/JaimeRiot/wompikit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](https://opensource.org/licenses/MIT)
 [![Node](https://img.shields.io/badge/Node-%3E%3D22.12-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![pnpm](https://img.shields.io/badge/pnpm-11.25.0-F69220?style=for-the-badge&logo=pnpm&logoColor=white)](https://pnpm.io/)
@@ -36,8 +36,8 @@ Los paquetes de WompiKit aún no están publicados en npm: `pnpm add @wompikit/.
 
 ```bash
 # 1. Clona y compila el monorepo (Node.js ^22.12, ^24 o >=26 y pnpm 11.25)
-git clone https://github.com/JaimeRiot/openpisv.git
-cd openpisv
+git clone https://github.com/JaimeRiot/wompikit.git
+cd wompikit
 pnpm install && pnpm build
 
 # 2. Genera un proyecto Next.js enlazado a los paquetes locales
@@ -161,7 +161,7 @@ flowchart TB
 ### Mapa del repositorio
 
 ```text
-openpisv/
+wompikit/
 ├── packages/
 │   ├── types/               Contratos de la API de Wompi y eventos
 │   ├── core/                Cliente HTTP, OAuth2, reintentos y recursos
@@ -512,7 +512,7 @@ Compatible con PHP 8.1+ y frameworks modernos como Laravel, Symfony y WordPress.
 
 ```bash
 # Aún no publicado en Packagist: usa un repositorio de tipo path o copia el directorio
-composer config repositories.wompikit path ../openpisv/sdks/php
+composer config repositories.wompikit path ../wompikit/sdks/php
 composer require wompikit/wompikit:@dev
 ```
 
@@ -688,8 +688,8 @@ El secreto se toma de `--secret`, de `WOMPI_WEBHOOK_SECRET` o del `.env` del dir
 ### 8. Levantar el monorepo completo
 
 ```bash
-git clone https://github.com/JaimeRiot/openpisv.git
-cd openpisv
+git clone https://github.com/JaimeRiot/wompikit.git
+cd wompikit
 pnpm install
 pnpm build
 ```
@@ -783,7 +783,7 @@ Requisitos: Node.js 22 LTS, pnpm 11.25, Nginx o Caddy como proxy inverso y un ge
 
 ```bash
 # 1. Clonar e instalar
-git clone https://github.com/JaimeRiot/openpisv.git /opt/wompikit
+git clone https://github.com/JaimeRiot/wompikit.git /opt/wompikit
 cd /opt/wompikit
 corepack enable
 corepack prepare pnpm@11.25.0 --activate
@@ -878,7 +878,7 @@ El SDK de PHP está pensado para backends y sitios PHP 8.1 o superior, incluidos
 
 ```bash
 # Mientras no esté publicado en Packagist
-composer config repositories.wompikit path ../openpisv/sdks/php
+composer config repositories.wompikit path ../wompikit/sdks/php
 composer require wompikit/wompikit:@dev
 ```
 

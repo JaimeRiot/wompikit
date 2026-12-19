@@ -15,4 +15,4 @@ dependencies = []
 
 [project.urls]
 Homepage = "https://wompikit.dev"
-Repository = "https://github.com/JaimeRiot/openpisv"
+Repository = "https://github.com/JaimeRiot/wompikit"

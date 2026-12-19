@@ -7,11 +7,11 @@ Thank you for your interest in making WompiKit the best payment platform for Cen
 
 ## Workflow
 
-1. **Fork the repository** on GitHub: [https://github.com/JaimeRiot/openpisv](https://github.com/JaimeRiot/openpisv).
+1. **Fork the repository** on GitHub: [https://github.com/JaimeRiot/wompikit](https://github.com/JaimeRiot/wompikit).
 2. **Clone your fork**:
    ```bash
-   git clone https://github.com/your-username/openpisv.git
-   cd openpisv
+   git clone https://github.com/your-username/wompikit.git
+   cd wompikit
    ```
 3. **Install dependencies**:
    ```bash
