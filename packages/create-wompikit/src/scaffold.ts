@@ -59,8 +59,8 @@ function wompikitDependencies(local: boolean): Record<string, string> {
   };
 }
 
-const TYPESCRIPT_VERSION = "^5.8.0";
-const TYPES_NODE_VERSION = "^22.0.0";
+const TYPESCRIPT_VERSION = "^6.0.3";
+const TYPES_NODE_VERSION = "^22.20.2";
 
 const ENV_TEMPLATE = `# Credenciales Wompi El Salvador (https://wompi.sv)
 WOMPI_CLIENT_ID="tu_client_id_aqui"
@@ -124,6 +124,9 @@ const TSCONFIG_NEXT = {
     resolveJsonModule: true,
     isolatedModules: true,
     incremental: true,
+    // TypeScript 6 no longer auto-includes @types/node: the route handlers read
+    // process.env, so Node types must be declared explicitly.
+    types: ["node"],
     plugins: [{ name: "next" }],
     paths: { "@/*": ["./*"] },
   },
@@ -291,7 +294,7 @@ function buildPackageJson(
       },
       dependencies: {
         ...wompikitDependencies(local),
-        next: "^15.5.24",
+        next: "^16.5.3",
         react: "^19.0.0",
         "react-dom": "^19.0.0",
       },

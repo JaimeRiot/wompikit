@@ -15,7 +15,9 @@
       "**/.next/**",
       "**/.astro/**",
       "**/*.tsbuildinfo",
-      "sdks/php/vendor/**"
+      "sdks/php/vendor/**",
+      "apps/*/tsconfig.json",
+      "apps/*/next-env.d.ts"
     ]
   },
   "formatter": {

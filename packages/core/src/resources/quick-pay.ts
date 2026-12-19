@@ -17,7 +17,7 @@ const quickPaySchema = z.object({
       notificarTransaccionCliente: z.boolean().nullish(),
     })
     .optional(),
-  datosAdicionales: z.record(z.unknown()).nullish(),
+  datosAdicionales: z.record(z.string(), z.unknown()).nullish(),
   idExterno: z.string().nullish(),
 });
 
@@ -34,7 +34,7 @@ export class QuickPayResource {
     const validated = quickPaySchema.safeParse(input);
     if (!validated.success) {
       throw WompiError.validation(
-        validated.error.errors.map((e) => `${e.path.join(".")}: ${e.message}`).join(", "),
+        validated.error.issues.map((e) => `${e.path.join(".")}: ${e.message}`).join(", "),
         validated.error
       );
     }

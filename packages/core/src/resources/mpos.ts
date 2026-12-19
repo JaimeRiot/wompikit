@@ -26,11 +26,9 @@ const mposTxSchema = z.object({
   tlv: z.string().min(1, "tlv is required"),
   posId: z.string().min(1, "posId is required"),
   tipoTransaccion: z.union([z.literal(4), z.literal(5)], {
-    errorMap: () => ({
-      message: "tipoTransaccion is required and must be 4 (MPosChip) or 5 (MPosContactless)",
-    }),
+    error: "tipoTransaccion is required and must be 4 (MPosChip) or 5 (MPosContactless)",
   }),
-  datosAdicionales: z.record(z.string()).nullish(),
+  datosAdicionales: z.record(z.string(), z.string()).nullish(),
 });
 
 const bandaTxSchema = z.object({
@@ -42,7 +40,7 @@ const bandaTxSchema = z.object({
   monto: z.number().positive("monto must be positive"),
   tarjetaBan: z.string().min(1, "tarjetaBan is required"),
   llaveTarjetaBan: z.string().min(1, "llaveTarjetaBan is required"),
-  datosAdicionales: z.record(z.string()).nullish(),
+  datosAdicionales: z.record(z.string(), z.string()).nullish(),
 });
 
 const sendReceiptSchema = z.object({
@@ -83,7 +81,7 @@ export class MposResource {
     const validated = mposTxSchema.safeParse(input);
     if (!validated.success) {
       throw WompiError.validation(
-        validated.error.errors.map((e) => `${e.path.join(".")}: ${e.message}`).join(", "),
+        validated.error.issues.map((e) => `${e.path.join(".")}: ${e.message}`).join(", "),
         validated.error
       );
     }
@@ -100,7 +98,7 @@ export class MposResource {
     const validated = bandaTxSchema.safeParse(input);
     if (!validated.success) {
       throw WompiError.validation(
-        validated.error.errors.map((e) => `${e.path.join(".")}: ${e.message}`).join(", "),
+        validated.error.issues.map((e) => `${e.path.join(".")}: ${e.message}`).join(", "),
         validated.error
       );
     }
@@ -121,7 +119,7 @@ export class MposResource {
     const validated = sendReceiptSchema.safeParse(input);
     if (!validated.success) {
       throw WompiError.validation(
-        validated.error.errors.map((e) => `${e.path.join(".")}: ${e.message}`).join(", "),
+        validated.error.issues.map((e) => `${e.path.join(".")}: ${e.message}`).join(", "),
         validated.error
       );
     }
@@ -161,7 +159,7 @@ export class MposResource {
     const validated = solicitarMposSchema.safeParse(input);
     if (!validated.success) {
       throw WompiError.validation(
-        validated.error.errors.map((e) => `${e.path.join(".")}: ${e.message}`).join(", "),
+        validated.error.issues.map((e) => `${e.path.join(".")}: ${e.message}`).join(", "),
         validated.error
       );
     }
@@ -186,7 +184,7 @@ export class MposResource {
     const validated = registrarMposSchema.safeParse(inputs);
     if (!validated.success) {
       throw WompiError.validation(
-        validated.error.errors.map((e) => `${e.path.join(".")}: ${e.message}`).join(", "),
+        validated.error.issues.map((e) => `${e.path.join(".")}: ${e.message}`).join(", "),
         validated.error
       );
     }

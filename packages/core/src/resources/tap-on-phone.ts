@@ -25,7 +25,7 @@ export class TapOnPhoneResource {
     const validated = tapOnPhoneSchema.safeParse(input);
     if (!validated.success) {
       throw WompiError.validation(
-        validated.error.errors.map((e) => `${e.path.join(".")}: ${e.message}`).join(", "),
+        validated.error.issues.map((e) => `${e.path.join(".")}: ${e.message}`).join(", "),
         validated.error
       );
     }
