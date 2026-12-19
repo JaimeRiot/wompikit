@@ -184,9 +184,8 @@ wompikit/
 │   ├── php/                 SDK comunitario para PHP
 │   └── python/              SDK comunitario para Python
 ├── docs/
-│   ├── DEPLOYMENT.md        Puertos, integración y modelo de despliegue
-│   └── WOMPIKIT_MASTER_PLAN.md
-└── .github/workflows/       CI y release con Changesets
+│   └── DEPLOYMENT.md        Puertos, integración y modelo de despliegue
+└── .github/workflows/       CI, CodeQL, Dependency Review y release con Changesets
 ```
 
 ## Instalación y uso de cada librería
