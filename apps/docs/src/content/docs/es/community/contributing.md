@@ -7,11 +7,11 @@ description: Cómo contribuir al proyecto WompiKit, enviar Pull Requests y repor
 
 ## Flujo de Trabajo
 
-1. **Haz un Fork** del repositorio en GitHub: [https://github.com/JaimeRiot/openpisv](https://github.com/JaimeRiot/openpisv).
+1. **Haz un Fork** del repositorio en GitHub: [https://github.com/JaimeRiot/wompikit](https://github.com/JaimeRiot/wompikit).
 2. **Clona tu repositorio**:
    ```bash
-   git clone https://github.com/tu-usuario/openpisv.git
-   cd openpisv
+   git clone https://github.com/tu-usuario/wompikit.git
+   cd wompikit
    ```
 3. **Instala dependencias**:
    ```bash

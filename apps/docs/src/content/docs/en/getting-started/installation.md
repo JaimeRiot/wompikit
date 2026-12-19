@@ -28,8 +28,8 @@ Sizes are measured on the ESM build in `dist/` (default gzip level) and are appr
 The packages are not published on npm yet: `pnpm add @wompikit/core` and `npx create-wompikit` return 404. Until the first release, build the monorepo and link the packages with pnpm:
 
 ```bash
-git clone https://github.com/JaimeRiot/openpisv.git
-cd openpisv
+git clone https://github.com/JaimeRiot/wompikit.git
+cd wompikit
 pnpm install
 pnpm build
 node packages/create-wompikit/dist/index.js my-store --template nextjs-app --local
@@ -43,9 +43,9 @@ If you already have a project, link the packages you use with `link:` in `packag
 
 ```yaml
 overrides:
-  "@wompikit/core": "link:/path/to/openpisv/packages/core"
-  "@wompikit/types": "link:/path/to/openpisv/packages/types"
-  "@wompikit/webhooks": "link:/path/to/openpisv/packages/webhooks"
+  "@wompikit/core": "link:/path/to/wompikit/packages/core"
+  "@wompikit/types": "link:/path/to/wompikit/packages/types"
+  "@wompikit/webhooks": "link:/path/to/wompikit/packages/webhooks"
 ```
 
 Also add `@wompikit/react` and `@wompikit/checkout` if you use the UI layer, and `@wompikit/cli` as a dev dependency.

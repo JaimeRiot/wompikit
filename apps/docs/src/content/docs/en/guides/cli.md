@@ -12,8 +12,8 @@ The packages are not published on npm yet. Until the first release, run the tool
 ## Prepare the monorepo
 
 ```bash
-git clone https://github.com/JaimeRiot/openpisv.git
-cd openpisv
+git clone https://github.com/JaimeRiot/wompikit.git
+cd wompikit
 pnpm install
 pnpm build
 ```
