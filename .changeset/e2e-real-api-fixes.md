@@ -1,5 +1,4 @@
 ---
-
 "@wompikit/types": major
 "@wompikit/core": major
 "@wompikit/react": major

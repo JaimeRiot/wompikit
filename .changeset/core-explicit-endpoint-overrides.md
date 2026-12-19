@@ -1,6 +1,6 @@
 ---
-
-## "@wompikit/core": minor
+"@wompikit/core": minor
+---
 
 Custom endpoint configuration no longer breaks OAuth:
 

@@ -1,6 +1,6 @@
 ---
-
-## "create-wompikit": minor
+"create-wompikit": minor
+---
 
 Scaffold fixes for local onboarding:
 

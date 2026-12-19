@@ -1,6 +1,6 @@
 ---
-
-## "@wompikit/types": major
+"@wompikit/types": major
+---
 
 ⚠️ BREAKING: tipos alineados con `docs.wompi.sv` (revisado 2026-10-06).
 

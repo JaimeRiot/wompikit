@@ -1,6 +1,6 @@
 ---
-
-## "@wompikit/api": major
+"@wompikit/api": major
+---
 
 ⚠️ BREAKING: the API now fails fast on missing secrets and encrypts the credentials vault at rest.
 

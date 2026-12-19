@@ -1,6 +1,6 @@
 ---
-
-## "@wompikit/cli": patch
+"@wompikit/cli": patch
+---
 
 `wompikit listen` hardening (audit findings: listener crash + LAN bind):
 

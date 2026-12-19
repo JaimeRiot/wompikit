@@ -1,6 +1,6 @@
 ---
-
-## "create-wompikit": patch
+"create-wompikit": patch
+---
 
 Scaffolded projects now actually compile and run:
 
