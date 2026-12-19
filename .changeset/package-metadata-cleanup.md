@@ -1,4 +1,5 @@
 ---
+
 "@wompikit/analytics": patch
 "@wompikit/billing": patch
 "@wompikit/checkout": patch

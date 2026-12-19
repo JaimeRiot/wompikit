@@ -1,4 +1,5 @@
 ---
+
 title: Core Concepts
 description: Architectural principles, money handling, and transaction lifecycle in WompiKit.
 ---

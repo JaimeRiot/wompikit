@@ -419,17 +419,15 @@ export default function PaymentLinksPage() {
           open
           className="modal-backdrop"
           aria-label={`Código QR de ${showQrModal.name}`}
-          onClick={() => setShowQrModal(null)}
+          onClick={(e) => {
+            // Only close when the backdrop itself is clicked, not the card inside it.
+            if (e.target === e.currentTarget) setShowQrModal(null);
+          }}
           onKeyDown={(e) => {
             if (e.key === "Escape") setShowQrModal(null);
           }}
         >
-          <div
-            className="modal-card"
-            onClick={(e) => e.stopPropagation()}
-            onKeyDown={(e) => e.stopPropagation()}
-            style={{ maxWidth: "380px", textAlign: "center" }}
-          >
+          <div className="modal-card" style={{ maxWidth: "380px", textAlign: "center" }}>
             <div
               style={{
                 display: "flex",

@@ -1,7 +1,9 @@
 ## Descripción del Cambio
+
 <!-- Explica qué cambia este PR y por qué es necesario. -->
 
 ## Tipo de Cambio
+
 - [ ] `feat`: Nueva funcionalidad
 - [ ] `fix`: Corrección de un error
 - [ ] `docs`: Cambios en documentación
@@ -10,6 +12,7 @@
 - [ ] `chore`: Tareas de build, dependencias o mantenimiento
 
 ## Checklist de Calidad y Principios WompiKit
+
 - [ ] El código sigue las reglas de TypeScript estricto (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`).
 - [ ] `pnpm lint` y `pnpm typecheck` pasan sin errores ni advertencias.
 - [ ] Se incluyeron pruebas unitarias / de integración con cobertura apropiada.

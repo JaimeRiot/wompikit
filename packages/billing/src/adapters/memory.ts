@@ -67,9 +67,9 @@ export class MemoryAdapter implements StorageAdapter {
     return results;
   }
 
-  async listSubscriptions(filter?: { status?: SubscriptionStatus | undefined }): Promise<
-    Subscription[]
-  > {
+  async listSubscriptions(filter?: {
+    status?: SubscriptionStatus | undefined;
+  }): Promise<Subscription[]> {
     const all = Array.from(this.subscriptions.values());
     if (filter?.status) {
       return all.filter((s) => s.status === filter.status).map((s) => structuredClone(s));

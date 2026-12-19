@@ -1,4 +1,5 @@
 ---
+
 title: CLI and create-wompikit
 description: Generate projects with create-wompikit and use the CLI to diagnose credentials and test webhooks locally.
 ---
@@ -35,11 +36,11 @@ Once the packages are published on npm, omit `--local` and use `npx create-wompi
 
 ### Templates
 
-| Template | What it includes |
-| --- | --- |
-| `nextjs-app` | Next.js App Router with the `POST /api/webhooks` route that verifies the signature and parses the event. Next.js loads `.env` automatically. |
-| `express-api` | Express server with `GET /health`, `GET /account` and `POST /webhooks/wompi`. Scripts use `node --env-file=.env`. |
-| `node-script` | TypeScript script that creates a payment link. Scripts use `node --env-file=.env`. |
+| Template      | What it includes                                                                                                                             |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `nextjs-app`  | Next.js App Router with the `POST /api/webhooks` route that verifies the signature and parses the event. Next.js loads `.env` automatically. |
+| `express-api` | Express server with `GET /health`, `GET /account` and `POST /webhooks/wompi`. Scripts use `node --env-file=.env`.                            |
+| `node-script` | TypeScript script that creates a payment link. Scripts use `node --env-file=.env`.                                                           |
 
 Every generated project includes `.env` and `.env.example` with example values, `.gitignore` and a `README.md` with the next steps. With the example values you can test webhooks without real Wompi credentials.
 

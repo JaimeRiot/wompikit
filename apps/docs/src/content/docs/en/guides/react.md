@@ -1,4 +1,5 @@
 ---
+
 title: React components
 description: WompiProvider, card form, 3D Secure, payment status and hooks from @wompikit/react.
 ---
@@ -35,13 +36,13 @@ import { WompiCardForm, WompiProvider } from "@wompikit/react";
 </WompiProvider>;
 ```
 
-| Prop | Type | Description |
-| --- | --- | --- |
-| `client` | `WompiClient` | Existing client. When provided, `clientId` and `clientSecret` are ignored. |
-| `clientId` | `string` | Client ID from the Wompi application. |
-| `clientSecret` | `string` | Client Secret from the Wompi application. |
-| `region` | `"sv"` | Wompi region; defaults to `"sv"`. |
-| `locale` | `"es" \| "en"` | Language for labels and messages; defaults to `"es"`. |
+| Prop           | Type           | Description                                                                |
+| -------------- | -------------- | -------------------------------------------------------------------------- |
+| `client`       | `WompiClient`  | Existing client. When provided, `clientId` and `clientSecret` are ignored. |
+| `clientId`     | `string`       | Client ID from the Wompi application.                                      |
+| `clientSecret` | `string`       | Client Secret from the Wompi application.                                  |
+| `region`       | `"sv"`         | Wompi region; defaults to `"sv"`.                                          |
+| `locale`       | `"es" \| "en"` | Language for labels and messages; defaults to `"es"`.                      |
 
 :::danger
 Passing `clientSecret` to `WompiProvider` in the browser exposes the secret. In production, pass a `client` connected to your backend or use a payment link or hosted checkout.
@@ -56,16 +57,16 @@ Validates the card number with Luhn, the expiration date and the CVV before call
   submitText="Tokenize card"
   onSuccess={(token) => console.log(token.token, token.tarjetaEnmascarada)}
   onError={(error) => console.error(error.message)}
-/>
+/>;
 ```
 
-| Prop | Type | Description |
-| --- | --- | --- |
-| `onSuccess` | `(token: TokenizeCardOutput) => void` | Receives the token and masked card. |
-| `onError` | `(error: Error) => void` | Receives validation or network errors. |
-| `submitText` | `string` | Button text; defaults to the active language. |
-| `className` | `string` | Extra class for the form. |
-| `disabled` | `boolean` | Disables the fields and the button. |
+| Prop         | Type                                  | Description                                   |
+| ------------ | ------------------------------------- | --------------------------------------------- |
+| `onSuccess`  | `(token: TokenizeCardOutput) => void` | Receives the token and masked card.           |
+| `onError`    | `(error: Error) => void`              | Receives validation or network errors.        |
+| `submitText` | `string`                              | Button text; defaults to the active language. |
+| `className`  | `string`                              | Extra class for the form.                     |
+| `disabled`   | `boolean`                             | Disables the fields and the button.           |
 
 Send the generated token to your backend to charge the transaction. See [Card tokenization](/en/guides/tokenization) for the one-CVV-per-charge limit.
 
@@ -80,25 +81,25 @@ Shows the 3D Secure challenge in an iframe and waits for the `WOMPI_3DS_COMPLETE
   onSuccess={() => setStatus("Authentication completed")}
   onFailure={(reason) => setError(reason)}
   onClose={() => setShowChallenge(false)}
-/>
+/>;
 ```
 
-| Prop | Type | Description |
-| --- | --- | --- |
-| `challengeUrl` | `string` | Challenge URL returned by the API when creating the transaction. |
-| `isOpen` | `boolean` | Controls whether the challenge is visible. |
-| `onSuccess` | `() => void` | Authentication completed. |
-| `onFailure` | `(reason: string) => void` | Authentication failed. |
-| `onClose` | `() => void` | The challenge was closed. |
-| `expectedOrigin` | `string` | Allowed origin for the bridge message; defaults to the origin of `challengeUrl`. |
-| `title` | `string` | Dialog title. |
+| Prop             | Type                       | Description                                                                      |
+| ---------------- | -------------------------- | -------------------------------------------------------------------------------- |
+| `challengeUrl`   | `string`                   | Challenge URL returned by the API when creating the transaction.                 |
+| `isOpen`         | `boolean`                  | Controls whether the challenge is visible.                                       |
+| `onSuccess`      | `() => void`               | Authentication completed.                                                        |
+| `onFailure`      | `(reason: string) => void` | Authentication failed.                                                           |
+| `onClose`        | `() => void`               | The challenge was closed.                                                        |
+| `expectedOrigin` | `string`                   | Allowed origin for the bridge message; defaults to the origin of `challengeUrl`. |
+| `title`          | `string`                   | Dialog title.                                                                    |
 
 ## WompiStatus
 
 Shows a transaction result with labels in the active language. It accepts a status directly or a `TransactionDetail` object.
 
 ```tsx
-<WompiStatus status="ExitosaAprobada" authCode="AUTH-123" cardLast4="1111" />
+<WompiStatus status="ExitosaAprobada" authCode="AUTH-123" cardLast4="1111" />;
 ```
 
 Props: `status`, `transaction`, `authCode`, `cardLast4`, `message` and `className`. When there is neither a status nor a transaction, it renders nothing.
@@ -111,7 +112,7 @@ For return pages after a Wompi redirect. It reads the transaction identifier fro
 <WompiRedirectHandler
   onApproved={(tx) => console.log("Approved", tx.idTransaccion)}
   onDeclined={(tx) => console.log("Declined", tx.resultadoTransaccion)}
-/>
+/>;
 ```
 
 :::caution
@@ -124,12 +125,12 @@ Ready-to-use button to start a quick payment. It accepts `amount` (USD), `text`,
 
 ## Hooks
 
-| Hook | Returns |
-| --- | --- |
-| `useWompiContext()` | `{ client, region, locale }` from the provider. |
-| `useWompiClient()` | The provider's `WompiClient`. |
-| `useWompiCard()` | Card form state and validation, plus `tokenize()` and `reset()`. |
-| `usePaymentLink(options?)` | `link`, `isLoading`, `error`, `createLink(input)` and `fetchLink(id)`. |
+| Hook                             | Returns                                                                                                                                                                         |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `useWompiContext()`              | `{ client, region, locale }` from the provider.                                                                                                                                 |
+| `useWompiClient()`               | The provider's `WompiClient`.                                                                                                                                                   |
+| `useWompiCard()`                 | Card form state and validation, plus `tokenize()` and `reset()`.                                                                                                                |
+| `usePaymentLink(options?)`       | `link`, `isLoading`, `error`, `createLink(input)` and `fetchLink(id)`.                                                                                                          |
 | `useTransactionStatus(options?)` | `transaction`, `status`, `isApproved`, `isDeclined`, `isPending`, `isLoading`, `error` and `refetch()`. Accepts `idTransaccion`, `pollIntervalMs`, `onSuccess` and `onDecline`. |
 
 ## From browser to server

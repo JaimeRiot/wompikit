@@ -1,4 +1,5 @@
 ---
+
 title: Quickstart
 description: Create your first payment link and receive the payment notification with WompiKit.
 ---
@@ -95,7 +96,7 @@ Wompi **only sends webhooks for successful transactions**: you will not receive 
 
 ## 4. Test in Development
 
-Wompi has no *sandbox*: test mode is enabled per business in the Wompi panel. To tell whether the business is in development mode, use `estaProductivo` from `business.get()` (`false` = development mode); do **not** rely on `esReal`, which came back `true` even in development mode (verified against the live API). To simulate a decline, send CVV `111` on a normal payment (it does not apply to 3DS or to tokenized charges).
+Wompi has no _sandbox_: test mode is enabled per business in the Wompi panel. To tell whether the business is in development mode, use `estaProductivo` from `business.get()` (`false` = development mode); do **not** rely on `esReal`, which came back `true` even in development mode (verified against the live API). To simulate a decline, send CVV `111` on a normal payment (it does not apply to 3DS or to tokenized charges).
 
 To test your webhook endpoint locally, use the WompiKit CLI:
 

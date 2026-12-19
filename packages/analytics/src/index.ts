@@ -6,7 +6,7 @@
  * @packageDocumentation
  */
 
-export * from "./types.js";
-export * from "./metrics.js";
 export * from "./cohorts.js";
+export * from "./metrics.js";
 export * from "./reconciliation.js";
+export * from "./types.js";

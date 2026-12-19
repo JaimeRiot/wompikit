@@ -1,6 +1,6 @@
 import { WompiCardForm, WompiStatus } from "@wompikit/react";
 import type { TokenizeCardOutput, TransactionResult } from "@wompikit/types";
-import React, { useState } from "react";
+import { useState } from "react";
 import { useWompiCheckout } from "../context/CheckoutContext.js";
 import type { Coupon } from "../types.js";
 import { CheckoutProgress } from "./CheckoutProgress.js";
@@ -43,8 +43,7 @@ export function WompiCheckout({
   logoUrl,
   className,
 }: WompiCheckoutProps) {
-  const { step, prevStep, setStep, summary, customerInfo, isProcessing, setIsProcessing } =
-    useWompiCheckout();
+  const { step, prevStep, setStep, summary, customerInfo, setIsProcessing } = useWompiCheckout();
 
   const [paymentResult, setPaymentResult] = useState<{
     status: TransactionResult;

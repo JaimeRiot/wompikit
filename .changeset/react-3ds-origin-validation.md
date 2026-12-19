@@ -1,6 +1,6 @@
 ---
-"@wompikit/react": minor
----
+
+## "@wompikit/react": minor
 
 `WompiThreeDsChallenge` no longer trusts 3DS bridge messages from arbitrary origins:
 

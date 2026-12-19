@@ -1,5 +1,5 @@
 import type { Customer, Plan, Subscription } from "@wompikit/billing";
-import { calculatePlanMonthlyCents, calculateSubscriptionMonthlyCents } from "./metrics.js";
+import { calculatePlanMonthlyCents } from "./metrics.js";
 import type { CohortCell, CohortMatrix, CohortRow } from "./types.js";
 
 export interface BuildCohortMatrixParams {

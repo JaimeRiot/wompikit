@@ -6,21 +6,22 @@
 
 ## 1. Convenciones de Código y Estilo
 
-* **TypeScript Estricto:** Todo el código debe compilar con `strict: true`, `noUncheckedIndexedAccess: true` y `exactOptionalPropertyTypes: true`. No se permite el uso de `any`, `@ts-ignore` o `@ts-expect-error` sin justificación explícita documentada en código.
-* **Biome:** Utilizamos [Biome](https://biomejs.dev/) para formateo y análisis estático de código.
+- **TypeScript Estricto:** Todo el código debe compilar con `strict: true`, `noUncheckedIndexedAccess: true` y `exactOptionalPropertyTypes: true`. No se permite el uso de `any`, `@ts-ignore` o `@ts-expect-error` sin justificación explícita documentada en código.
+- **Biome:** Utilizamos [Biome](https://biomejs.dev/) para formateo y análisis estático de código.
+
   ```bash
   pnpm lint
   pnpm format
   ```
-* **Límites de Complejidad:**
-  * Máximo 50 líneas por función.
-  * Máximo 400 líneas por archivo.
-  * Máximo 4 niveles de anidación.
-  * Máximo 5 parámetros por función (usar objetos tipados para más).
-* **Idioma:**
-  * Código, nombres de variables, tipos, comentarios técnicos y mensajes de commit en **inglés**.
-  * Documentación para usuarios finales en `apps/docs`: **bilingüe** (español prioritario, inglés secundario).
-  * Mensajes de error en `WompiError`: mensaje técnico en inglés con campo `messageLocalized` en español.
+- **Límites de Complejidad:**
+  - Máximo 50 líneas por función.
+  - Máximo 400 líneas por archivo.
+  - Máximo 4 niveles de anidación.
+  - Máximo 5 parámetros por función (usar objetos tipados para más).
+- **Idioma:**
+  - Código, nombres de variables, tipos, comentarios técnicos y mensajes de commit en **inglés**.
+  - Documentación para usuarios finales en `apps/docs`: **bilingüe** (español prioritario, inglés secundario).
+  - Mensajes de error en `WompiError`: mensaje técnico en inglés con campo `messageLocalized` en español.
 
 ---
 
@@ -37,30 +38,32 @@ Seguimos estrictamente la especificación [Conventional Commits v1.0.0](https://
 ```
 
 ### Tipos Permitidos:
-* `feat`: Nueva funcionalidad o capacidad.
-* `fix`: Corrección de un bug.
-* `docs`: Cambios únicamente en documentación.
-* `test`: Adición o refactorización de pruebas automatizadas.
-* `refactor`: Cambio de código que no arregla un bug ni añade una funcionalidad.
-* `perf`: Mejora de rendimiento.
-* `chore`: Tareas de mantenimiento, dependencias o tooling.
-* `ci`: Modificaciones en pipelines de CI/CD (GitHub Actions).
+
+- `feat`: Nueva funcionalidad o capacidad.
+- `fix`: Corrección de un bug.
+- `docs`: Cambios únicamente en documentación.
+- `test`: Adición o refactorización de pruebas automatizadas.
+- `refactor`: Cambio de código que no arregla un bug ni añade una funcionalidad.
+- `perf`: Mejora de rendimiento.
+- `chore`: Tareas de mantenimiento, dependencias o tooling.
+- `ci`: Modificaciones en pipelines de CI/CD (GitHub Actions).
 
 ### Ejemplos:
-* `feat(core): add single-flight promise mutex to OAuth token manager`
-* `fix(webhooks): use timing-safe comparison to prevent timing attacks`
-* `docs(readme): add bilingual quickstart guide for Next.js 14`
+
+- `feat(core): add single-flight promise mutex to OAuth token manager`
+- `fix(webhooks): use timing-safe comparison to prevent timing attacks`
+- `docs(readme): add bilingual quickstart guide for Next.js 14`
 
 ---
 
 ## 3. Flujo de Trabajo con Ramas (Git Workflow)
 
-* **Rama Principal:** `main` siempre representa la versión estable y candidata a release.
-* **Ramas de Trabajo:**
-  * `feat/<nombre>` para nuevas características.
-  * `fix/<nombre>` para correcciones de bugs.
-  * `chore/<nombre>` para mantenimiento.
-* **No se permiten commits directos a `main` ni force pushes.** Todo cambio debe ingresar vía Pull Request.
+- **Rama Principal:** `main` siempre representa la versión estable y candidata a release.
+- **Ramas de Trabajo:**
+  - `feat/<nombre>` para nuevas características.
+  - `fix/<nombre>` para correcciones de bugs.
+  - `chore/<nombre>` para mantenimiento.
+- **No se permiten commits directos a `main` ni force pushes.** Todo cambio debe ingresar vía Pull Request.
 
 ---
 
@@ -78,7 +81,7 @@ El asistente te preguntará qué paquetes han cambiado, el tipo de incremento Se
 
 ## 5. Arquitectura de Dependencias del Monorepo
 
-* `@wompikit/types`: Paquete hoja. Cero dependencias hacia otros paquetes de WompiKit.
-* `@wompikit/core`: Solo depende de `@wompikit/types`. Prohibido depender de frameworks frontend (React, Next, Vue).
-* `@wompikit/webhooks`: Standalone. No debe depender de `@wompikit/core`.
-* Toda operación de red debe admitir `AbortSignal` e `Idempotency-Key`.
+- `@wompikit/types`: Paquete hoja. Cero dependencias hacia otros paquetes de WompiKit.
+- `@wompikit/core`: Solo depende de `@wompikit/types`. Prohibido depender de frameworks frontend (React, Next, Vue).
+- `@wompikit/webhooks`: Standalone. No debe depender de `@wompikit/core`.
+- Toda operación de red debe admitir `AbortSignal` e `Idempotency-Key`.

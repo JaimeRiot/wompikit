@@ -1,12 +1,12 @@
 import type { ParsedWebhookEvent } from "@wompikit/webhooks";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
-  WhatsAppClient,
   buildPaymentReceiptTemplate,
   buildSubscriptionAlertTemplate,
   createWhatsAppWebhookBridge,
   isValidCentralAmericanPhone,
   normalizeCentralAmericanPhone,
+  WhatsAppClient,
 } from "../src/index.js";
 
 describe("@wompikit/whatsapp", () => {

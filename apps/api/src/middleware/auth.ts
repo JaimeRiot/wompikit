@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 import { createMiddleware } from "hono/factory";
 import { db } from "../db/index.js";
 import { apiKeys, tenants } from "../db/schema.js";
-import { type TokenPayload, hashApiKey, verifyJwt } from "../utils/auth.js";
+import { hashApiKey, type TokenPayload, verifyJwt } from "../utils/auth.js";
 
 declare module "hono" {
   interface ContextVariableMap {

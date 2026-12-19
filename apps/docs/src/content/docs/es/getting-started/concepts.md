@@ -1,4 +1,5 @@
 ---
+
 title: Conceptos Clave
 description: Principios de arquitectura, manejo monetario y ciclo de vida de transacciones en WompiKit.
 ---
@@ -31,7 +32,7 @@ Guarda siempre los montos de tus compras y saldos en centavos enteros (`integer`
 
 En transacciones financieras distribuidas, una caída de red entre tu servidor y Wompi puede dejar en duda si el cobro se ejecutó o no.
 
-`@wompikit/core` reintenta de forma transparente ante errores de red y respuestas `429`/`5xx`, con retroceso exponencial (*exponential backoff* con fluctuación) y un máximo de 3 intentos:
+`@wompikit/core` reintenta de forma transparente ante errores de red y respuestas `429`/`5xx`, con retroceso exponencial (_exponential backoff_ con fluctuación) y un máximo de 3 intentos:
 
 - Intento 1: ~500 ms
 - Intento 2: ~1,000 ms
@@ -83,7 +84,7 @@ Recuerda que los webhooks **solo notifican transacciones exitosas**: para los de
 
 ## 5. Principio P7: Integridad y Psicología Ética
 
-WompiKit promueve interfaces de pago claras y transparentes. Rechazamos patrones oscuros (*dark patterns*):
+WompiKit promueve interfaces de pago claras y transparentes. Rechazamos patrones oscuros (_dark patterns_):
 
 - No usamos temporizadores falsos de cuenta regresiva.
 - No ocultamos comisiones ni costos adicionales.

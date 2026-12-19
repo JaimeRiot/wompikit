@@ -1,4 +1,5 @@
 ---
+
 title: "@wompikit/core"
 description: Reference for the WompiClient class, its resources, and utilities in @wompikit/core.
 ---
@@ -37,22 +38,22 @@ The SDK **only retries `GET`**. Wompi implements no server-side idempotency (it 
 
 ### Available Resources
 
-| Property | Endpoints | Description |
-|---|---|---|
-| `wompi.paymentLinks` | `/EnlacePago` | Create, list (with validity, name, application, active and id filters), fetch, update, activate/deactivate, and manage images (`multipart/form-data`, with `esPrincipal`). |
-| `wompi.recurring` | `/EnlacePagoRecurrente` | Recurring payment links, subscribers, deactivation, and image management. |
-| `wompi.transactions` | `/TransaccionCompra` | Create (with or without 3DS, tokenized, or VISA Direct), list (with date, amount, account, payment method, result, email and application filters), fetch, and void VISA Direct transfers. |
-| `wompi.tokenization` | `/Tokenizacion` | Tokenize cards, list tokenized cards (paged), and delete them. |
-| `wompi.qr` | `/TransaccionCompra/PagoQr` | Create and finalize QR Wompi payment transactions. |
-| `wompi.bitcoin` | `/TransaccionCompra/Bitcoin` | Create Bitcoin payment transactions. |
-| `wompi.quickPay` | `/TransaccionCompra/Quick-pay` | Create Quick Pay charges (QR generated from a link). |
-| `wompi.account` | `/Cuenta` | Fetch the account, delete it, and update its address. |
-| `wompi.business` | `/Aplicativo` | Application data (`get`, `getById`) and mPOS activation. |
-| `wompi.tapOnPhone` | `/Cuenta/{idAplicativo}/TapOnPhone` | Enroll or remove a Tap on Phone device. |
-| `wompi.mpos` | `/Mpos`, `/TransaccionCompra/Mpos` | Request, register, activate, and deactivate terminals; chip or stripe charges; multipart signature upload; receipt emailing. |
-| `wompi.statistics` | `/TransaccionCompra/estadistica/diaria` | Daily transaction statistics. |
-| `wompi.receipts` | `/TransaccionCompra/{id}/comprobante` | Transaction receipt. |
-| `wompi.regions` | `/api/Regiones` | ISO regions (departments and municipalities) for addresses. |
+| Property             | Endpoints                               | Description                                                                                                                                                                               |
+| -------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `wompi.paymentLinks` | `/EnlacePago`                           | Create, list (with validity, name, application, active and id filters), fetch, update, activate/deactivate, and manage images (`multipart/form-data`, with `esPrincipal`).                |
+| `wompi.recurring`    | `/EnlacePagoRecurrente`                 | Recurring payment links, subscribers, deactivation, and image management.                                                                                                                 |
+| `wompi.transactions` | `/TransaccionCompra`                    | Create (with or without 3DS, tokenized, or VISA Direct), list (with date, amount, account, payment method, result, email and application filters), fetch, and void VISA Direct transfers. |
+| `wompi.tokenization` | `/Tokenizacion`                         | Tokenize cards, list tokenized cards (paged), and delete them.                                                                                                                            |
+| `wompi.qr`           | `/TransaccionCompra/PagoQr`             | Create and finalize QR Wompi payment transactions.                                                                                                                                        |
+| `wompi.bitcoin`      | `/TransaccionCompra/Bitcoin`            | Create Bitcoin payment transactions.                                                                                                                                                      |
+| `wompi.quickPay`     | `/TransaccionCompra/Quick-pay`          | Create Quick Pay charges (QR generated from a link).                                                                                                                                      |
+| `wompi.account`      | `/Cuenta`                               | Fetch the account, delete it, and update its address.                                                                                                                                     |
+| `wompi.business`     | `/Aplicativo`                           | Application data (`get`, `getById`) and mPOS activation.                                                                                                                                  |
+| `wompi.tapOnPhone`   | `/Cuenta/{idAplicativo}/TapOnPhone`     | Enroll or remove a Tap on Phone device.                                                                                                                                                   |
+| `wompi.mpos`         | `/Mpos`, `/TransaccionCompra/Mpos`      | Request, register, activate, and deactivate terminals; chip or stripe charges; multipart signature upload; receipt emailing.                                                              |
+| `wompi.statistics`   | `/TransaccionCompra/estadistica/diaria` | Daily transaction statistics.                                                                                                                                                             |
+| `wompi.receipts`     | `/TransaccionCompra/{id}/comprobante`   | Transaction receipt.                                                                                                                                                                      |
+| `wompi.regions`      | `/api/Regiones`                         | ISO regions (departments and municipalities) for addresses.                                                                                                                               |
 
 The instance also exposes `wompi.authManager` (OAuth2 token management) and `wompi.httpClient` (low-level HTTP client).
 

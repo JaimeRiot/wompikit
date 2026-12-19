@@ -11,12 +11,14 @@
   --wompi-error: #b42318;
   --wompi-success: #007a55;
   --wompi-warning: #8a5300;
-  --wompi-font: var(--font-archivo, system-ui), -apple-system, BlinkMacSystemFont, "Segoe UI",
-    Roboto, sans-serif;
+  --wompi-font:
+    var(--font-archivo, system-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
 }
 
 .wompi-card-form {
-  font-family: var(--font-archivo, system-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+  font-family:
+    var(--font-archivo, system-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     sans-serif;
   color: var(--wompi-text);
   background-color: var(--wompi-bg);
@@ -62,7 +64,9 @@
   background-color: var(--wompi-input-bg);
   color: var(--wompi-text);
   outline: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
   width: 100%;
   box-sizing: border-box;
 }
@@ -97,12 +101,10 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  transition: background-color 0.15s ease, opacity 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    opacity 0.15s ease;
   width: 100%;
-}
-
-.wompi-btn:hover:not(:disabled) {
-  background-color: var(--wompi-primary-hover);
 }
 
 .wompi-btn:focus-visible {
@@ -113,6 +115,10 @@
 .wompi-btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+.wompi-btn:hover:not(:disabled) {
+  background-color: var(--wompi-primary-hover);
 }
 
 .wompi-badge {
@@ -153,6 +159,7 @@
   }
 
   [style*="animation: spin"] {
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must override the inline animation */
     animation: none !important;
   }
 }

@@ -89,7 +89,7 @@ export function useTransactionStatus(
             optionsRef.current?.onDecline?.(tx);
           }
         }
-      } catch (err: unknown) {
+      } catch {
         clearInterval(interval);
       }
     }, pollIntervalMs);

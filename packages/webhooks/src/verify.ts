@@ -75,7 +75,7 @@ export function verifyWebhookSignature(input: VerifyWebhookSignatureInput): Womp
   let parsed: WompiWebhookPayload;
   try {
     parsed = JSON.parse(payload) as WompiWebhookPayload;
-  } catch (err) {
+  } catch {
     throw WebhookError.malformed("Failed to parse webhook payload JSON");
   }
 

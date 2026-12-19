@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useWompiContext } from "../context/WompiContext.js";
 
 export interface WompiThreeDsChallengeProps {
@@ -86,7 +86,6 @@ export function WompiThreeDsChallenge({
       : "Bank security verification (3D Secure)");
 
   return (
-    // biome-ignore lint/a11y/useSemanticElements: Backdrop modal container
     <div
       role="dialog"
       aria-modal="true"

@@ -4,7 +4,9 @@
   "description": "Hosted-style drop-in checkout experience with multi-item cart, coupon engine, and shipping calculator for Wompi Central America",
   "license": "MIT",
   "author": "Jaime Flores <dev@wompikit.dev>",
-  "sideEffects": ["**/*.css"],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -17,7 +19,10 @@
     },
     "./styles/*": "./src/styles/*"
   },
-  "files": ["dist", "src/styles"],
+  "files": [
+    "dist",
+    "src/styles"
+  ],
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",

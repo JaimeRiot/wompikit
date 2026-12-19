@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  DEFAULT_DUNNING_RETRIES,
   calculateNextRetry,
+  DEFAULT_DUNNING_RETRIES,
   handleFailedPayment,
   handleSuccessfulPayment,
 } from "../src/dunning.js";

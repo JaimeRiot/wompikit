@@ -1,4 +1,5 @@
 ---
+
 title: Payment Links
 description: Creating, retrieving, and managing checkout links with WompiKit.
 ---
@@ -42,20 +43,20 @@ console.log("QR code:", link.urlQrCodeEnlace);
 
 ### Creation fields
 
-| Field | Type | Required | Description |
-|---|---|---|---|
-| `nombreProducto` | `string` | Yes | Product name shown to the customer (max 500). |
-| `monto` | `number` | No | Amount in **dollars** (minimum `0.01`). If omitted or `null`, the payer types the amount. |
-| `identificadorEnlaceComercio` | `string` | No | Your internal reference; included in reports and webhooks (max 500). |
-| `infoProducto` | `object` | No | `descripcionProducto` and `urlImagenProducto` (public URL of the main image). |
-| `configuracion` | `object` | No | `urlRedirect`, `urlRetorno`, `urlWebhook`, `esMontoEditable`, `esCantidadEditable`, `cantidadPorDefecto`, `duracionInterfazIntentoMinutos` (10–60), `emailsNotificacion`, `telefonosNotificacion`, `notificarTransaccionCliente`. |
-| `vigencia` | `object` | No | `fechaInicio` and `fechaFin` (ISO 8601). |
-| `limitesDeUso` | `object` | No | `cantidadMaximaPagosExitosos` and `cantidadMaximaPagosFallidos`. |
-| `formaPago` | `object` | No | `permitirTarjetaCreditoDebido`, `permitirPagoConPuntoAgricola`, `permitirPagoEnCuotasAgricola`, `permitirPagoEnBitcoin`, `permitePagoQuickPay`, `permitePagoNequi`. |
-| `cantidadMaximaCuotas` | `number` | No | Maximum installments allowed (1–12, 18, 24, 36). |
-| `datosAdicionales` | `object` | No | Key/value pairs included in reports and webhooks. |
-| `idGrupoTarjetas` | `string` | No | Restricts the link to a card group from the panel. |
-| `idAplicativo` | `string` | No | Application the link belongs to. |
+| Field                         | Type     | Required | Description                                                                                                                                                                                                                       |
+| ----------------------------- | -------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `nombreProducto`              | `string` | Yes      | Product name shown to the customer (max 500).                                                                                                                                                                                     |
+| `monto`                       | `number` | No       | Amount in **dollars** (minimum `0.01`). If omitted or `null`, the payer types the amount.                                                                                                                                         |
+| `identificadorEnlaceComercio` | `string` | No       | Your internal reference; included in reports and webhooks (max 500).                                                                                                                                                              |
+| `infoProducto`                | `object` | No       | `descripcionProducto` and `urlImagenProducto` (public URL of the main image).                                                                                                                                                     |
+| `configuracion`               | `object` | No       | `urlRedirect`, `urlRetorno`, `urlWebhook`, `esMontoEditable`, `esCantidadEditable`, `cantidadPorDefecto`, `duracionInterfazIntentoMinutos` (10–60), `emailsNotificacion`, `telefonosNotificacion`, `notificarTransaccionCliente`. |
+| `vigencia`                    | `object` | No       | `fechaInicio` and `fechaFin` (ISO 8601).                                                                                                                                                                                          |
+| `limitesDeUso`                | `object` | No       | `cantidadMaximaPagosExitosos` and `cantidadMaximaPagosFallidos`.                                                                                                                                                                  |
+| `formaPago`                   | `object` | No       | `permitirTarjetaCreditoDebido`, `permitirPagoConPuntoAgricola`, `permitirPagoEnCuotasAgricola`, `permitirPagoEnBitcoin`, `permitePagoQuickPay`, `permitePagoNequi`.                                                               |
+| `cantidadMaximaCuotas`        | `number` | No       | Maximum installments allowed (1–12, 18, 24, 36).                                                                                                                                                                                  |
+| `datosAdicionales`            | `object` | No       | Key/value pairs included in reports and webhooks.                                                                                                                                                                                 |
+| `idGrupoTarjetas`             | `string` | No       | Restricts the link to a card group from the panel.                                                                                                                                                                                |
+| `idAplicativo`                | `string` | No       | Application the link belongs to.                                                                                                                                                                                                  |
 
 :::caution
 The API **ignores unknown fields**: sending `precio` (in cents) raises no error, but the link ends up with `monto: null` and the payer chooses how much to pay. Always use `monto` in dollars.

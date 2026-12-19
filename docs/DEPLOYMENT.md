@@ -33,14 +33,14 @@ No hay una base de datos compartida ni un proceso paraguas:
 
 ## 2. Puertos
 
-| Servicio | Puerto por defecto | Cómo se inicia | Comentario |
-| --- | --- | --- | --- |
-| Documentación (`apps/docs`) | `4321` | `pnpm --filter @wompikit/docs dev` o `preview` | Astro/Starlight; el build queda en `apps/docs/dist` |
-| Playground (`apps/playground`) | `3001` | `pnpm --filter @wompikit/playground dev` | Next.js; las rutas `/api/dev-mode`, `/api/payment-link` y `/api/webhooks` viven en el mismo puerto |
-| Panel demo (`apps/cloud`) | `3003` | `pnpm --filter @wompikit/cloud dev` | Next.js; sin variables de entorno ni backend |
-| API (`apps/api`) | `4000` | `pnpm --filter @wompikit/api dev` | Se cambia con `PORT`; expone `/health` y `/v1/*` |
-| CLI `wompikit listen` | `4242` | `npx wompikit listen` | Escucha en `127.0.0.1`; para Wompi se expone con un túnel (por ejemplo ngrok) |
-| API de Wompi | externo | — | `api.wompi.sv` e `id.wompi.sv`; no forma parte del despliegue |
+| Servicio                       | Puerto por defecto | Cómo se inicia                                 | Comentario                                                                                         |
+| ------------------------------ | ------------------ | ---------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Documentación (`apps/docs`)    | `4321`             | `pnpm --filter @wompikit/docs dev` o `preview` | Astro/Starlight; el build queda en `apps/docs/dist`                                                |
+| Playground (`apps/playground`) | `3001`             | `pnpm --filter @wompikit/playground dev`       | Next.js; las rutas `/api/dev-mode`, `/api/payment-link` y `/api/webhooks` viven en el mismo puerto |
+| Panel demo (`apps/cloud`)      | `3003`             | `pnpm --filter @wompikit/cloud dev`            | Next.js; sin variables de entorno ni backend                                                       |
+| API (`apps/api`)               | `4000`             | `pnpm --filter @wompikit/api dev`              | Se cambia con `PORT`; expone `/health` y `/v1/*`                                                   |
+| CLI `wompikit listen`          | `4242`             | `npx wompikit listen`                          | Escucha en `127.0.0.1`; para Wompi se expone con un túnel (por ejemplo ngrok)                      |
+| API de Wompi                   | externo            | —                                              | `api.wompi.sv` e `id.wompi.sv`; no forma parte del despliegue                                      |
 
 `pnpm dev` en la raíz usa Turborepo y levanta todas las tareas `dev` persistentes a la vez. Para trabajar en una sola pieza conviene usar `pnpm --filter <paquete> dev`. Ten en cuenta que `apps/api` se detiene si faltan sus tres secretos.
 
@@ -79,12 +79,12 @@ Aplicación Next.js 14 con dos tipos de piezas:
 
 Variables de entorno (todas opcionales):
 
-| Variable | Uso |
-| --- | --- |
-| `WOMPI_CLIENT_ID` | Credencial de Wompi para `dev-mode` y enlaces de pago reales |
-| `WOMPI_CLIENT_SECRET` | Secreto de Wompi; solo se usa en el servidor de Next.js |
-| `WOMPI_WEBHOOK_SECRET` | Secreto para validar webhooks externos |
-| `NEXT_PUBLIC_DOCS_URL` | URL del enlace "Documentación" del encabezado |
+| Variable               | Uso                                                          |
+| ---------------------- | ------------------------------------------------------------ |
+| `WOMPI_CLIENT_ID`      | Credencial de Wompi para `dev-mode` y enlaces de pago reales |
+| `WOMPI_CLIENT_SECRET`  | Secreto de Wompi; solo se usa en el servidor de Next.js      |
+| `WOMPI_WEBHOOK_SECRET` | Secreto para validar webhooks externos                       |
+| `NEXT_PUBLIC_DOCS_URL` | URL del enlace "Documentación" del encabezado                |
 
 Despliegue: necesita un runtime Node porque tiene rutas de servidor. No requiere base de datos. Si se publica con credenciales, hay que protegerlas como cualquier secreto de servidor y no versionar `.env.local`.
 
@@ -168,15 +168,15 @@ Sin llamadas a `apps/api` ni a Wompi.
 
 **No hace falta desplegar todo el repositorio para tener algo útil.** Cada artefacto tiene su propio ciclo:
 
-| Artefacto | Resultado del build | Destino típico | Runtime | Estado persistente |
-| --- | --- | --- | --- | --- |
-| `packages/*` | `dist/` | npm (Changesets) | No aplica | No |
-| `apps/docs` | `apps/docs/dist` estático | CDN / hosting estático | No | No |
-| `apps/playground` | `.next/` | Hosting Node para Next.js | Node | No |
-| `apps/cloud` | `.next/` | Hosting Node o estático adaptado | Node o ninguno | No |
-| `apps/api` | `dist/index.js` | Servidor o contenedor con volumen | Node | SQLite en volumen |
-| `sdks/php` | Código fuente | Packagist / Composer | No aplica | No |
-| `sdks/python` | Código fuente | PyPI | No aplica | No |
+| Artefacto         | Resultado del build       | Destino típico                    | Runtime        | Estado persistente |
+| ----------------- | ------------------------- | --------------------------------- | -------------- | ------------------ |
+| `packages/*`      | `dist/`                   | npm (Changesets)                  | No aplica      | No                 |
+| `apps/docs`       | `apps/docs/dist` estático | CDN / hosting estático            | No             | No                 |
+| `apps/playground` | `.next/`                  | Hosting Node para Next.js         | Node           | No                 |
+| `apps/cloud`      | `.next/`                  | Hosting Node o estático adaptado  | Node o ninguno | No                 |
+| `apps/api`        | `dist/index.js`           | Servidor o contenedor con volumen | Node           | SQLite en volumen  |
+| `sdks/php`        | Código fuente             | Packagist / Composer              | No aplica      | No                 |
+| `sdks/python`     | Código fuente             | PyPI                              | No aplica      | No                 |
 
 ### Topologías posibles
 

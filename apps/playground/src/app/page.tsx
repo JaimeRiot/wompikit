@@ -3,11 +3,11 @@
 import type { KeyboardEvent } from "react";
 import { useState } from "react";
 import { CheckoutTab } from "../components/CheckoutTab";
+import { LinkIcon, LockIcon, SendIcon, ShieldIcon, ShoppingBagIcon } from "../components/icons";
 import { PaymentLinksTab } from "../components/PaymentLinksTab";
 import { ThreeDsTab } from "../components/ThreeDsTab";
 import { TokenizationTab } from "../components/TokenizationTab";
 import { WebhooksTab } from "../components/WebhooksTab";
-import { LinkIcon, LockIcon, SendIcon, ShieldIcon, ShoppingBagIcon } from "../components/icons";
 
 const TABS = [
   { key: "checkout", label: "Pago guiado", icon: ShoppingBagIcon },
@@ -46,7 +46,7 @@ export default function PlaygroundPage() {
         </p>
       </div>
 
-      <nav className="tab-buttons" role="tablist" aria-label="Secciones del playground">
+      <div className="tab-buttons" role="tablist" aria-label="Secciones del playground">
         {TABS.map((tab, index) => {
           const Icon = tab.icon;
           const selected = activeTab === tab.key;
@@ -68,7 +68,7 @@ export default function PlaygroundPage() {
             </button>
           );
         })}
-      </nav>
+      </div>
 
       <section
         id={`panel-${activeTab}`}

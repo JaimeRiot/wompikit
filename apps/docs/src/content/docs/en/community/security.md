@@ -1,4 +1,5 @@
 ---
+
 title: Security Policy
 description: Responsible vulnerability disclosure and security standards for WompiKit.
 ---
@@ -7,13 +8,13 @@ The security of financial transactions and data confidentiality is our highest p
 
 ## Supported Versions
 
-| Package | Supported Versions |
-|---|---|
-| `@wompikit/core` | `>= 0.1.x` |
-| `@wompikit/webhooks` | `>= 0.1.x` |
-| `@wompikit/types` | `>= 0.1.x` |
-| `@wompikit/cli` | `>= 0.1.x` |
-| `create-wompikit` | `>= 0.1.x` |
+| Package              | Supported Versions |
+| -------------------- | ------------------ |
+| `@wompikit/core`     | `>= 0.1.x`         |
+| `@wompikit/webhooks` | `>= 0.1.x`         |
+| `@wompikit/types`    | `>= 0.1.x`         |
+| `@wompikit/cli`      | `>= 0.1.x`         |
+| `create-wompikit`    | `>= 0.1.x`         |
 
 ---
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CentralAmericaFraudPresets, FraudEngine, VelocityTracker, rule } from "../src/index.js";
+import { CentralAmericaFraudPresets, FraudEngine, rule, VelocityTracker } from "../src/index.js";
 
 describe("@wompikit/fraud-rules", () => {
   describe("Rule Builder DSL", () => {

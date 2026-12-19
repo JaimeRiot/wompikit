@@ -1,4 +1,5 @@
 ---
+
 title: "@wompikit/webhooks"
 description: Reference for the cryptographic verification functions and the webhook event parser.
 ---
@@ -129,10 +130,10 @@ export interface VerifyRedirectHashInput {
 
 ## Error Codes
 
-| Code | Meaning |
-|---|---|
-| `WEBHOOK_INVALID_SIGNATURE` | The signature does not match or is missing. |
-| `WEBHOOK_EXPIRED` | `FechaTransaccion` falls outside the tolerance window. |
-| `WEBHOOK_MALFORMED` | The payload is not a valid string or is not parseable JSON. |
-| `REDIRECT_INVALID_HASH` | The redirect URL `hash` does not match the computed one. |
-| `REDIRECT_MALFORMED` | The redirect URL could not be read (missing `url`/`params` or secret). |
+| Code                        | Meaning                                                                |
+| --------------------------- | ---------------------------------------------------------------------- |
+| `WEBHOOK_INVALID_SIGNATURE` | The signature does not match or is missing.                            |
+| `WEBHOOK_EXPIRED`           | `FechaTransaccion` falls outside the tolerance window.                 |
+| `WEBHOOK_MALFORMED`         | The payload is not a valid string or is not parseable JSON.            |
+| `REDIRECT_INVALID_HASH`     | The redirect URL `hash` does not match the computed one.               |
+| `REDIRECT_MALFORMED`        | The redirect URL could not be read (missing `url`/`params` or secret). |

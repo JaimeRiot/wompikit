@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { UnsafeReturnUrlError, createPortalSession, verifyPortalSession } from "../src/portal.js";
+import { createPortalSession, UnsafeReturnUrlError, verifyPortalSession } from "../src/portal.js";
 
 describe("Customer Portal Session Engine", () => {
   const secret = "super-secret-billing-key-12345";

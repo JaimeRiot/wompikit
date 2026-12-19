@@ -19,14 +19,14 @@ No environment variables are required: there is no API client and no `fetch` in 
 
 ## What is real vs. simulated
 
-| Area | Status |
-| --- | --- |
-| All page data | Example fixtures in the page components (`src/app/**/page.tsx`). |
-| "Probar conexión" (credentials) | `setTimeout` that simulates an OAuth ping. Nothing is sent to Wompi. |
-| Save credentials | Inline demo notice only. Nothing is stored. |
-| Saved cards | Example tokenized cards. Removing one only updates local state. |
-| Credential encryption | Implemented in the **backend** (`apps/api`): AES-256-GCM at rest. This UI does not use it. |
-| Region/environment toggles | Local React state only. |
+| Area                            | Status                                                                                     |
+| ------------------------------- | ------------------------------------------------------------------------------------------ |
+| All page data                   | Example fixtures in the page components (`src/app/**/page.tsx`).                           |
+| "Probar conexión" (credentials) | `setTimeout` that simulates an OAuth ping. Nothing is sent to Wompi.                       |
+| Save credentials                | Inline demo notice only. Nothing is stored.                                                |
+| Saved cards                     | Example tokenized cards. Removing one only updates local state.                            |
+| Credential encryption           | Implemented in the **backend** (`apps/api`): AES-256-GCM at rest. This UI does not use it. |
+| Region/environment toggles      | Local React state only.                                                                    |
 
 The real backend lives in [`apps/api`](../api) and is not wired to this app.
 

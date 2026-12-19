@@ -71,7 +71,9 @@ a {
   *,
   *::before,
   *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must override every rule */
     transition-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must override every rule */
     animation-duration: 0.01ms !important;
   }
 }
@@ -280,7 +282,9 @@ a {
   text-decoration: none;
   font-size: 0.9rem;
   font-weight: 500;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .nav-link:hover {
@@ -606,7 +610,10 @@ a {
   font-weight: 650;
   border-radius: 8px;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
   border: 1px solid transparent;
   text-decoration: none;
   text-align: center;
@@ -836,7 +843,9 @@ a {
   padding: 0.6rem 0.75rem;
   font-size: 1rem;
   color: var(--text-primary);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
   width: 100%;
   min-height: 44px;
 }
@@ -1063,7 +1072,9 @@ dialog.modal-backdrop,
   background-color: var(--bg-card-subtle);
   text-decoration: none;
   color: var(--text-primary);
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 }
 
 .quick-link:hover {

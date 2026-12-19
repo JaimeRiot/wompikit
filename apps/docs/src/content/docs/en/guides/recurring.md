@@ -1,4 +1,5 @@
 ---
+
 title: Recurring Payments & Subscriptions
 description: Creating and managing recurring payment links with WompiKit.
 ---
@@ -100,11 +101,11 @@ await wompi.recurring.deactivate("enl_rec_123");
 
 ## What does not exist
 
-| Missing capability | Workaround |
-|---|---|
-| Plans with configurable periods (weekly, yearly, etc.) | Only the `diaDePago` of each month is charged |
-| Free trials, proration, or dunning | Your own business logic; the API does not model them |
+| Missing capability                                             | Workaround                                              |
+| -------------------------------------------------------------- | ------------------------------------------------------- |
+| Plans with configurable periods (weekly, yearly, etc.)         | Only the `diaDePago` of each month is charged           |
+| Free trials, proration, or dunning                             | Your own business logic; the API does not model them    |
 | Recurring charge initiated through the API on a tokenized card | `EnlacePagoRecurrente` with manual customer affiliation |
-| Subscription events via webhook | Webhooks only notify successful transactions |
+| Subscription events via webhook                                | Webhooks only notify successful transactions            |
 
 See [Wompi SV API Limitations](/en/guides/limitations) for the full list.

@@ -1,4 +1,5 @@
 ---
+
 title: Limitaciones de la API de Wompi SV
 description: Capacidades que el API de Wompi El Salvador no expone y cómo trabajar alrededor de cada una.
 ---
@@ -11,21 +12,21 @@ Varias de estas limitaciones no tienen solución dentro del API: requieren proce
 
 ## Resumen
 
-| # | Limitación | Alternativa |
-|---|---|---|
-| 1 | Sin API de reembolsos ni anulaciones de tarjeta | Reembolso manual desde el panel; anulación VISA Direct requiere habilitación |
-| 2 | Sin API de disputas ni chargebacks | Gestión manual con Wompi |
-| 3 | Sin payouts ni split payments | Un solo comercio receptor por transacción |
-| 4 | Sin idempotencia del lado del servidor | Usar `idExterno` y reconciliar por consulta o webhook |
-| 5 | Sin API de liquidaciones | Exportes del panel de Wompi |
-| 6 | Sin sandbox | Modo desarrollo por negocio, simulado con CVV `111` |
-| 7 | Webhooks solo de transacciones exitosas | Consultar `GET /TransaccionCompra/{id}` |
-| 8 | CVV obligatorio en cada cobro tokenizado | `EnlacePagoRecurrente` con afiliación manual |
-| 9 | Solo USD | Montos en dólares estadounidenses |
-| 10 | Amex excluido en la ruta sin 3DS | Usar 3DS o un enlace de pago |
-| 11 | Nequi, VISA Direct y el cobro sin 3DS requieren habilitación | Contactar al soporte de Wompi |
-| 12 | `recurring.get()` responde 403 en modo desarrollo | Usar `recurring.list()` (el enlace nuevo queda en la última página) |
-| 13 | Los hosts de Wompi Guatemala y Panamá no existen | Solo El Salvador (`region: "sv"`) está soportado |
+| #   | Limitación                                                   | Alternativa                                                                  |
+| --- | ------------------------------------------------------------ | ---------------------------------------------------------------------------- |
+| 1   | Sin API de reembolsos ni anulaciones de tarjeta              | Reembolso manual desde el panel; anulación VISA Direct requiere habilitación |
+| 2   | Sin API de disputas ni chargebacks                           | Gestión manual con Wompi                                                     |
+| 3   | Sin payouts ni split payments                                | Un solo comercio receptor por transacción                                    |
+| 4   | Sin idempotencia del lado del servidor                       | Usar `idExterno` y reconciliar por consulta o webhook                        |
+| 5   | Sin API de liquidaciones                                     | Exportes del panel de Wompi                                                  |
+| 6   | Sin sandbox                                                  | Modo desarrollo por negocio, simulado con CVV `111`                          |
+| 7   | Webhooks solo de transacciones exitosas                      | Consultar `GET /TransaccionCompra/{id}`                                      |
+| 8   | CVV obligatorio en cada cobro tokenizado                     | `EnlacePagoRecurrente` con afiliación manual                                 |
+| 9   | Solo USD                                                     | Montos en dólares estadounidenses                                            |
+| 10  | Amex excluido en la ruta sin 3DS                             | Usar 3DS o un enlace de pago                                                 |
+| 11  | Nequi, VISA Direct y el cobro sin 3DS requieren habilitación | Contactar al soporte de Wompi                                                |
+| 12  | `recurring.get()` responde 403 en modo desarrollo            | Usar `recurring.list()` (el enlace nuevo queda en la última página)          |
+| 13  | Los hosts de Wompi Guatemala y Panamá no existen             | Solo El Salvador (`region: "sv"`) está soportado                             |
 
 ---
 
@@ -63,7 +64,7 @@ No hay endpoint de settlement, liquidaciones ni conciliación bancaria. `wompi.s
 
 ## 6. Sin sandbox: el modo desarrollo es por negocio
 
-No existe un host de pruebas ni credenciales *sandbox*. Para probar:
+No existe un host de pruebas ni credenciales _sandbox_. Para probar:
 
 1. En el panel de Wompi, coloca el negocio en **modo desarrollo**.
 2. Por defecto, todas las transacciones de ese negocio se autorizan como exitosas y **no se cobran**.
@@ -75,11 +76,11 @@ No existe un host de pruebas ni credenciales *sandbox*. Para probar:
 
 No uses `esReal` para esto: en una verificación contra el API real (2026-09-27) con el negocio en modo desarrollo, las respuestas del API y el detalle de la transacción llegaron con **`esReal: true`** mientras el mensaje decía "Esta no es una transacción real…". El flag confiable es **`estaProductivo`** de `business.get()` (o `GET /Aplicativo`): vale `false` cuando el negocio está en desarrollo.
 
-| Flag | Dónde | ¿Confiable para detectar modo desarrollo? |
-|---|---|---|
-| `estaProductivo` | `business.get()` / `GET /Aplicativo`, respuestas de `/EnlacePago` | **Sí** |
-| `EsProductiva` | Payload del webhook | No verificado de forma independiente; no lo uses como única señal |
-| `esReal` | Respuestas del API y detalle de transacción | **No**: llegó `true` en modo desarrollo |
+| Flag             | Dónde                                                             | ¿Confiable para detectar modo desarrollo?                         |
+| ---------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `estaProductivo` | `business.get()` / `GET /Aplicativo`, respuestas de `/EnlacePago` | **Sí**                                                            |
+| `EsProductiva`   | Payload del webhook                                               | No verificado de forma independiente; no lo uses como única señal |
+| `esReal`         | Respuestas del API y detalle de transacción                       | **No**: llegó `true` en modo desarrollo                           |
 
 :::danger
 Para decidir si una transacción es real, verifica `estaProductivo` del aplicativo antes de cobrar, no el flag `esReal` de la transacción.
@@ -142,10 +143,10 @@ Por eso `getRegionEndpoints("gt" | "pa")` lanza `WompiError` con código `WOMPIK
 
 ## Qué sí puedes hacer
 
-| Necesidad | Cómo resolverla |
-|---|---|
-| Cobrar con tarjeta sin manejar datos sensibles | [Enlaces de Pago](/es/guides/payment-links) |
-| Cobros recurrentes | [Pagos Recurrentes](/es/guides/recurring) con afiliación manual |
-| Verificar que un pago fue exitoso | [Webhooks](/es/guides/webhooks) + consulta de [Transacciones](/es/guides/transactions) |
-| Probar la integración sin cobrar | Modo desarrollo por negocio (ver arriba) |
-| Reconciliar ventas | `statistics.daily()` + exportes del panel |
+| Necesidad                                      | Cómo resolverla                                                                        |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Cobrar con tarjeta sin manejar datos sensibles | [Enlaces de Pago](/es/guides/payment-links)                                            |
+| Cobros recurrentes                             | [Pagos Recurrentes](/es/guides/recurring) con afiliación manual                        |
+| Verificar que un pago fue exitoso              | [Webhooks](/es/guides/webhooks) + consulta de [Transacciones](/es/guides/transactions) |
+| Probar la integración sin cobrar               | Modo desarrollo por negocio (ver arriba)                                               |
+| Reconciliar ventas                             | `statistics.daily()` + exportes del panel                                              |

@@ -404,17 +404,15 @@ export default function TransactionsPage() {
           open
           className="modal-backdrop"
           aria-label={`Detalle de ${selectedTx.wompiId}`}
-          onClick={() => setSelectedTx(null)}
+          onClick={(e) => {
+            // Only close when the backdrop itself is clicked, not the card inside it.
+            if (e.target === e.currentTarget) setSelectedTx(null);
+          }}
           onKeyDown={(e) => {
             if (e.key === "Escape") setSelectedTx(null);
           }}
         >
-          <div
-            className="modal-card"
-            onClick={(e) => e.stopPropagation()}
-            onKeyDown={(e) => e.stopPropagation()}
-            style={{ maxWidth: "680px" }}
-          >
+          <div className="modal-card" style={{ maxWidth: "680px" }}>
             <div
               style={{
                 display: "flex",

@@ -1,6 +1,5 @@
 import { render, screen } from "@testing-library/react";
 import type { TransactionDetail } from "@wompikit/types";
-import React from "react";
 import { describe, expect, it } from "vitest";
 import { WompiProvider } from "../context/WompiContext.js";
 import { WompiStatus } from "./WompiStatus.js";

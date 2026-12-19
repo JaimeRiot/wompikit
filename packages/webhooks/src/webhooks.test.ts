@@ -11,7 +11,7 @@ import {
   extractRedirectParams,
   verifyRedirectHash,
 } from "./redirect.js";
-import { WebhookValidator, generateWebhookSignature, verifyWebhookSignature } from "./verify.js";
+import { generateWebhookSignature, verifyWebhookSignature, WebhookValidator } from "./verify.js";
 
 /**
  * Independent HMAC implementation used to build the redirect URLs of the tests:

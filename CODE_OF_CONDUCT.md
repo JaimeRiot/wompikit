@@ -10,25 +10,25 @@ Nos comprometemos a actuar e interactuar de maneras que contribuyan a una comuni
 
 Ejemplos de comportamiento que contribuye a un ambiente positivo:
 
-* Demostrar empatía y amabilidad hacia otras personas.
-* Respetar las opiniones, puntos de vista y experiencias contrarias.
-* Dar y recibir retroalimentación constructiva con gracia.
-* Aceptar la responsabilidad y disculparse con aquellos afectados por nuestros errores, aprendiendo de la experiencia.
-* Centrarse en lo que es mejor no solo para nosotros como individuos, sino para la comunidad en general.
+- Demostrar empatía y amabilidad hacia otras personas.
+- Respetar las opiniones, puntos de vista y experiencias contrarias.
+- Dar y recibir retroalimentación constructiva con gracia.
+- Aceptar la responsabilidad y disculparse con aquellos afectados por nuestros errores, aprendiendo de la experiencia.
+- Centrarse en lo que es mejor no solo para nosotros como individuos, sino para la comunidad en general.
 
 Ejemplos de comportamiento inaceptable:
 
-* El uso de lenguaje o imágenes sexualizadas y la atención o avances sexuales no deseados.
-* Troleo, comentarios insultantes o despectivos y ataques personales o políticos.
-* Acoso público o privado.
-* Publicar información privada de otros, como direcciones físicas o de correo electrónico, sin su permiso explícito.
-* Otras conductas que razonablemente podrían considerarse inapropiadas en un entorno profesional.
+- El uso de lenguaje o imágenes sexualizadas y la atención o avances sexuales no deseados.
+- Troleo, comentarios insultantes o despectivos y ataques personales o políticos.
+- Acoso público o privado.
+- Publicar información privada de otros, como direcciones físicas o de correo electrónico, sin su permiso explícito.
+- Otras conductas que razonablemente podrían considerarse inapropiadas en un entorno profesional.
 
 ## Responsabilidades de Aplicación
 
 Los administradores de la comunidad son responsables de aclarar y hacer cumplir nuestras normas de comportamiento aceptable y tomarán las medidas correctivas adecuadas y justas en respuesta a cualquier comportamiento que consideren inapropiado, amenazante, ofensivo o dañino.
 
-Los administradores de la comunidad tienen el derecho y la responsabilidad de eliminar, editar o rechazar comentarios, confirmaciones (*commits*), código, ediciones de wiki, problemas (*issues*) y otras contribuciones que no estén alineadas con este Código de Conducta.
+Los administradores de la comunidad tienen el derecho y la responsabilidad de eliminar, editar o rechazar comentarios, confirmaciones (_commits_), código, ediciones de wiki, problemas (_issues_) y otras contribuciones que no estén alineadas con este Código de Conducta.
 
 ## Alcance
 

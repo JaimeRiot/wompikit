@@ -183,7 +183,7 @@ credentialsRouter.post("/test", async (c) => {
     return c.json({ success: false, errors: parsed.error.flatten() }, 400);
   }
 
-  const { region, appId, apiKey, secretKey } = parsed.data;
+  const { region, appId, apiKey } = parsed.data;
 
   try {
     const client = new WompiClient({

@@ -9,7 +9,7 @@ import { webhookDeliveries, webhooksConfig, wompiCredentials } from "../db/schem
 import { requireAuth } from "../middleware/auth.js";
 import { requestBodyLimit } from "../middleware/request-limits.js";
 import { decryptSecret, encryptSecret } from "../utils/encryption.js";
-import { UnsafeWebhookUrlError, assertSafeWebhookUrl } from "../utils/url-safety.js";
+import { assertSafeWebhookUrl, UnsafeWebhookUrlError } from "../utils/url-safety.js";
 
 export const webhooksRouter = new Hono();
 

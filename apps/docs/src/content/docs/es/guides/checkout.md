@@ -1,4 +1,5 @@
 ---
+
 title: Checkout
 description: Checkout completo con carrito, cupones, envío, tokenización de tarjeta y pantalla de confirmación usando @wompikit/checkout.
 ---
@@ -73,36 +74,36 @@ Pasar `clientSecret` a `WompiProvider` en el navegador expone el secreto. En pro
 
 `WompiCheckout` nunca aprueba un pago por su cuenta:
 
-| `onProcessPayment` | `simulatePayment` | Resultado |
-| --- | --- | --- |
-| proporcionado | se ignora | Tu manejador decide: aprobado, rechazado o error. |
-| ausente | `false` (por defecto) | Error visible: el comercio no tiene habilitado el cobro. |
-| ausente | `true` | Aprobación simulada, marcada en la interfaz como «Simulación — sin cargo real». |
+| `onProcessPayment` | `simulatePayment`     | Resultado                                                                       |
+| ------------------ | --------------------- | ------------------------------------------------------------------------------- |
+| proporcionado      | se ignora             | Tu manejador decide: aprobado, rechazado o error.                               |
+| ausente            | `false` (por defecto) | Error visible: el comercio no tiene habilitado el cobro.                        |
+| ausente            | `true`                | Aprobación simulada, marcada en la interfaz como «Simulación — sin cargo real». |
 
 `simulatePayment` es una opción explícita para demos, playgrounds y pruebas; no debe usarse en producción. El manejador `onProcessPayment` recibe el token, el total y el correo del cliente, y debe cobrar en tu backend con `@wompikit/core`. La confirmación definitiva llega por webhook validado con `@wompikit/webhooks`.
 
 ## Props de WompiCheckout
 
-| Prop | Tipo | Descripción |
-| --- | --- | --- |
-| `onProcessPayment` | `(params: { token, total, customerEmail }) => Promise<{ success, authCode?, message? }>` | Manejador real del cobro. |
-| `simulatePayment` | `boolean` (por defecto `false`) | Simulación explícita para demos y pruebas. |
-| `validateCoupon` | `(code: string) => Promise<Coupon \| null> \| Coupon \| null` | Resuelve un cupón válido o `null`. |
-| `title` | `string` | Título visible en la cabecera. |
-| `logoUrl` | `string` | Logo del comercio. |
-| `className` | `string` | Clase adicional para el contenedor. |
+| Prop               | Tipo                                                                                     | Descripción                                |
+| ------------------ | ---------------------------------------------------------------------------------------- | ------------------------------------------ |
+| `onProcessPayment` | `(params: { token, total, customerEmail }) => Promise<{ success, authCode?, message? }>` | Manejador real del cobro.                  |
+| `simulatePayment`  | `boolean` (por defecto `false`)                                                          | Simulación explícita para demos y pruebas. |
+| `validateCoupon`   | `(code: string) => Promise<Coupon \| null> \| Coupon \| null`                            | Resuelve un cupón válido o `null`.         |
+| `title`            | `string`                                                                                 | Título visible en la cabecera.             |
+| `logoUrl`          | `string`                                                                                 | Logo del comercio.                         |
+| `className`        | `string`                                                                                 | Clase adicional para el contenedor.        |
 
 `CheckoutModal` envuelve a `WompiCheckout` y añade `isOpen` y `onClose` para mostrarlo en un diálogo.
 
 ## CheckoutProvider
 
-| Prop | Tipo | Descripción |
-| --- | --- | --- |
-| `initialItems` | `CartItem[]` | Productos iniciales del carrito. |
-| `shippingOptions` | `ShippingOption[]` | Opciones de envío; la primera queda seleccionada. |
-| `taxRate` | `number` | Tasa de impuesto como fracción (por ejemplo `0.13` para 13 %). |
-| `currency` | `string` | Moneda mostrada; por defecto `"USD"`. |
-| `initialCustomerInfo` | `Partial<CustomerInfo>` | Datos iniciales del cliente. |
+| Prop                  | Tipo                    | Descripción                                                    |
+| --------------------- | ----------------------- | -------------------------------------------------------------- |
+| `initialItems`        | `CartItem[]`            | Productos iniciales del carrito.                               |
+| `shippingOptions`     | `ShippingOption[]`      | Opciones de envío; la primera queda seleccionada.              |
+| `taxRate`             | `number`                | Tasa de impuesto como fracción (por ejemplo `0.13` para 13 %). |
+| `currency`            | `string`                | Moneda mostrada; por defecto `"USD"`.                          |
+| `initialCustomerInfo` | `Partial<CustomerInfo>` | Datos iniciales del cliente.                                   |
 
 ```typescript
 interface CartItem {

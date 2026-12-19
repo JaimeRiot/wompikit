@@ -44,24 +44,24 @@ print(f"Checkout URL: {link['urlEnlace']}")
 
 ## Configuration
 
-| Option | Default | Description |
-| --- | --- | --- |
-| `region` | `"sv"` | `sv`, `gt` or `pa`. Selects the API host and default currency. |
-| `base_url` | `None` | Overrides **both** the REST API and the OAuth2 auth server (same semantics as the TypeScript SDK). Meant for proxies, mocks and tests. |
-| `timeout` | `60` | Per-request timeout in seconds (matches the TS SDK's 60s). |
-| `audience` | `"wompi_api"` | OAuth2 `audience` sent to `/connect/token`. |
+| Option     | Default       | Description                                                                                                                            |
+| ---------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `region`   | `"sv"`        | `sv`, `gt` or `pa`. Selects the API host and default currency.                                                                         |
+| `base_url` | `None`        | Overrides **both** the REST API and the OAuth2 auth server (same semantics as the TypeScript SDK). Meant for proxies, mocks and tests. |
+| `timeout`  | `60`          | Per-request timeout in seconds (matches the TS SDK's 60s).                                                                             |
+| `audience` | `"wompi_api"` | OAuth2 `audience` sent to `/connect/token`.                                                                                            |
 
 ## Errors
 
 All failures raise a `wompikit.WompiError` (or a subclass):
 
-| Condition | Exception |
-| --- | --- |
-| HTTP 400 | `ValidationError` |
-| HTTP 401/403 | `AuthenticationError` |
-| Other HTTP errors | `WompiError` with `status_code` and `response_body` |
-| DNS, connection refused, timeout | `NetworkError` |
-| `2xx` with a body that is not valid JSON | `InvalidResponseError` |
+| Condition                                | Exception                                           |
+| ---------------------------------------- | --------------------------------------------------- |
+| HTTP 400                                 | `ValidationError`                                   |
+| HTTP 401/403                             | `AuthenticationError`                               |
+| Other HTTP errors                        | `WompiError` with `status_code` and `response_body` |
+| DNS, connection refused, timeout         | `NetworkError`                                      |
+| `2xx` with a body that is not valid JSON | `InvalidResponseError`                              |
 
 ```python
 from wompikit.errors import InvalidResponseError, NetworkError, ValidationError, WompiError
@@ -102,12 +102,12 @@ Wompi currently **ignores** `Idempotency-Key` server-side (the TS SDK documents 
 
 Wompi sends the hex HMAC-SHA256 of the **raw body** in the `wompi_hash` header, using your **API Secret** as the key. How you read that header depends on the runtime (verified 2026-09-28):
 
-| Runtime | Access |
-| --- | --- |
-| Flask / FastAPI / Starlette | `request.headers.get("wompi_hash")` |
-| Django >= 2.2 | `request.headers.get("wompi_hash")` (or `request.META["HTTP_WOMPI_HASH"]`) |
-| Raw WSGI | `environ["HTTP_WOMPI_HASH"]` |
-| Raw ASGI | `dict(request.scope["headers"])[b"wompi_hash"]` |
+| Runtime                     | Access                                                                     |
+| --------------------------- | -------------------------------------------------------------------------- |
+| Flask / FastAPI / Starlette | `request.headers.get("wompi_hash")`                                        |
+| Django >= 2.2               | `request.headers.get("wompi_hash")` (or `request.META["HTTP_WOMPI_HASH"]`) |
+| Raw WSGI                    | `environ["HTTP_WOMPI_HASH"]`                                               |
+| Raw ASGI                    | `dict(request.scope["headers"])[b"wompi_hash"]`                            |
 
 ```python
 from wompikit import verify_webhook

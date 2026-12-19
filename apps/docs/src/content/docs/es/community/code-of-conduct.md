@@ -1,4 +1,5 @@
 ---
+
 title: Código de Conducta
 description: Compromiso de la comunidad WompiKit con un entorno inclusivo y respetuoso.
 ---
@@ -15,11 +16,11 @@ Nos comprometemos a actuar e interactuar de maneras que contribuyan a una comuni
 
 Ejemplos de comportamiento que contribuyen a un entorno positivo para nuestra comunidad:
 
-* Demostrar empatía y amabilidad hacia otras personas
-* Ser respetuoso con las diferentes opiniones, puntos de vista y experiencias
-* Dar y recibir retroalimentación constructiva con gracia
-* Aceptar la responsabilidad y pedir disculpas a los afectados por nuestros errores, aprendiendo de la experiencia
-* Centrarse en lo que es mejor no sólo para nosotros como individuos, sino para la comunidad en general
+- Demostrar empatía y amabilidad hacia otras personas
+- Ser respetuoso con las diferentes opiniones, puntos de vista y experiencias
+- Dar y recibir retroalimentación constructiva con gracia
+- Aceptar la responsabilidad y pedir disculpas a los afectados por nuestros errores, aprendiendo de la experiencia
+- Centrarse en lo que es mejor no sólo para nosotros como individuos, sino para la comunidad en general
 
 ## Aplicación
 

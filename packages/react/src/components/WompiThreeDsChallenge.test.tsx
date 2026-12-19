@@ -1,5 +1,4 @@
 import { render, screen } from "@testing-library/react";
-import React from "react";
 import { describe, expect, it, vi } from "vitest";
 import { WompiProvider } from "../context/WompiContext.js";
 import { WompiThreeDsChallenge } from "./WompiThreeDsChallenge.js";
@@ -29,11 +28,7 @@ function renderChallenge(props: { challengeUrl?: string; expectedOrigin?: string
   return { onSuccess, onFailure, onClose, iframe };
 }
 
-function dispatchBridgeMessage(options: {
-  origin: string;
-  source: Window | null;
-  data?: unknown;
-}) {
+function dispatchBridgeMessage(options: { origin: string; source: Window | null; data?: unknown }) {
   const event = new MessageEvent("message", {
     data: options.data ?? { type: "WOMPI_3DS_COMPLETE", success: true },
     origin: options.origin,

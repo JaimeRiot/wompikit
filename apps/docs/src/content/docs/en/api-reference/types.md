@@ -1,4 +1,5 @@
 ---
+
 title: "@wompikit/types"
 description: Canonical TypeScript type definitions for the Wompi SV API and the WompiKit platform.
 ---
@@ -70,7 +71,7 @@ description: Canonical TypeScript type definitions for the Wompi SV API and the 
 - `WompiMposOutput`: registered terminal (`mposId`, `friendlyName`, `assignmentDate`, `state`).
 - `RequestMposInput` / `RequestMposResponse`: terminal request (`paymentUrl`, `requestedMposData`).
 - `RegisterMposInput` / `RegisterMposResponse`: bulk registration (`mposId`, `friendlyName`).
-- `CreateMposTransactionInput` / `CreateBandaTransactionInput`: chip (`tlv`, `posId`, `tipoTransaccion`) and stripe charges. `tipoTransaccion` is **required** and typed `MposTransactionInputType` (`4` MPosChip or `5` MPosContactless`): the `0` in Wompi's examples is a schema placeholder. `MposTransactionType` (`0-12`) is reserved for responses.
+- `CreateMposTransactionInput` / `CreateBandaTransactionInput`: chip (`tlv`, `posId`, `tipoTransaccion`) and stripe charges. `tipoTransaccion` is **required** and typed `MposTransactionInputType` (`4` MPosChip or `5` MPosContactless`): the `0`in Wompi's examples is a schema placeholder.`MposTransactionType` (`0-12`) is reserved for responses.
 - `MposTransactionOutput` / `MposBandaTransactionOutput`: mPOS charge responses.
 - `SendMposReceiptInput`: `{ idTransaccion, email }` for `POST /TransaccionCompra/Mpos/{id}/enviar-comprobante`.
 - `AddSignatureInput`: `{ idTransaccion, file: Blob }` for `POST /TransaccionCompra/Mpos/{id}/firma` (multipart).

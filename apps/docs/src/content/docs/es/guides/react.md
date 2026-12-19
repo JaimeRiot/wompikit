@@ -1,4 +1,5 @@
 ---
+
 title: Componentes de React
 description: WompiProvider, formulario de tarjeta, 3D Secure, estados de pago y hooks de @wompikit/react.
 ---
@@ -35,13 +36,13 @@ import { WompiCardForm, WompiProvider } from "@wompikit/react";
 </WompiProvider>;
 ```
 
-| Prop | Tipo | Descripción |
-| --- | --- | --- |
-| `client` | `WompiClient` | Cliente ya construido. Si se pasa, ignora `clientId` y `clientSecret`. |
-| `clientId` | `string` | Client ID del aplicativo de Wompi. |
-| `clientSecret` | `string` | Client Secret del aplicativo. |
-| `region` | `"sv"` | Región de Wompi; por defecto `"sv"`. |
-| `locale` | `"es" \| "en"` | Idioma de las etiquetas y mensajes; por defecto `"es"`. |
+| Prop           | Tipo           | Descripción                                                            |
+| -------------- | -------------- | ---------------------------------------------------------------------- |
+| `client`       | `WompiClient`  | Cliente ya construido. Si se pasa, ignora `clientId` y `clientSecret`. |
+| `clientId`     | `string`       | Client ID del aplicativo de Wompi.                                     |
+| `clientSecret` | `string`       | Client Secret del aplicativo.                                          |
+| `region`       | `"sv"`         | Región de Wompi; por defecto `"sv"`.                                   |
+| `locale`       | `"es" \| "en"` | Idioma de las etiquetas y mensajes; por defecto `"es"`.                |
 
 :::danger
 Pasar `clientSecret` a `WompiProvider` en el navegador expone el secreto. En producción, pasa un `client` conectado a tu backend o usa un enlace de pago o el checkout alojado.
@@ -56,16 +57,16 @@ Valida el número de tarjeta con Luhn, el vencimiento y el CVV antes de llamar a
   submitText="Tokenizar tarjeta"
   onSuccess={(token) => console.log(token.token, token.tarjetaEnmascarada)}
   onError={(error) => console.error(error.message)}
-/>
+/>;
 ```
 
-| Prop | Tipo | Descripción |
-| --- | --- | --- |
-| `onSuccess` | `(token: TokenizeCardOutput) => void` | Recibe el token y la tarjeta enmascarada. |
-| `onError` | `(error: Error) => void` | Recibe el error de validación o de red. |
-| `submitText` | `string` | Texto del botón; si se omite, usa el texto del idioma activo. |
-| `className` | `string` | Clase adicional para el formulario. |
-| `disabled` | `boolean` | Deshabilita los campos y el botón. |
+| Prop         | Tipo                                  | Descripción                                                   |
+| ------------ | ------------------------------------- | ------------------------------------------------------------- |
+| `onSuccess`  | `(token: TokenizeCardOutput) => void` | Recibe el token y la tarjeta enmascarada.                     |
+| `onError`    | `(error: Error) => void`              | Recibe el error de validación o de red.                       |
+| `submitText` | `string`                              | Texto del botón; si se omite, usa el texto del idioma activo. |
+| `className`  | `string`                              | Clase adicional para el formulario.                           |
+| `disabled`   | `boolean`                             | Deshabilita los campos y el botón.                            |
 
 El token generado debe enviarse a tu backend para cobrar la transacción. Consulta [Tokenización de tarjetas](/es/guides/tokenization) para el límite de un CVV por cobro.
 
@@ -80,25 +81,25 @@ Muestra el desafío 3D Secure en un iframe y espera el mensaje `WOMPI_3DS_COMPLE
   onSuccess={() => setEstado("Autenticación completada")}
   onFailure={(reason) => setError(reason)}
   onClose={() => setShowChallenge(false)}
-/>
+/>;
 ```
 
-| Prop | Tipo | Descripción |
-| --- | --- | --- |
-| `challengeUrl` | `string` | URL del desafío que devuelve la API al crear la transacción. |
-| `isOpen` | `boolean` | Controla si el desafío está visible. |
-| `onSuccess` | `() => void` | La autenticación se completó. |
-| `onFailure` | `(reason: string) => void` | La autenticación falló. |
-| `onClose` | `() => void` | Se cerró el desafío. |
-| `expectedOrigin` | `string` | Origen permitido para el mensaje del puente; por defecto, el de `challengeUrl`. |
-| `title` | `string` | Título del diálogo. |
+| Prop             | Tipo                       | Descripción                                                                     |
+| ---------------- | -------------------------- | ------------------------------------------------------------------------------- |
+| `challengeUrl`   | `string`                   | URL del desafío que devuelve la API al crear la transacción.                    |
+| `isOpen`         | `boolean`                  | Controla si el desafío está visible.                                            |
+| `onSuccess`      | `() => void`               | La autenticación se completó.                                                   |
+| `onFailure`      | `(reason: string) => void` | La autenticación falló.                                                         |
+| `onClose`        | `() => void`               | Se cerró el desafío.                                                            |
+| `expectedOrigin` | `string`                   | Origen permitido para el mensaje del puente; por defecto, el de `challengeUrl`. |
+| `title`          | `string`                   | Título del diálogo.                                                             |
 
 ## WompiStatus
 
 Muestra el resultado de una transacción con las etiquetas del idioma activo. Acepta un estado directo o un objeto `TransactionDetail`.
 
 ```tsx
-<WompiStatus status="ExitosaAprobada" authCode="AUTH-123" cardLast4="1111" />
+<WompiStatus status="ExitosaAprobada" authCode="AUTH-123" cardLast4="1111" />;
 ```
 
 Props: `status`, `transaction`, `authCode`, `cardLast4`, `message` y `className`. Si no hay estado ni transacción, no renderiza nada.
@@ -111,7 +112,7 @@ Para páginas de retorno después de una redirección de Wompi. Lee el identific
 <WompiRedirectHandler
   onApproved={(tx) => console.log("Aprobada", tx.idTransaccion)}
   onDeclined={(tx) => console.log("Declinada", tx.resultadoTransaccion)}
-/>
+/>;
 ```
 
 :::caution
@@ -124,12 +125,12 @@ Botón listo para iniciar un pago rápido. Recibe `amount` (USD), `text`, `onCli
 
 ## Hooks
 
-| Hook | Devuelve |
-| --- | --- |
-| `useWompiContext()` | `{ client, region, locale }` del provider. |
-| `useWompiClient()` | El `WompiClient` del provider. |
-| `useWompiCard()` | Estado y validación del formulario de tarjeta, más `tokenize()` y `reset()`. |
-| `usePaymentLink(options?)` | `link`, `isLoading`, `error`, `createLink(input)` y `fetchLink(id)`. |
+| Hook                             | Devuelve                                                                                                                                                                   |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `useWompiContext()`              | `{ client, region, locale }` del provider.                                                                                                                                 |
+| `useWompiClient()`               | El `WompiClient` del provider.                                                                                                                                             |
+| `useWompiCard()`                 | Estado y validación del formulario de tarjeta, más `tokenize()` y `reset()`.                                                                                               |
+| `usePaymentLink(options?)`       | `link`, `isLoading`, `error`, `createLink(input)` y `fetchLink(id)`.                                                                                                       |
 | `useTransactionStatus(options?)` | `transaction`, `status`, `isApproved`, `isDeclined`, `isPending`, `isLoading`, `error` y `refetch()`. Acepta `idTransaccion`, `pollIntervalMs`, `onSuccess` y `onDecline`. |
 
 ## Del navegador al servidor

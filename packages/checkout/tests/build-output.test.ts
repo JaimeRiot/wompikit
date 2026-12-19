@@ -4,7 +4,7 @@
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import os from "node:os";
 import { join } from "node:path";
-import { type Options, build } from "tsup";
+import { build, type Options } from "tsup";
 import { afterAll, describe, expect, it } from "vitest";
 import tsupConfig from "../tsup.config.js";
 

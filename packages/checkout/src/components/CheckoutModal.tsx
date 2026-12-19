@@ -1,7 +1,6 @@
-import type React from "react";
 import { useEffect } from "react";
-import { WompiCheckout, type WompiCheckoutProps } from "./WompiCheckout.js";
 import { XIcon } from "./icons.js";
+import { WompiCheckout, type WompiCheckoutProps } from "./WompiCheckout.js";
 
 export interface CheckoutModalProps extends WompiCheckoutProps {
   isOpen: boolean;
@@ -22,7 +21,6 @@ export function CheckoutModal({ isOpen, onClose, ...checkoutProps }: CheckoutMod
   if (!isOpen) return null;
 
   return (
-    // biome-ignore lint/a11y/useSemanticElements: Modal overlay container
     <div
       role="dialog"
       aria-modal="true"
