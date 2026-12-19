@@ -24,7 +24,7 @@
     "@wompikit/webhooks": "workspace:*",
     "better-sqlite3": "^11.8.1",
     "drizzle-orm": "^0.38.4",
-    "hono": "^4.6.20",
+    "hono": "^4.13.16",
     "jsonwebtoken": "^9.0.2",
     "nanoid": "^5.1.5",
     "zod": "^3.24.2"
