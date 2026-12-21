@@ -3,7 +3,7 @@ title: WompiKit — Community SDK for Wompi El Salvador
 description: TypeScript SDK, notification validation, CLI and UI components for integrating Wompi payments in El Salvador.
 template: splash
 hero:
-  tagline: "TypeScript tools for Wompi integrations: typed client, notification validation, CLI and UI components."
+  tagline: "Accept Wompi payments in El Salvador with ready-to-use building blocks."
   image:
     file: ../../../assets/wompikit-hero.svg
   actions:
@@ -17,62 +17,40 @@ hero:
       variant: minimal
 ---
 
-import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+WompiKit is a free, community-built project. It is not an official Wompi SDK. For now it only supports El Salvador.
 
 ## What is included
 
-<CardGrid stagger>
-  <Card title="Typed client" icon="seti:typescript">
-    Types for the 48 HTTP calls of the Wompi El Salvador API and runtime validation with Zod in `@wompikit/core`.
-  </Card>
-  <Card title="Verified notifications" icon="shield">
-    HMAC-SHA256 signature validation with constant-time comparison and a 300-second tolerance window against replayed events.
-  </Card>
-  <Card title="Credential renewal" icon="setting">
-    A single token renewal in flight at a time to avoid `429` errors when several requests try to renew simultaneously.
-  </Card>
-  <Card title="Developer tools" icon="rocket">
-    CLI with `wompikit doctor`, `wompikit listen` and `wompikit test webhook`, plus project scaffolding with `create-wompikit`.
-  </Card>
-</CardGrid>
+- **Payments:** payment links, cards, transaction lookups and subscriptions.
+- **Confirmations:** verify that a payment notification really comes from Wompi.
+- **Interface:** card form, 3D Secure and checkout with cart.
+- **Tools:** check your setup and create new projects from scratch.
 
-## Main guides
+## Guides
 
-<CardGrid>
-  <LinkCard
-    title="CLI and create-wompikit"
-    description="Generate a project linked to the monorepo, diagnose your credentials and test signed webhooks locally."
-    href="/en/guides/cli/"
-  />
-  <LinkCard
-    title="React components"
-    description="WompiProvider, card form, 3D Secure, payment status and hooks from @wompikit/react."
-    href="/en/guides/react/"
-  />
-  <LinkCard
-    title="Checkout"
-    description="Checkout with cart, coupons, shipping, taxes and confirmation using @wompikit/checkout."
-    href="/en/guides/checkout/"
-  />
-  <LinkCard
-    title="Card tokenization"
-    description="How to create, list and delete tokens, use the React form and understand the limits of tokenization in Wompi."
-    href="/en/guides/tokenization/"
-  />
-  <LinkCard
-    title="Wompi SV API limitations"
-    description="What the API does not expose (refunds, disputes, settlements, sandbox, success-only notifications) and how to work with each limit."
-    href="/en/guides/limitations/"
-  />
-</CardGrid>
+- [Installation](/en/getting-started/installation/) — requirements and setup in an existing project.
+- [Quick start](/en/getting-started/quickstart/) — create your first payment link.
+- [CLI and generator](/en/guides/cli/) — diagnostics, signed test events and new projects.
+- [React](/en/guides/react/) — card form and payment status.
+- [Checkout](/en/guides/checkout/) — cart, coupons, shipping and taxes.
+- [Card tokenization](/en/guides/tokenization/) — saved cards and their limits.
+- [API limitations](/en/guides/limitations/) — what the API cannot do and how to work around it.
 
-## Quick install
-
-The packages are published on npm:
+## Start here
 
 ```bash
 npx create-wompikit@latest my-store --template nextjs-app
 cd my-store && pnpm install && pnpm run dev
 ```
 
-See [Installation](/en/getting-started/installation) for requirements and commands for an existing project.
+## Important limits
+
+- El Salvador only. Guatemala and Panama do not have a working API yet.
+- There is no separate test environment: test mode is enabled per merchant in the Wompi panel.
+- Notifications only cover approved payments. Always check the transaction before marking an order as paid.
+- Every charge with a saved card needs the cardholder's CVV.
+- Refunds, disputes and settlements are handled in the Wompi panel.
+- The invoicing package builds and validates documents, but does not sign or send them to the tax authority.
+- The PHP and Python SDKs cover fewer features than the TypeScript SDK.
+
+Looking for the project overview? See the [README](https://github.com/JaimeRiot/wompikit).
