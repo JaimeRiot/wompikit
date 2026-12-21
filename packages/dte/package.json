@@ -1,6 +1,6 @@
 {
   "name": "@wompikit/dte",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Electronic Invoicing (DTE) adapter for El Salvador Ministry of Finance (Hacienda) and WompiKit",
   "sideEffects": false,
   "type": "module",

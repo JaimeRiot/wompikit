@@ -1,6 +1,6 @@
 {
   "name": "@wompikit/webhooks",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Cryptographic webhook validator and typed event parser for Wompi Central America payments with replay protection",
   "license": "MIT",
   "author": "Jaime Flores <dev@wompikit.dev>",
