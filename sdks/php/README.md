@@ -1,18 +1,17 @@
-# wompikit (PHP SDK)
+# wompikit — PHP SDK
 
-Community PHP SDK for the Wompi El Salvador REST API. Compatible with PHP 8.1+ and modern frameworks (Laravel, Symfony, WordPress).
+Community PHP SDK for Wompi El Salvador. Requires PHP 8.1+ and works with Laravel, Symfony and WordPress.
 
-> **Not published on Packagist yet.** Until the first release lands, add `sdks/php` as a
-> [path repository](https://getcomposer.org/doc/05-repositories.md#path) (or copy the directory
-> into your project) instead of running `composer require wompikit/wompikit`.
+> **Not on Packagist yet.** Install it from this repository as a path repository, or copy `sdks/php` into your project.
 
-## Installation
+## Install
 
 ```bash
-composer require wompikit/wompikit
+composer config repositories.wompikit path ../wompikit/sdks/php
+composer require wompikit/wompikit:@dev
 ```
 
-## Quickstart
+## First payment link
 
 ```php
 use WompiKit\WompiClient;
@@ -21,98 +20,78 @@ $client = new WompiClient(
     appId: "your-app-id",
     apiKey: "your-api-key",
     secretKey: "your-secret-key",
-    region: "sv" // "sv" (El Salvador), "gt" (Guatemala), or "pa" (Panamá)
+    region: "sv"
 );
 
-// Create an order payment link
 $link = $client->createPaymentLink([
     "identificadorEnlaceComercio" => "order-101",
     "monto" => 25.00,
-    "nombreProducto" => "SaaS Monthly Subscription",
-    // NOTE: the canonical field is "permitirTarjetaCreditoDebido" (Debido, not Debito).
-    // Wompi silently ignores unknown fields, so a typo here creates the link with
-    // card payments disabled and no error.
+    "nombreProducto" => "Monthly subscription",
     "formaPago" => ["permitirTarjetaCreditoDebido" => true],
 ]);
 
-echo "Checkout URL: " . $link["urlEnlace"];
+echo $link["urlEnlace"];
 ```
 
-`monto` is expressed in the region's currency unit (USD for `sv`/`pa`, GTQ for `gt`), **not** in cents.
+`monto` is in USD, not cents. `region` defaults to `sv`. Use the exact field name `permitirTarjetaCreditoDebido`: Wompi silently ignores misspelled fields, so a typo can disable card payments without an error.
 
-## Configuration
+## What it can do
 
-| Option     | Default       | Description                                                                                                                                                          |
-| ---------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `region`   | `"sv"`        | `sv`, `gt` or `pa`. Selects the API host and default currency.                                                                                                       |
-| `baseUrl`  | `null`        | Overrides **both** the REST API and the OAuth2 auth server (same semantics as the TypeScript SDK). Meant for proxies, mocks and tests; use `https://` in production. |
-| `audience` | `"wompi_api"` | OAuth2 `audience` sent to `/connect/token`.                                                                                                                          |
-| `timeout`  | `60.0`        | Per-request timeout in seconds (matches the TS SDK's 60s).                                                                                                           |
+- Create and read payment links.
+- Read a transaction and make generic requests to the API.
+- Verify webhook signatures.
+- Reuse an OAuth token with early renewal.
+
+## What it cannot do
+
+- Card tokenization, 3D Secure, recurring payment links, QR, Bitcoin, QuickPay or MPOS.
+- Automatic retries or payload validation. Wompi receives the payload as-is.
+
+For those features use `@wompikit/core` from TypeScript or the Wompi REST API directly.
 
 ## Errors
 
-Every failure raises a `WompiKit\Exceptions\WompiException`. The HTTP status is mapped to a typed subclass, so you can catch precisely what you can handle:
+Every failure throws a `WompiException` subclass, so you can handle each case:
 
-| Status       | Exception                                                                                   |
-| ------------ | ------------------------------------------------------------------------------------------- |
-| 400          | `ValidationException`                                                                       |
-| 401          | `AuthenticationException` (also used when `/connect/token` answers 400 for bad credentials) |
-| 403          | `AuthorizationException`                                                                    |
-| 404          | `NotFoundException`                                                                         |
-| 409          | `ConflictException`                                                                         |
-| 429          | `RateLimitException`                                                                        |
-| 5xx          | `ServerException`                                                                           |
-| other >= 300 | `WompiException`                                                                            |
-
-Transport failures (DNS, connection refused, timeout) raise `NetworkException`, and a `2xx` whose body is not valid JSON raises `InvalidResponseException` — never a fake success and never a misleading network error.
+| Error                 | Exception                  |
+| --------------------- | -------------------------- |
+| 400                   | `ValidationException`      |
+| 401                   | `AuthenticationException`  |
+| 403                   | `AuthorizationException`   |
+| 404                   | `NotFoundException`        |
+| 409                   | `ConflictException`        |
+| 429                   | `RateLimitException`       |
+| 5xx                   | `ServerException`          |
+| Connection or timeout | `NetworkException`         |
+| 2xx with invalid JSON | `InvalidResponseException` |
 
 ```php
-use WompiKit\Exceptions\NotFoundException;
 use WompiKit\Exceptions\ValidationException;
 use WompiKit\Exceptions\WompiException;
 
 try {
     $link = $client->createPaymentLink($payload);
 } catch (ValidationException $e) {
-    // $e->getStatusCode() === 400
-    // $e->getResponseBody() is the decoded JSON error body (or the raw string)
     error_log("Wompi rejected the payload: " . $e->getMessage());
-} catch (NotFoundException $e) {
-    error_log("Payment link not found");
 } catch (WompiException $e) {
     error_log("Wompi error {$e->getStatusCode()}: {$e->getMessage()}");
 }
 ```
 
-Behaviour note: the first release of this SDK returned every `4xx`/`5xx` as a normal array (`["raw" => ...]`) because the HTTP status was never read. It now throws, as above.
+## Webhooks
 
-## Idempotency
-
-`POST`, `PUT`, `PATCH` and `DELETE` requests automatically carry an `Idempotency-Key` header with a generated UUID v4. Pass your own value as the second argument of `createPaymentLink()` or the fifth argument of `request()` when reconciling a retry:
-
-```php
-$client->createPaymentLink($payload, "order-101-attempt-2");
-```
-
-Wompi currently **ignores** `Idempotency-Key` server-side (the TS SDK documents the same limitation), so it is sent for gateway/proxy interoperability and SDK parity only. Do not rely on it to deduplicate writes.
-
-## Webhook Verification (Timing-safe HMAC)
-
-Wompi sends the hex HMAC-SHA256 of the **raw body** in the `wompi_hash` header, using your **API Secret** as the key.
-
-In PHP the header arrives as `$_SERVER["HTTP_WOMPI_HASH"]` (verified on PHP 8.3). `getallheaders()["wompi_hash"]` also works under Apache/FPM:
+Wompi sends the HMAC-SHA256 of the **raw body** in the `wompi_hash` header, using your API secret as the key. In PHP the header arrives as `$_SERVER["HTTP_WOMPI_HASH"]`.
 
 ```php
 use WompiKit\Webhooks\WebhookVerifier;
 
 $payload = file_get_contents("php://input");
-// "wompi_hash" -> HTTP_WOMPI_HASH in the $_SERVER superglobal
 $signature = $_SERVER["HTTP_WOMPI_HASH"] ?? "";
 
 try {
     $event = WebhookVerifier::verify($payload, $signature, "your-secret-key");
     if ($event["Evento"] === "TransaccionExitosa") {
-        // Mark order as paid
+        // Mark the order as paid
     }
 } catch (\Exception $e) {
     http_response_code(401);
@@ -120,40 +99,16 @@ try {
 }
 ```
 
-The comparison uses `hash_equals()` (constant-time), and the webhook `Monto` is in USD, not cents.
+The comparison is constant-time. The webhook `Monto` is in USD, not cents.
 
-## Coverage (partial parity with the TypeScript SDK)
+## Safe retries
 
-Implemented:
+Write requests carry an `Idempotency-Key`, but Wompi currently ignores it. Check whether a payment link or transaction already exists before retrying.
 
-- OAuth2 client-credentials token with in-memory caching and 60s early renewal
-- `POST /EnlacePago` — create payment link (`createPaymentLink`)
-- `GET /EnlacePago/{id}` — retrieve payment link (`getPaymentLink`)
-- `GET /TransaccionCompra/{id}` — retrieve transaction (`getTransaction`)
-- Generic `request($method, $path, $params, $body, $idempotencyKey)` for any other endpoint
-- Webhook signature verification
-
-**Not implemented** (use `@wompikit/core` from TypeScript or the REST API directly):
-
-- Card tokenization (`/Tokenizacion`) and recurring payment links (`/EnlacePagoRecurrente`)
-- 3DS transactions, tokenized charges and VISA Direct
-- Listings/pagination, QR, Bitcoin, QuickPay, MPOS, receipts, statistics
-- Automatic retries with backoff (only the TS SDK has them) and client-side schema validation
-  (the TS SDK validates with zod; this SDK forwards the payload as-is, which is why a
-  misspelled field like `permitirTarjetaCreditoDebito` is silently ignored by Wompi)
-
-## Development
-
-Tests run against a local PHP built-in server stub; no external network access is required.
+## Tests
 
 ```bash
-# Install dev dependencies (PHPUnit) — use the composer image if composer is not installed locally
 docker run --rm -v "$PWD/sdks/php":/app -w /app composer:2 composer install
-
-# Run the suite (32 tests) on PHP 8.3, or 8.1 to check the declared minimum
 docker run --rm -v "$PWD/sdks/php":/app -w /app php:8.3-cli php vendor/bin/phpunit
 docker run --rm -v "$PWD/sdks/php":/app -w /app php:8.1-cli php vendor/bin/phpunit
-
-# Or via the composer script
-docker run --rm -v "$PWD/sdks/php":/app -w /app composer:2 composer test
 ```

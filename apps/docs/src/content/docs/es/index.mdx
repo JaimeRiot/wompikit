@@ -3,7 +3,7 @@ title: WompiKit — SDK comunitario para Wompi El Salvador
 description: SDK en TypeScript, validación de notificaciones, CLI y componentes para integrar pagos con Wompi en El Salvador.
 template: splash
 hero:
-  tagline: "Herramientas en TypeScript para integrar pagos con Wompi: cliente tipado, validación de notificaciones, CLI y componentes de interfaz."
+  tagline: "Cobra con Wompi en El Salvador usando piezas listas para tu proyecto."
   image:
     file: ../../../assets/wompikit-hero.svg
   actions:
@@ -17,62 +17,40 @@ hero:
       variant: minimal
 ---
 
-import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+WompiKit es un proyecto comunitario y gratuito. No es un SDK oficial de Wompi ni de Bancolombia. Por ahora solo funciona en El Salvador.
 
 ## Qué incluye
 
-<CardGrid stagger>
-  <Card title="Cliente tipado" icon="seti:typescript">
-    Tipos para las 48 llamadas HTTP de la API de Wompi El Salvador y validación en tiempo de ejecución con Zod en `@wompikit/core`.
-  </Card>
-  <Card title="Notificaciones verificadas" icon="shield">
-    Validación de firma HMAC-SHA256 con comparación de tiempo constante y una ventana de tolerancia de 300 segundos contra eventos repetidos.
-  </Card>
-  <Card title="Renovación de credenciales" icon="setting">
-    Una sola renovación de token en curso a la vez para evitar errores `429` cuando varias solicitudes intentan renovar al mismo tiempo.
-  </Card>
-  <Card title="Herramientas de desarrollo" icon="rocket">
-    CLI con `wompikit doctor`, `wompikit listen` y `wompikit test webhook`, además de un generador de proyectos con `create-wompikit`.
-  </Card>
-</CardGrid>
+- **Cobros:** enlaces de pago, tarjetas, consultas y suscripciones.
+- **Confirmaciones:** verifica que un aviso de pago viene realmente de Wompi.
+- **Interfaz:** formulario de tarjeta, 3D Secure y checkout con carrito.
+- **Herramientas:** revisa tu configuración y crea proyectos desde cero.
 
-## Guías principales
+## Guías
 
-<CardGrid>
-  <LinkCard
-    title="CLI y create-wompikit"
-    description="Genera un proyecto enlazado al monorepo, diagnostica tus credenciales y prueba webhooks firmados en local."
-    href="/es/guides/cli/"
-  />
-  <LinkCard
-    title="Componentes de React"
-    description="WompiProvider, formulario de tarjeta, 3D Secure, estados de pago y hooks de @wompikit/react."
-    href="/es/guides/react/"
-  />
-  <LinkCard
-    title="Checkout"
-    description="Checkout con carrito, cupones, envío, impuestos y confirmación usando @wompikit/checkout."
-    href="/es/guides/checkout/"
-  />
-  <LinkCard
-    title="Tokenización de tarjetas"
-    description="Cómo crear, listar y eliminar tokens, usar el formulario de React y qué límites tiene la tokenización en Wompi."
-    href="/es/guides/tokenization/"
-  />
-  <LinkCard
-    title="Limitaciones de la API de Wompi SV"
-    description="Qué no expone la API (reembolsos, disputas, liquidaciones, sandbox, notificaciones solo de éxito) y cómo trabajar con cada límite."
-    href="/es/guides/limitations/"
-  />
-</CardGrid>
+- [Instalación](/es/getting-started/installation/) — requisitos y instalación en un proyecto existente.
+- [Inicio rápido](/es/getting-started/quickstart/) — crea tu primer enlace de pago.
+- [CLI y generador](/es/guides/cli/) — diagnóstico, avisos de prueba y proyectos nuevos.
+- [React](/es/guides/react/) — formulario de tarjeta y estados de pago.
+- [Checkout](/es/guides/checkout/) — carrito, cupones, envío e impuestos.
+- [Tokenización](/es/guides/tokenization/) — tarjetas guardadas y sus límites.
+- [Límites de la API](/es/guides/limitations/) — qué no se puede hacer y cómo trabajar con ello.
 
-## Instalación rápida
-
-Los paquetes ya están publicados en npm:
+## Empieza aquí
 
 ```bash
 npx create-wompikit@latest mi-tienda --template nextjs-app
 cd mi-tienda && pnpm install && pnpm run dev
 ```
 
-Consulta [Instalación](/es/getting-started/installation) para los requisitos y los comandos de instalación en un proyecto existente.
+## Límites importantes
+
+- Solo El Salvador. Guatemala y Panamá aún no tienen API operativa.
+- No hay un entorno de pruebas separado: el modo prueba se activa por comercio en el panel de Wompi.
+- Los avisos llegan solo para pagos aprobados. Consulta la transacción antes de marcar un pedido como pagado.
+- Cada cobro con tarjeta guardada necesita el CVV del comprador.
+- Reembolsos, disputas y liquidaciones se gestionan en el panel de Wompi.
+- El paquete de facturación genera y valida documentos, pero no los firma ni los envía a Hacienda.
+- Los SDK de PHP y Python cubren menos funciones que el de TypeScript.
+
+¿Buscas el resumen general? Está en el [README del proyecto](https://github.com/JaimeRiot/wompikit).
