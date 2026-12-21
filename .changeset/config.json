@@ -7,5 +7,10 @@
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": []
+  "ignore": [
+    "@wompikit/api",
+    "@wompikit/cloud",
+    "@wompikit/docs",
+    "@wompikit/playground"
+  ]
 }
