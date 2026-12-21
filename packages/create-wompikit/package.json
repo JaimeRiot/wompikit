@@ -1,6 +1,6 @@
 {
   "name": "create-wompikit",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Interactive scaffolding CLI to create modern Wompi payments projects in seconds",
   "license": "MIT",
   "author": "Jaime Flores <dev@wompikit.dev>",
