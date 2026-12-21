@@ -7,7 +7,7 @@ description: Generate projects with create-wompikit and use the CLI to diagnose 
 WompiKit separates project generation (`create-wompikit`) from developer tools (`wompikit`). This guide shows how to use both from a clone of the repository.
 
 :::note
-The packages are not published on npm yet. Until the first release, run the tools from the compiled monorepo. `pnpm add @wompikit/...`, `npx wompikit` and `npx create-wompikit` will return 404.
+The packages are published on npm. Install the CLI with `pnpm add -D @wompikit/cli` and run it with `pnpm exec wompikit`, or use it without installing via `npx wompikit@latest`. The instructions below cover development from within the monorepo.
 :::
 
 ## Prepare the monorepo
@@ -32,7 +32,7 @@ pnpm run dev
 
 The `--local` option links `@wompikit/core`, `@wompikit/types`, `@wompikit/webhooks` and `@wompikit/cli` with `link:` to this monorepo checkout, and writes a `pnpm-workspace.yaml` with `overrides` so those packages resolve their internal dependencies. It requires `pnpm` and a previous `pnpm build` at the repository root; it does not work with `--pm npm` or `--pm yarn`. If you change code in the monorepo, run `pnpm build` again: the links point to the same directory and you do not need to reinstall.
 
-Once the packages are published on npm, omit `--local` and use `npx create-wompikit my-store` or `pnpm create wompikit`.
+For the published packages, omit `--local` and use `npx create-wompikit@latest my-store` or `pnpm create wompikit`.
 
 ### Templates
 

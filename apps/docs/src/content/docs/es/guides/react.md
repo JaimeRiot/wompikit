@@ -13,7 +13,7 @@ pnpm add @wompikit/react @wompikit/core @wompikit/types
 ```
 
 :::note
-Los paquetes aún no están publicados en npm. Mientras tanto, enlaza `packages/react`, `packages/core` y `packages/types` con `link:` y añade sus entradas en `overrides` de `pnpm-workspace.yaml` (consulta [Instalación](/es/getting-started/installation)), o prueba los componentes en el playground del repositorio (`pnpm --filter @wompikit/playground dev`).
+Instala `@wompikit/react`, `@wompikit/core` y `@wompikit/types` desde npm (consulta [Instalación](/es/getting-started/installation)), o prueba los componentes en el playground del repositorio (`pnpm --filter @wompikit/playground dev`).
 :::
 
 Requiere React 18 o superior. Importa los estilos una vez en tu punto de entrada:

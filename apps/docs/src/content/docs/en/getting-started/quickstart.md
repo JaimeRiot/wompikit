@@ -7,7 +7,7 @@ description: Create your first payment link and receive the payment notification
 In this guide, we will generate a Payment Link using Wompi El Salvador and receive payment notifications via webhooks.
 
 :::note
-The packages are not published on npm yet. To run this guide from the repository, follow [Installation](/en/getting-started/installation) first and create a project with `create-wompikit --local` (see [CLI and create-wompikit](/en/guides/cli)).
+The packages are published on npm. Follow [Installation](/en/getting-started/installation) first and create a project with `npx create-wompikit@latest my-store` (see [CLI and create-wompikit](/en/guides/cli)).
 :::
 
 ## 1. Initialize the Wompi Client

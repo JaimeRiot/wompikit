@@ -13,7 +13,7 @@ pnpm add @wompikit/checkout @wompikit/react @wompikit/types
 ```
 
 :::note
-Los paquetes aún no están publicados en npm. Mientras tanto, enlaza los paquetes del monorepo con `link:` y `overrides` (consulta [Instalación](/es/getting-started/installation)) o pruébalo en el playground (`pnpm --filter @wompikit/playground dev`).
+Instala `@wompikit/checkout` desde npm (consulta [Instalación](/es/getting-started/installation)) o pruébalo en el playground (`pnpm --filter @wompikit/playground dev`).
 :::
 
 Importa los estilos de React y de checkout:

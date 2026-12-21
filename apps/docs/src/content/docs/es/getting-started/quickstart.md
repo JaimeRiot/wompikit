@@ -7,7 +7,7 @@ description: Crea tu primer enlace de pago y recibe la notificación del cobro c
 En esta guía crearemos un enlace de pago en Wompi El Salvador y recibiremos la notificación del pago mediante webhooks.
 
 :::note
-Los paquetes aún no están publicados en npm. Para ejecutar esta guía desde el repositorio, sigue primero [Instalación](/es/getting-started/installation) y crea un proyecto con `create-wompikit --local` (consulta [CLI y create-wompikit](/es/guides/cli)).
+Los paquetes ya están publicados en npm. Sigue primero [Instalación](/es/getting-started/installation) y crea un proyecto con `npx create-wompikit@latest mi-tienda` (consulta [CLI y create-wompikit](/es/guides/cli)).
 :::
 
 ## 1. Inicializar el cliente Wompi
