@@ -68,15 +68,11 @@ import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
 
 ## Quick install
 
-The packages are not published on npm yet. From the repository:
+The packages are published on npm:
 
 ```bash
-git clone https://github.com/JaimeRiot/wompikit.git
-cd wompikit
-pnpm install && pnpm build
-
-# Generate a project linked to the local packages
-node packages/create-wompikit/dist/index.js my-store --local
+npx create-wompikit@latest my-store --template nextjs-app
+cd my-store && pnpm install && pnpm run dev
 ```
 
-See [Installation](/en/getting-started/installation) for requirements and the commands once they are published.
+See [Installation](/en/getting-started/installation) for requirements and commands for an existing project.

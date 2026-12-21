@@ -32,28 +32,25 @@ Un monorepo modular con librerías independientes para TypeScript, PHP y Python,
 
 ## Empieza aquí
 
-Los paquetes de WompiKit aún no están publicados en npm: `pnpm add @wompikit/...` y `npx create-wompikit` devuelven 404 hasta el primer release. Para probar la integración hoy desde este repositorio:
+Los paquetes de WompiKit ya están publicados en npm. Para crear un proyecto:
 
 ```bash
-# 1. Clona y compila el monorepo (Node.js ^22.12, ^24 o >=26 y pnpm 11.25)
-git clone https://github.com/JaimeRiot/wompikit.git
-cd wompikit
-pnpm install && pnpm build
+# 1. Genera un proyecto Next.js (Node.js ^22.12, ^24 o >=26 y pnpm 11.25)
+npx create-wompikit@latest mi-tienda --template nextjs-app
 
-# 2. Genera un proyecto Next.js enlazado a los paquetes locales
-node packages/create-wompikit/dist/index.js mi-tienda --template nextjs-app --local
-
-# 3. Instala y arranca el proyecto (escucha en http://localhost:3000)
+# 2. Instala y arranca el proyecto (escucha en http://localhost:3000)
 cd mi-tienda
 pnpm install
 pnpm run dev
 
-# 4. En otra terminal, envía un webhook firmado al endpoint generado
+# 3. En otra terminal, envía un webhook firmado al endpoint generado
 pnpm exec wompikit test webhook --target http://localhost:3000/api/webhooks --secret tu_webhook_secret_aqui
 
-# 5. Cuando tengas credenciales reales de Wompi, reemplázalas en .env y diagnostica
+# 4. Cuando tengas credenciales reales de Wompi, reemplázalas en .env y diagnostica
 pnpm exec wompikit doctor
 ```
+
+¿Trabajas dentro del monorepo? Clónalo, ejecuta `pnpm install && pnpm build` y usa `create-wompikit --local` para enlazar los paquetes locales.
 
 El paso 4 debe responder `HTTP 200` con `{"received":true,"event":"transaction.approved"}` sin credenciales reales: los valores de ejemplo de `.env` comparten el secreto. Si Next.js muestra otro puerto porque `3000` está ocupado, usa el que indique la consola. `--local` requiere pnpm y escribe las dependencias como `link:` hacia `packages/*`, más un `pnpm-workspace.yaml` con `overrides` para que resuelvan sus dependencias internas. Guía paso a paso en [`apps/docs/src/content/docs/es/getting-started/installation.md`](apps/docs/src/content/docs/es/getting-started/installation.md) y [`guides/cli.md`](apps/docs/src/content/docs/es/guides/cli.md).
 
@@ -190,7 +187,7 @@ wompikit/
 
 ## Instalación y uso de cada librería
 
-Todas las librerías npm comparten los mismos requisitos: Node.js `^22.12.0`, `^24.0.0` o `>=26.0.0` y pnpm `11.25.0` (recomendado). Los paquetes aún no están publicados en npm: los comandos `pnpm add` de la tabla describen la instalación cuando salga el primer release. Hoy, desde el repositorio, usa `create-wompikit --local` o enlaza los paquetes con `link:` y `overrides` (consulta [Empieza aquí](#empieza-aquí) e [Instalación](apps/docs/src/content/docs/es/getting-started/installation.md)).
+Todas las librerías npm comparten los mismos requisitos: Node.js `^22.12.0`, `^24.0.0` o `>=26.0.0` y pnpm `11.25.0` (recomendado). Los comandos `pnpm add` de la tabla funcionan directamente. Si trabajas contra el monorepo, usa `create-wompikit --local` o enlaza los paquetes con `link:` y `overrides` (consulta [Empieza aquí](#empieza-aquí) e [Instalación](apps/docs/src/content/docs/es/getting-started/installation.md)).
 
 | Paquete                 | Instalación                                    | Uso principal                                            |
 | ----------------------- | ---------------------------------------------- | -------------------------------------------------------- |
@@ -1026,7 +1023,7 @@ WompiKit es un proyecto independiente y comunitario. No está afiliado, patrocin
 WompiKit is a community, MIT-licensed toolkit for integrating **Wompi El Salvador** payments. It is not an official Wompi SDK.
 
 - **Modular monorepo.** Independent npm libraries for the HTTP client, webhook verification, React components, checkout, billing, analytics, fraud rules, electronic invoices and WhatsApp notifications; two community SDKs for PHP and Python; and four applications (docs, playground, demo dashboard and multi-tenant API).
-- **Install only what you need.** Packages are not published on npm yet. From a clone of this repository run `pnpm install && pnpm build`, then generate a linked project with `node packages/create-wompikit/dist/index.js my-store --template nextjs-app --local`. Once published, `pnpm add @wompikit/core @wompikit/types @wompikit/webhooks` covers a backend integration; `@wompikit/react` and `@wompikit/checkout` add the UI layer. Each package ships with its own tests and documentation.
+- **Install only what you need.** `pnpm add @wompikit/core @wompikit/types @wompikit/webhooks` covers a backend integration; `@wompikit/react` and `@wompikit/checkout` add the UI layer. Start a new project with `npx create-wompikit@latest my-store --template nextjs-app`. Each package ships with its own tests and documentation.
 - **Quick start.** Node.js `^22.12.0`, `^24.0.0` or `>=26.0.0`; pnpm `11.25.0`. Follow the "Empieza aquí" steps above or the bilingual docs in [`apps/docs/src/content/docs/`](apps/docs/src/content/docs/). Deployment details live in [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 - **Independent deployment.** npm packages are published with Changesets; docs is a static Astro site; playground and demo dashboard are Next.js apps; the API is a Node service with a persistent SQLite volume. Nothing requires deploying the whole monorepo together.
 - **Documentation.** Bilingual guides live in [`apps/docs/src/content/docs/`](apps/docs/src/content/docs/) and deployment details in [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).

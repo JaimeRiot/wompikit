@@ -24,9 +24,30 @@ Los tamaños están medidos sobre el build ESM de `dist/` (gzip con nivel por de
 
 ---
 
-## Desde el repositorio (disponible hoy)
+## Desde npm (recomendado)
 
-Los paquetes todavía no están publicados en npm: `pnpm add @wompikit/core` y `npx create-wompikit` devuelven 404. Hasta el primer release, compila el monorepo y enlaza los paquetes con pnpm:
+Los paquetes ya están publicados en npm:
+
+```bash
+# Con pnpm (recomendado)
+pnpm add @wompikit/core @wompikit/types @wompikit/webhooks
+pnpm add -D @wompikit/cli
+
+# Con npm
+npm install @wompikit/core @wompikit/types @wompikit/webhooks
+npm install --save-dev @wompikit/cli
+
+# Genera un proyecto nuevo
+npx create-wompikit@latest mi-tienda --template nextjs-app
+```
+
+Para la interfaz añade `@wompikit/react` y `@wompikit/checkout`. Consulta [CLI y create-wompikit](/es/guides/cli) para las plantillas y los comandos.
+
+---
+
+## Desde el repositorio (desarrollo local)
+
+Compila el monorepo y enlaza los paquetes con pnpm:
 
 ```bash
 git clone https://github.com/JaimeRiot/wompikit.git
@@ -50,22 +71,6 @@ overrides:
 ```
 
 Añade también `@wompikit/react` y `@wompikit/checkout` si usas la capa de interfaz, y `@wompikit/cli` como dependencia de desarrollo.
-
----
-
-## Cuando los paquetes estén publicados en npm
-
-```bash
-# Con pnpm (recomendado)
-pnpm add @wompikit/core @wompikit/types @wompikit/webhooks
-pnpm add -D @wompikit/cli
-
-# Con npm
-npm install @wompikit/core @wompikit/types @wompikit/webhooks
-npm install --save-dev @wompikit/cli
-```
-
-Para la interfaz añade `@wompikit/react` y `@wompikit/checkout`. El generador de proyectos será `npx create-wompikit mi-tienda` o `pnpm create wompikit`.
 
 ---
 

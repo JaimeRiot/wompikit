@@ -10,8 +10,8 @@ export interface ScaffoldOptions {
   packageManager?: "pnpm" | "npm" | "yarn" | undefined;
   /**
    * Links the WompiKit packages from this monorepo checkout instead of the npm
-   * registry. Useful while the packages are not published yet. Requires pnpm
-   * and a previous `pnpm build` in the repository root.
+   * registry. Useful for contributing to the monorepo or testing unreleased
+   * changes. Requires pnpm and a previous `pnpm build` in the repository root.
    */
   local?: boolean | undefined;
 }
@@ -53,9 +53,9 @@ function wompikitDependencies(local: boolean): Record<string, string> {
     };
   }
   return {
-    "@wompikit/core": "^1.0.0",
-    "@wompikit/types": "^1.0.0",
-    "@wompikit/webhooks": "^1.0.0",
+    "@wompikit/core": "^2.0.0",
+    "@wompikit/types": "^2.0.0",
+    "@wompikit/webhooks": "^1.1.0",
   };
 }
 
@@ -280,7 +280,7 @@ function buildPackageJson(
   packageName: string,
   local: boolean
 ): TemplatePackageJson {
-  const wompikitCli = local ? localLinkSpecifier(LOCAL_PACKAGES["@wompikit/cli"]) : "^0.1.1";
+  const wompikitCli = local ? localLinkSpecifier(LOCAL_PACKAGES["@wompikit/cli"]) : "^0.2.0";
 
   if (template === "nextjs-app") {
     return {

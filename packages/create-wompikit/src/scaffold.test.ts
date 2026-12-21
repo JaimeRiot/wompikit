@@ -139,10 +139,10 @@ describe("create-wompikit Test Suite", () => {
     const pkg = JSON.parse(readFileSync(join(resultDir, "package.json"), "utf8"));
     // The package name is the directory basename, never the raw path.
     expect(pkg.name).toBe("my-next-app");
-    // The published packages are on 1.x; the scaffold must not pin 0.1.x.
-    expect(pkg.dependencies["@wompikit/core"]).toBe("^1.0.0");
-    expect(pkg.dependencies["@wompikit/types"]).toBe("^1.0.0");
-    expect(pkg.dependencies["@wompikit/webhooks"]).toBe("^1.0.0");
+    // The scaffold must pin versions that actually exist on npm.
+    expect(pkg.dependencies["@wompikit/core"]).toBe("^2.0.0");
+    expect(pkg.dependencies["@wompikit/types"]).toBe("^2.0.0");
+    expect(pkg.dependencies["@wompikit/webhooks"]).toBe("^1.1.0");
     // The generated dev/build scripts must have their runtime dependencies.
     expect(pkg.dependencies.next).toBeDefined();
     expect(pkg.dependencies.react).toBeDefined();
