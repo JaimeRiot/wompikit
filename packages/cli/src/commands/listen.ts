@@ -222,7 +222,8 @@ export function startWebhookListener(options: ListenOptions = {}): Server {
         console.log(` ${pc.red("✗")} Error procesando el webhook: ${message}`);
         if (!res.headersSent) {
           res.writeHead(400, { "Content-Type": "application/json" });
-          res.end(JSON.stringify({ error: "Invalid webhook payload", details: message }));
+          // Expose only a generic error; the internal message is logged above.
+          res.end(JSON.stringify({ error: "Invalid webhook payload" }));
         } else {
           res.end();
         }
