@@ -126,6 +126,22 @@ describe("@wompikit/fraud-rules", () => {
   });
 
   describe("VelocityTracker", () => {
+    it("counts events in the window regardless of insertion order", () => {
+      const tracker = new VelocityTracker();
+      const now = Date.now();
+      try {
+        tracker.record("key", now - 1000);
+        tracker.record("key", now - 20_000);
+        tracker.record("key", now - 10_000);
+        tracker.record("other", now);
+        expect(tracker.count("key", 10, now)).toBe(2);
+        expect(tracker.isExceeded("key", 2, 10, now)).toBe(true);
+        expect(tracker.count("missing", 10, now)).toBe(0);
+      } finally {
+        tracker.destroy();
+      }
+    });
+
     it("tracks sliding window events and detects carding thresholds", () => {
       const tracker = new VelocityTracker();
       const ip = "200.80.120.5";
