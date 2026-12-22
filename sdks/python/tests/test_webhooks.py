@@ -31,5 +31,12 @@ class TestWebhooks(unittest.TestCase):
         with self.assertRaises(WebhookSignatureError):
             verify_webhook(self.payload_str, signature, "wrong-secret")
 
+    def test_reject_signed_non_object_payload(self):
+        for payload in ("null", "[]", "123", '"text"', "true"):
+            with self.subTest(payload=payload):
+                signature = compute_webhook_signature(payload, self.secret)
+                with self.assertRaises(WebhookSignatureError):
+                    verify_webhook(payload, signature, self.secret)
+
 if __name__ == "__main__":
     unittest.main()

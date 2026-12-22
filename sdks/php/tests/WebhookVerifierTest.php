@@ -57,4 +57,22 @@ final class WebhookVerifierTest extends TestCase
         $this->expectException(WompiException::class);
         WebhookVerifier::verify($payload, $signature, self::SECRET);
     }
+
+    public function testSignedNullPayloadIsRejectedAsMalformed(): void
+    {
+        $payload = "null";
+        $signature = hash_hmac("sha256", $payload, self::SECRET);
+
+        $this->expectException(WompiException::class);
+        WebhookVerifier::verify($payload, $signature, self::SECRET);
+    }
+
+    public function testSignedJsonArrayPayloadIsRejectedAsMalformed(): void
+    {
+        $payload = "[]";
+        $signature = hash_hmac("sha256", $payload, self::SECRET);
+
+        $this->expectException(WompiException::class);
+        WebhookVerifier::verify($payload, $signature, self::SECRET);
+    }
 }

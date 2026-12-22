@@ -34,9 +34,12 @@ export interface HttpClientConfig {
   /**
    * Per-attempt timeout in milliseconds. Defaults to `60000` (60s) because some
    * Wompi endpoints are slow: `POST /Tokenizacion` has been observed taking
-   * ~31s. A timed-out write is never retried (see {@link RetryConfig.retryableMethods}),
-   * so the request may still complete server-side after the timeout: reconcile
-   * with a read before retrying manually.
+   * ~31s. The limit covers the whole attempt, including reading the response
+   * body, so a server that sends headers and then stalls the body cannot hang
+   * the request indefinitely. A timed-out write is never retried (see
+   * {@link RetryConfig.retryableMethods}), so the request may still complete
+   * server-side after the timeout: reconcile with a read before retrying
+   * manually.
    */
   timeoutMs?: number | undefined;
   retry?: Partial<RetryConfig> | undefined;
@@ -142,11 +145,25 @@ export class HttpClient {
       headers["Idempotency-Key"] = reqOpts?.idempotencyKey ?? `wompi_${nanoid(21)}`;
     }
 
+    const externalSignal = reqOpts?.signal;
     let attempt = 0;
     let hadTokenRefreshRetry = false;
 
     while (attempt < this.retryConfig.maxAttempts) {
       attempt++;
+
+      // An already-aborted signal must reject without sending anything.
+      if (externalSignal?.aborted) {
+        const err = WompiError.network(
+          this.networkErrorMessage(method, url.pathname, attempt, {
+            timedOut: false,
+            abortedByCaller: true,
+          }),
+          externalSignal.reason
+        );
+        this.onErrorHook?.(err);
+        throw err;
+      }
 
       const token = await this.authManager.getAccessToken();
       headers.Authorization = `Bearer ${token}`;
@@ -158,14 +175,16 @@ export class HttpClient {
         controller.abort();
       }, this.timeoutMs);
 
-      // Link external abort signal if provided
-      if (reqOpts?.signal) {
-        reqOpts.signal.addEventListener("abort", () => controller.abort(), {
-          once: true,
-        });
-      }
+      // Link the external signal for the whole attempt (headers and body) and
+      // always unlink it in the `finally` below so reused signals do not
+      // accumulate listeners across requests or retries.
+      const abortFromCaller = () => controller.abort(externalSignal?.reason);
+      externalSignal?.addEventListener("abort", abortFromCaller, { once: true });
 
-      let res: Response;
+      let retry: "none" | "immediate" | "backoff" = "none";
+      let completed = false;
+      let result: T | undefined;
+
       try {
         const requestInit: RequestInit = {
           method,
@@ -179,13 +198,75 @@ export class HttpClient {
         const rawReq = new Request(url.toString(), requestInit);
 
         this.onRequestHook?.(rawReq);
-        res = await this.fetchFn(rawReq);
+        const res = await this.fetchFn(rawReq);
         this.onResponseHook?.(res);
-      } catch (networkErr: unknown) {
-        clearTimeout(timeoutId);
 
+        // Handle 401 Unauthorized by invalidating token and retrying once
+        if (res.status === 401 && !hadTokenRefreshRetry) {
+          hadTokenRefreshRetry = true;
+          this.authManager.invalidateToken();
+          retry = "immediate";
+        } else if (
+          // Handle retryable status codes (5xx, 429) for retryable methods only
+          this.retryConfig.retryableStatusCodes.includes(res.status) &&
+          this.isRetryableMethod(method) &&
+          attempt < this.retryConfig.maxAttempts
+        ) {
+          retry = "backoff";
+        } else if (!res.ok) {
+          // If response is not ok (non-retryable 4xx or final failed retry)
+          let errorData: unknown;
+          try {
+            errorData = await res.json();
+          } catch (jsonErr: unknown) {
+            if (controller.signal.aborted) {
+              throw jsonErr;
+            }
+            try {
+              errorData = await res.text();
+            } catch (textErr: unknown) {
+              if (controller.signal.aborted) {
+                throw textErr;
+              }
+              errorData = "";
+            }
+          }
+
+          const wompiError = WompiError.fromHttpResponse(res.status, errorData);
+          this.onErrorHook?.(wompiError);
+          throw wompiError;
+        } else if (res.status === 204) {
+          // Empty response body (e.g., 204 No Content)
+          result = undefined as unknown as T;
+          completed = true;
+        } else {
+          try {
+            result = (await res.json()) as T;
+            completed = true;
+          } catch (parseErr: unknown) {
+            // A timeout or caller abort that interrupts the body read is a
+            // network failure, not a malformed JSON response.
+            if (controller.signal.aborted) {
+              throw parseErr;
+            }
+            const err = new WompiError({
+              code: "WOMPIKIT_SERVER_ERROR",
+              statusCode: res.status,
+              retriable: false,
+              message: "Failed to parse JSON response from Wompi API",
+              cause: parseErr,
+            });
+            this.onErrorHook?.(err);
+            throw err;
+          }
+        }
+      } catch (attemptErr: unknown) {
+        if (attemptErr instanceof WompiError) {
+          throw attemptErr;
+        }
+
+        const abortedByCaller = externalSignal?.aborted === true;
         const isLastAttempt = attempt >= this.retryConfig.maxAttempts;
-        const abortedByCaller = reqOpts?.signal?.aborted === true;
         const canRetry = this.isRetryableMethod(method) && !abortedByCaller && !isLastAttempt;
         if (!canRetry) {
           const err = WompiError.network(
@@ -193,66 +274,27 @@ export class HttpClient {
               timedOut,
               abortedByCaller,
             }),
-            networkErr
+            attemptErr
           );
           this.onErrorHook?.(err);
           throw err;
         }
-
-        await this.delayBackoff(attempt);
-        continue;
+        retry = "backoff";
       } finally {
+        // The timer and the external listener cover both phases of the
+        // attempt: receiving headers and reading the body.
         clearTimeout(timeoutId);
+        externalSignal?.removeEventListener("abort", abortFromCaller);
       }
 
-      // Handle 401 Unauthorized by invalidating token and retrying once
-      if (res.status === 401 && !hadTokenRefreshRetry) {
-        hadTokenRefreshRetry = true;
-        this.authManager.invalidateToken();
-        continue;
+      if (completed) {
+        return result as T;
       }
-
-      // Handle retryable status codes (5xx, 429) for retryable methods only
-      if (this.retryConfig.retryableStatusCodes.includes(res.status)) {
-        const isLastAttempt = attempt >= this.retryConfig.maxAttempts;
-        if (!isLastAttempt && this.isRetryableMethod(method)) {
-          await this.delayBackoff(attempt);
-          continue;
-        }
-      }
-
-      // If response is not ok (non-retryable 4xx or final failed retry)
-      if (!res.ok) {
-        let errorData: unknown;
-        try {
-          errorData = await res.json();
-        } catch {
-          errorData = await res.text().catch(() => "");
-        }
-
-        const wompiError = WompiError.fromHttpResponse(res.status, errorData);
-        this.onErrorHook?.(wompiError);
-        throw wompiError;
-      }
-
-      // Empty response body (e.g., 204 No Content)
-      if (res.status === 204) {
-        return undefined as unknown as T;
-      }
-
-      try {
-        const data = (await res.json()) as T;
-        return data;
-      } catch (parseErr) {
-        const err = new WompiError({
-          code: "WOMPIKIT_SERVER_ERROR",
-          statusCode: res.status,
-          retriable: false,
-          message: "Failed to parse JSON response from Wompi API",
-          cause: parseErr,
-        });
-        this.onErrorHook?.(err);
-        throw err;
+      if (retry === "backoff") {
+        await this.delayBackoff(attempt);
+      } else if (retry !== "immediate") {
+        // Defensive: every attempt completes, schedules a retry, or throws.
+        break;
       }
     }
 
