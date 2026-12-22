@@ -39,7 +39,7 @@ The SDK **only retries `GET`**. Wompi implements no server-side idempotency (it 
 ### Timeouts and cancellation
 
 - `timeoutMs` bounds the whole attempt: from sending the request until the response body has been fully read, including error bodies. If the server sends headers and then stalls the body, the request is aborted when the limit expires. A `GET` that times out while reading the body is retried according to `RetryConfig`; writes are never retried.
-- `options.signal` (`RequestOptions`) cancels an in-flight request. If the signal is already aborted before the attempt starts, the SDK rejects with `WompiError` (`WOMPIKIT_NETWORK_ERROR`, message `Request aborted by the caller: …`) without calling `fetch` or requesting a token. The listener registered on the signal is removed when each attempt ends, so reusing the same signal across requests is safe.
+- `options.signal` (`RequestOptions`) cancels an in-flight request. If the signal is already aborted before the attempt starts, the SDK rejects with `WompiError` (`WOMPIKIT_NETWORK_ERROR`, message `Request aborted by the caller: …`) without calling `fetch` or requesting a token. If it is aborted while the OAuth2 token is being requested, the request is not sent either. The listener registered on the signal is removed when each attempt ends, so reusing the same signal across requests is safe.
 
 ### Available Resources
 
