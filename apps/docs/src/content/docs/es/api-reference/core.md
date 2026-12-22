@@ -36,6 +36,11 @@ export interface WompiClientConfig {
 El SDK **solo reintenta `GET`**. Wompi no implementa idempotencia del lado del servidor (ignora `Idempotency-Key`), así que reintentar una escritura puede duplicarla: un `POST /Tokenizacion` que expira a los 60 s crea el token igualmente y el reintento crearía un segundo. Un `POST`/`PUT`/`PATCH`/`DELETE` que falle por timeout, red o `5xx`/`429` se intenta **una sola vez**; si necesitas reintentarlo, hazlo manualmente después de confirmar el estado con una consulta. Puedes ampliar `retryableMethods` si conoces endpoints seguros de repetir.
 :::
 
+### Timeouts y cancelación
+
+- `timeoutMs` limita el intento completo: desde el envío de la petición hasta terminar de leer el cuerpo de la respuesta, incluido el cuerpo de error. Si el servidor envía las cabeceras y deja el cuerpo detenido, la petición se aborta al vencer el plazo. Un `GET` que vence durante la lectura del cuerpo se reintenta según `RetryConfig`; las escrituras no se reintentan.
+- `options.signal` (`RequestOptions`) cancela una petición en curso. Si la señal ya está abortada antes de iniciar el intento, el SDK rechaza con `WompiError` (`WOMPIKIT_NETWORK_ERROR`, mensaje `Request aborted by the caller: …`) sin invocar `fetch` ni solicitar un token. El listener registrado sobre la señal se retira al terminar cada intento, por lo que es seguro reutilizar una misma señal entre varias peticiones.
+
 ### Recursos Disponibles
 
 | Propiedad            | Endpoints                               | Descripción                                                                                                                                                                                              |

@@ -113,6 +113,30 @@ describe("@wompikit/webhooks Suite", () => {
     ).toThrow(WebhookError);
   });
 
+  it.each(["null", "[]", "123", '"text"', "true"])(
+    "rejects a correctly signed non-object JSON payload: %s",
+    (payload) => {
+      const signature = generateWebhookSignature(payload, secret);
+
+      try {
+        verifyWebhookSignature({ payload, signature, secret });
+        throw new Error("verifyWebhookSignature should have thrown");
+      } catch (err) {
+        expect(err).toBeInstanceOf(WebhookError);
+        expect((err as WebhookError).code).toBe("WEBHOOK_MALFORMED");
+      }
+    }
+  );
+
+  it("reports a signed null payload as WebhookError to webhook handler onError callbacks", async () => {
+    const onError = vi.fn();
+    const handler = createWebhookHandler({ secret, onError });
+    const signature = generateWebhookSignature("null", secret);
+
+    await expect(handler.handle("null", signature)).rejects.toBeInstanceOf(WebhookError);
+    expect(onError).toHaveBeenCalledWith(expect.any(WebhookError));
+  });
+
   it("enforces replay attack protection with tolerance window", () => {
     // 10 minutes ago
     const expiredDate = new Date(Date.now() - 600 * 1000).toISOString();

@@ -40,6 +40,10 @@ export function generateWebhookSignature(payload: string, secret: string): strin
 /**
  * Cryptographically verifies that a webhook payload was signed by Wompi
  * using timing-safe buffer comparison and replay window validation.
+ *
+ * The payload must be a JSON object: valid signatures over `null`, arrays or
+ * primitives are rejected with `WEBHOOK_MALFORMED` instead of being returned
+ * as a `WompiWebhookPayload`.
  */
 export function verifyWebhookSignature(input: VerifyWebhookSignatureInput): WompiWebhookPayload {
   const { payload, signature, secret, tolerance = 300 } = input;
@@ -72,27 +76,37 @@ export function verifyWebhookSignature(input: VerifyWebhookSignatureInput): Womp
     throw WebhookError.invalidSignature("Webhook signature mismatch");
   }
 
-  let parsed: WompiWebhookPayload;
+  let parsed: unknown;
   try {
-    parsed = JSON.parse(payload) as WompiWebhookPayload;
+    parsed = JSON.parse(payload);
   } catch {
     throw WebhookError.malformed("Failed to parse webhook payload JSON");
   }
 
+  // JSON.parse accepts `null`, arrays and primitives, but a Wompi webhook
+  // payload is always a JSON object. Rejecting other shapes here keeps the
+  // WompiWebhookPayload return contract and prevents TypeError crashes (for
+  // example when reading `FechaTransaccion` from a signed `null`).
+  if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw WebhookError.malformed("Webhook payload must be a JSON object");
+  }
+
+  const event = parsed as WompiWebhookPayload;
+
   // Check timestamp tolerance against replay attacks if FechaTransaccion is present
-  if (tolerance > 0 && parsed.FechaTransaccion) {
-    const txTime = new Date(parsed.FechaTransaccion).getTime();
+  if (tolerance > 0 && event.FechaTransaccion) {
+    const txTime = new Date(event.FechaTransaccion).getTime();
     if (!Number.isNaN(txTime)) {
       const deltaSeconds = Math.abs(Date.now() - txTime) / 1000;
       if (deltaSeconds > tolerance) {
         throw WebhookError.expired(
-          `Webhook transaction date (${parsed.FechaTransaccion}) is outside the ${tolerance}s tolerance window (diff: ${Math.round(deltaSeconds)}s)`
+          `Webhook transaction date (${event.FechaTransaccion}) is outside the ${tolerance}s tolerance window (diff: ${Math.round(deltaSeconds)}s)`
         );
       }
     }
   }
 
-  return parsed;
+  return event;
 }
 
 export class WebhookValidator {

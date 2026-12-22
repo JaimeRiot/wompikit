@@ -23,6 +23,7 @@ export interface VerifyWebhookSignatureInput {
 
 - Lanza `WebhookError` con código `WEBHOOK_INVALID_SIGNATURE`, `WEBHOOK_EXPIRED` o `WEBHOOK_MALFORMED`.
 - Retorna el objeto `WompiWebhookPayload` ya parseado y validado.
+- El payload debe ser un objeto JSON: un `null`, un array o una primitiva con firma válida se rechazan con `WEBHOOK_MALFORMED`.
 
 ---
 
@@ -130,10 +131,10 @@ export interface VerifyRedirectHashInput {
 
 ## Códigos de Error
 
-| Código                      | Significado                                                              |
-| --------------------------- | ------------------------------------------------------------------------ |
-| `WEBHOOK_INVALID_SIGNATURE` | La firma no coincide o falta.                                            |
-| `WEBHOOK_EXPIRED`           | `FechaTransaccion` está fuera de la ventana de tolerancia.               |
-| `WEBHOOK_MALFORMED`         | El payload no es un string válido o no es JSON parseable.                |
-| `REDIRECT_INVALID_HASH`     | El `hash` de la URL de redirect no coincide con el calculado.            |
-| `REDIRECT_MALFORMED`        | No se pudo leer la URL de redirect (faltan `url`/`params` o el secreto). |
+| Código                      | Significado                                                                     |
+| --------------------------- | ------------------------------------------------------------------------------- |
+| `WEBHOOK_INVALID_SIGNATURE` | La firma no coincide o falta.                                                   |
+| `WEBHOOK_EXPIRED`           | `FechaTransaccion` está fuera de la ventana de tolerancia.                      |
+| `WEBHOOK_MALFORMED`         | El payload no es un string válido, no es JSON parseable o no es un objeto JSON. |
+| `REDIRECT_INVALID_HASH`     | El `hash` de la URL de redirect no coincide con el calculado.                   |
+| `REDIRECT_MALFORMED`        | No se pudo leer la URL de redirect (faltan `url`/`params` o el secreto).        |

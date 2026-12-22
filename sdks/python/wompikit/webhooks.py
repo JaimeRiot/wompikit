@@ -37,6 +37,13 @@ def verify_webhook(
 
     raw_str = payload if isinstance(payload, str) else payload.decode("utf-8")
     try:
-        return json.loads(raw_str)
+        decoded = json.loads(raw_str)
     except Exception as e:
         raise WebhookSignatureError(f"Failed to parse webhook JSON payload: {e}")
+
+    # A Wompi webhook payload is always a JSON object: reject `null`, arrays
+    # and primitives even when the signature over them is valid.
+    if not isinstance(decoded, dict):
+        raise WebhookSignatureError("Webhook payload must be a JSON object")
+
+    return decoded
