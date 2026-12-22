@@ -141,5 +141,17 @@ describe("@wompikit/fraud-rules", () => {
 
       tracker.destroy();
     });
+
+    it("counts in-window events even when a stale one is recorded afterwards", () => {
+      const tracker = new VelocityTracker();
+      const now = Date.now();
+
+      tracker.record("ip:ooo", now); // in window
+      tracker.record("ip:ooo", now - 999_999); // stale, recorded out of order
+
+      expect(tracker.count("ip:ooo", 10, now)).toBe(1);
+
+      tracker.destroy();
+    });
   });
 });

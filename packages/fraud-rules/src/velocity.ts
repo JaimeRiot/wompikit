@@ -26,14 +26,14 @@ export class VelocityTracker {
     const list = this.events.get(key);
     if (!list || list.length === 0) return 0;
 
+    // Scan the whole list: events may be recorded with explicit, out-of-order
+    // timestamps (replay, backfill, distributed sources), so stopping at the
+    // first out-of-window entry would undercount in-window events before it.
     const threshold = now - windowSeconds * 1000;
     let count = 0;
-    for (let i = list.length - 1; i >= 0; i--) {
-      const ts = list[i];
-      if (ts !== undefined && ts >= threshold) {
+    for (const ts of list) {
+      if (ts >= threshold) {
         count++;
-      } else {
-        break;
       }
     }
     return count;
