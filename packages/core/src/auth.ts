@@ -33,7 +33,12 @@ export class AuthManager {
     }
     this.clientId = config.clientId;
     this.clientSecret = config.clientSecret;
-    this.authUrl = config.authUrl.replace(/\/+$/, "");
+    // Trim trailing slashes without a regex to avoid polynomial ReDoS warnings.
+    let authUrl = config.authUrl;
+    while (authUrl.endsWith("/")) {
+      authUrl = authUrl.slice(0, -1);
+    }
+    this.authUrl = authUrl;
     this.audience = config.audience ?? "wompi_api";
     this.fetchFn = config.fetchFn ?? globalThis.fetch.bind(globalThis);
   }

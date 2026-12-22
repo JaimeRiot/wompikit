@@ -83,7 +83,12 @@ export class HttpClient {
   private readonly onErrorHook?: ((err: WompiError) => void) | undefined;
 
   constructor(config: HttpClientConfig) {
-    this.baseUrl = config.baseUrl.replace(/\/+$/, "");
+    // Trim trailing slashes without a regex to avoid polynomial ReDoS warnings.
+    let baseUrl = config.baseUrl;
+    while (baseUrl.endsWith("/")) {
+      baseUrl = baseUrl.slice(0, -1);
+    }
+    this.baseUrl = baseUrl;
     this.authManager = config.authManager;
     this.timeoutMs = config.timeoutMs ?? DEFAULT_TIMEOUT_MS;
     this.retryConfig = {
