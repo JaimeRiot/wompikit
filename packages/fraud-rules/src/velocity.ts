@@ -28,12 +28,10 @@ export class VelocityTracker {
 
     const threshold = now - windowSeconds * 1000;
     let count = 0;
-    for (let i = list.length - 1; i >= 0; i--) {
-      const ts = list[i];
-      if (ts !== undefined && ts >= threshold) {
+    // Explicit timestamps may arrive out of order.
+    for (const ts of list) {
+      if (ts >= threshold) {
         count++;
-      } else {
-        break;
       }
     }
     return count;
