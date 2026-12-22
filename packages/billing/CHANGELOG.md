@@ -1,5 +1,14 @@
 # @wompikit/billing
 
+## 0.2.2
+
+### Patch Changes
+
+- Updated dependencies [b2c2865]
+- Updated dependencies [137332f]
+  - @wompikit/core@2.0.1
+  - @wompikit/webhooks@1.1.1
+
 ## 0.2.1
 
 ### Patch Changes

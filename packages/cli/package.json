@@ -1,6 +1,6 @@
 {
   "name": "@wompikit/cli",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Developer Experience CLI tool for Wompi Central America: diagnostics, local webhook receiver, and test event simulation",
   "license": "MIT",
   "author": "Jaime Flores <dev@wompikit.dev>",

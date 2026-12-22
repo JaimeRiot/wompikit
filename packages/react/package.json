@@ -1,6 +1,6 @@
 {
   "name": "@wompikit/react",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Componentes y hooks React modernos para pagos con Wompi Centroamérica (El Salvador)",
   "license": "MIT",
   "author": "Jaime Flores <dev@wompikit.dev>",
