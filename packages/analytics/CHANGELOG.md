@@ -1,5 +1,13 @@
 # @wompikit/analytics
 
+## 0.1.3
+
+### Patch Changes
+
+- Updated dependencies [b2c2865]
+  - @wompikit/core@2.0.1
+  - @wompikit/billing@0.2.2
+
 ## 0.1.2
 
 ### Patch Changes

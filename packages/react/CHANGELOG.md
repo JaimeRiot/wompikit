@@ -1,5 +1,12 @@
 # @wompikit/react
 
+## 2.0.1
+
+### Patch Changes
+
+- Updated dependencies [b2c2865]
+  - @wompikit/core@2.0.1
+
 ## 2.0.0
 
 ### Major Changes

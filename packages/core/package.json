@@ -1,6 +1,6 @@
 {
   "name": "@wompikit/core",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Production-grade TypeScript SDK for Wompi Central America REST API with OAuth2 mutex, exponential retry, and idempotency",
   "license": "MIT",
   "author": "Jaime Flores <dev@wompikit.dev>",

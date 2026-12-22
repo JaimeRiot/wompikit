@@ -1,6 +1,6 @@
 {
   "name": "@wompikit/fraud-rules",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Customizable fraud prevention and risk scoring engine for WompiKit",
   "sideEffects": false,
   "type": "module",
