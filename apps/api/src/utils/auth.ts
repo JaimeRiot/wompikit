@@ -86,8 +86,9 @@ export function generateApiKey(environment: "live" | "test" = "live"): {
 }
 
 export function hashApiKey(apiKey: string): string {
-  // codeql[js/insufficient-password-hash] -- API keys are 192-bit random tokens,
-  // not low-entropy passwords. A fast deterministic digest is required for the
-  // exact-match lookup in apiKeys.keyHash; a salted slow KDF would break it.
+  // API keys are 192-bit random tokens, not low-entropy passwords. A fast
+  // deterministic digest is required for the exact-match lookup in
+  // apiKeys.keyHash; a salted slow KDF would break it.
+  // lgtm[js/insufficient-password-hash]
   return createHash("sha256").update(apiKey).digest("hex");
 }
