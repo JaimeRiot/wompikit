@@ -18,9 +18,11 @@ new WompiClient(config: WompiClientConfig)
 export interface WompiClientConfig {
   clientId: string;
   clientSecret: string;
-  region?: "sv" | "gt" | "pa";
+  region?: "sv" | "gt" | "pa"; // Defaults to "sv"; gt/pa throw WOMPIKIT_CONFIG_INVALID unless both apiBaseUrl and authBaseUrl are provided
   audience?: string; // Defaults to "wompi_api"
-  baseUrl?: string; // Defaults to https://api.wompi.sv
+  baseUrl?: string; // Overrides both the REST API and the OAuth server (legacy); no default
+  apiBaseUrl?: string; // Overrides only the REST API URL (takes precedence over baseUrl)
+  authBaseUrl?: string; // Overrides only the OAuth server URL (takes precedence over baseUrl)
   retry?: Partial<RetryConfig>;
   timeoutMs?: number; // Defaults to 60000 (60s)
   fetch?: typeof fetch;
@@ -29,6 +31,8 @@ export interface WompiClientConfig {
   onError?: (err: WompiError) => void;
 }
 ```
+
+`baseUrl`, `apiBaseUrl`, and `authBaseUrl` must use `https:` (or `http://localhost` for local development); any other URL triggers a `console.warn`. `apiBaseUrl` and `authBaseUrl` take precedence over `baseUrl` and replace only their endpoint. Because `baseUrl` also replaces the OAuth server, pointing it at an API proxy breaks token requests: use `apiBaseUrl` and/or `authBaseUrl` when only one endpoint should change. Only `sv` is reachable; `gt`/`pa` throw `WOMPIKIT_CONFIG_INVALID` unless both `apiBaseUrl` and `authBaseUrl` (or `baseUrl`) are provided.
 
 `RetryConfig` defines `maxAttempts` (3 by default), `baseMs` (500), `maxMs` (5000), `retryableStatusCodes` (`[429, 500, 502, 503, 504]`), and `retryableMethods` (`["GET"]` by default).
 
