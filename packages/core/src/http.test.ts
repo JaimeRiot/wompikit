@@ -219,6 +219,31 @@ describe("HttpClient", () => {
     expect(authManager.getAccessToken).not.toHaveBeenCalled();
   });
 
+  it("rejects when the caller aborts while waiting for the access token", async () => {
+    const controller = new AbortController();
+    const authManager = {
+      getAccessToken: vi.fn(async () => {
+        controller.abort();
+        return "test-token";
+      }),
+      invalidateToken: vi.fn(),
+    } as unknown as AuthManager;
+    const mockFetch = vi.fn(async () => Response.json({ ok: true }));
+    const http = new HttpClient({
+      baseUrl: "https://api.wompi.sv",
+      authManager,
+      fetchFn: mockFetch as unknown as typeof fetch,
+    });
+
+    await expect(
+      http.request("POST", "/test", { options: { signal: controller.signal } })
+    ).rejects.toMatchObject({
+      code: "WOMPIKIT_NETWORK_ERROR",
+      message: expect.stringContaining("Request aborted by the caller"),
+    });
+    expect(mockFetch).not.toHaveBeenCalled();
+  });
+
   it("removes its abort listener from a reused external signal after each request", async () => {
     const signal = new AbortController().signal;
     const http = new HttpClient({

@@ -153,20 +153,14 @@ export class HttpClient {
       attempt++;
 
       // An already-aborted signal must reject without sending anything.
-      if (externalSignal?.aborted) {
-        const err = WompiError.network(
-          this.networkErrorMessage(method, url.pathname, attempt, {
-            timedOut: false,
-            abortedByCaller: true,
-          }),
-          externalSignal.reason
-        );
-        this.onErrorHook?.(err);
-        throw err;
-      }
+      this.assertNotAborted(externalSignal, method, url.pathname, attempt);
 
       const token = await this.authManager.getAccessToken();
       headers.Authorization = `Bearer ${token}`;
+
+      // The token request may await; the caller can abort during that window.
+      // No await separates this check from the listener registration below.
+      this.assertNotAborted(externalSignal, method, url.pathname, attempt);
 
       const controller = new AbortController();
       let timedOut = false;
@@ -299,6 +293,26 @@ export class HttpClient {
     }
 
     throw WompiError.network(`Max retry attempts reached for ${method} ${path}`);
+  }
+
+  private assertNotAborted(
+    signal: AbortSignal | undefined,
+    method: HttpMethod,
+    path: string,
+    attempt: number
+  ): void {
+    if (!signal?.aborted) {
+      return;
+    }
+    const err = WompiError.network(
+      this.networkErrorMessage(method, path, attempt, {
+        timedOut: false,
+        abortedByCaller: true,
+      }),
+      signal.reason
+    );
+    this.onErrorHook?.(err);
+    throw err;
   }
 
   private isRetryableMethod(method: HttpMethod): boolean {
