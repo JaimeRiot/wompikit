@@ -303,6 +303,13 @@ pnpm build       # Compilación de paquetes y aplicaciones
 
 Para cambios en paquetes publicables, generar un archivo de versionado con `pnpm changeset`. Se emplean [Conventional Commits](https://www.conventionalcommits.org/) (`feat`, `fix`, `docs`, `chore`, `test`, `refactor`) y se mantienen sincronizadas la documentación en español e inglés.
 
+## Agradecimientos
+
+Reconocimiento a quienes han contribuido a WompiKit con reportes, pruebas de reproducción y correcciones:
+
+- [@dgerardoflores](https://github.com/dgerardoflores) (Gerardo Flores): reportes con pruebas de reproducción de los issues #22–#25 y corrección de `VelocityTracker.count()` con marcas de tiempo desordenadas (#30, PR #31).
+- [@edgonzalez24](https://github.com/edgonzalez24) (Tux G.): reporte de #30 y corrección equivalente propuesta en el PR #32 (cerrado como duplicado del PR #31), y reporte de la divergencia de `WompiClientConfig` en la referencia de API (#34).
+
 ## Documentación
 
 - [Guía de inicio](apps/docs/src/content/docs/es/index.mdx)
@@ -327,5 +334,6 @@ WompiKit is an independent, MIT-licensed community toolkit for integrating **Wom
 - Covers payment links, card payments, webhook verification, checkout UI, subscriptions, analytics, fraud rules, electronic invoices and WhatsApp receipts.
 - Community SDKs for PHP (8.1+) and Python (3.9+) are available from this repository.
 - El Salvador only. See the [limitations](apps/docs/src/content/docs/en/guides/limitations.md) before going live.
+- Community contributors are acknowledged in [Agradecimientos](#agradecimientos).
 
 Licensed under [MIT](LICENSE).
