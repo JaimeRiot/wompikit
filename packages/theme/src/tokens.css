@@ -1,6 +1,7 @@
 /**
  * WompiKit design tokens (§16).
- * Neutral slightly cool base, deep blue primary, teal accent, semantic states.
+ * Cool instrument-panel palette: blue-tinted neutrals, cobalt primary,
+ * cyan accent, violet simulation/warning cues and cool semantic states.
  * Only custom properties are declared here: no global element rules (§15.2.7).
  */
 
@@ -8,35 +9,35 @@
 [data-wk-theme="light"] {
   color-scheme: light;
 
-  --wk-canvas: #f5f7fa;
+  --wk-canvas: #f3f6fb;
   --wk-surface: #ffffff;
-  --wk-surface-alt: #edf2f7;
-  --wk-text: #122338;
-  --wk-text-muted: #526478;
-  --wk-border: #dce4ec;
-  --wk-primary: #1743a7;
+  --wk-surface-alt: #e9eff8;
+  --wk-text: #0c1b33;
+  --wk-text-muted: #566a85;
+  --wk-border: #d5dfed;
+  --wk-primary: #1f4fd8;
   --wk-primary-contrast: #ffffff;
-  --wk-accent: #0b8c82;
-  --wk-success: #0e7554;
-  --wk-warning: #946000;
-  --wk-danger: #b42335;
-  --wk-focus: #2257d5;
+  --wk-accent: #0a7ea4;
+  --wk-success: #0a7a5c;
+  --wk-warning: #5b4bd6;
+  --wk-danger: #be123c;
+  --wk-focus: #1f4fd8;
 
   /* Semantic surfaces (AA contrast with their foregrounds). */
-  --wk-success-bg: #e8f6f0;
-  --wk-success-fg: #0b5c42;
-  --wk-warning-bg: #fff6e5;
-  --wk-warning-fg: #7a4f00;
-  --wk-danger-bg: #fdeef0;
-  --wk-danger-fg: #971d2e;
-  --wk-info-bg: #eaf1fd;
-  --wk-info-fg: #143d99;
+  --wk-success-bg: #e6f6f1;
+  --wk-success-fg: #075c46;
+  --wk-warning-bg: #eceafd;
+  --wk-warning-fg: #4030a8;
+  --wk-danger-bg: #fdecef;
+  --wk-danger-fg: #9f1239;
+  --wk-info-bg: #e8eefc;
+  --wk-info-fg: #173a9e;
 
   /* Typography */
   --wk-font-sans: var(
     --font-archivo,
-    "Inter",
     "Archivo",
+    "Inter",
     system-ui,
     -apple-system,
     "Segoe UI",
@@ -71,8 +72,8 @@
   --wk-radius-dialog: 20px;
   --wk-radius-pill: 999px;
   --wk-border-width: 1px;
-  --wk-shadow-card: 0 1px 2px rgba(18, 35, 56, 0.05), 0 12px 28px -22px rgba(18, 35, 56, 0.45);
-  --wk-shadow-elevated: 0 8px 30px -12px rgba(18, 35, 56, 0.28);
+  --wk-shadow-card: 0 1px 2px rgba(12, 27, 51, 0.04), 0 10px 26px -22px rgba(12, 27, 51, 0.35);
+  --wk-shadow-elevated: 0 10px 30px -16px rgba(12, 27, 51, 0.28);
   --wk-motion-fast: 140ms;
   --wk-motion-panel: 220ms;
   --wk-focus-ring: 0 0 0 3px var(--wk-focus);
@@ -85,31 +86,31 @@
 [data-wk-theme="dark"] {
   color-scheme: dark;
 
-  --wk-canvas: #0b1220;
-  --wk-surface: #111c2c;
-  --wk-surface-alt: #192638;
-  --wk-text: #f0f5fa;
-  --wk-text-muted: #afc0d0;
-  --wk-border: #304053;
-  --wk-primary: #93b4ff;
-  --wk-primary-contrast: #08142a;
-  --wk-accent: #4ed9c4;
-  --wk-success: #58d4a4;
-  --wk-warning: #f7c66a;
-  --wk-danger: #ff8291;
-  --wk-focus: #a8c3ff;
+  --wk-canvas: #081120;
+  --wk-surface: #0e1a2e;
+  --wk-surface-alt: #15243c;
+  --wk-text: #eaf2ff;
+  --wk-text-muted: #9db0ca;
+  --wk-border: #263b57;
+  --wk-primary: #8fb0ff;
+  --wk-primary-contrast: #071226;
+  --wk-accent: #4cd7f0;
+  --wk-success: #4adea6;
+  --wk-warning: #b9a8ff;
+  --wk-danger: #ff8a9e;
+  --wk-focus: #a6c0ff;
 
-  --wk-success-bg: #102f28;
-  --wk-success-fg: #82e8bf;
-  --wk-warning-bg: #352a14;
-  --wk-warning-fg: #ffd58e;
-  --wk-danger-bg: #381c24;
-  --wk-danger-fg: #ff9faa;
-  --wk-info-bg: #16294c;
-  --wk-info-fg: #b7cfff;
+  --wk-success-bg: #0b2c25;
+  --wk-success-fg: #7bebc0;
+  --wk-warning-bg: #1e1a3d;
+  --wk-warning-fg: #c9bcff;
+  --wk-danger-bg: #361520;
+  --wk-danger-fg: #ffa0ae;
+  --wk-info-bg: #12244a;
+  --wk-info-fg: #a9c3ff;
 
-  --wk-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 28px -22px rgba(0, 0, 0, 0.7);
-  --wk-shadow-elevated: 0 8px 30px -12px rgba(0, 0, 0, 0.6);
+  --wk-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 26px -22px rgba(0, 0, 0, 0.7);
+  --wk-shadow-elevated: 0 10px 30px -16px rgba(0, 0, 0, 0.6);
 }
 
 /* Density variants — never reduce tap targets below 44px (§17). */

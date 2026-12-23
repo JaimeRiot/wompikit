@@ -8,11 +8,18 @@ interface DevModeState {
   source: string | null;
 }
 
-const PALETTE: Record<string, { background: string; color: string }> = {
-  produccion: { background: "#eefaf4", color: "#07543c" },
-  desarrollo: { background: "#fff7e6", color: "#6b3f00" },
-  "sin-credenciales": { background: "#eef2f0", color: "#465b6a" },
-  desconocido: { background: "#fdf1ef", color: "#8a1c13" },
+const TONE: Record<string, string> = {
+  produccion: "mode-badge mode-badge-success",
+  desarrollo: "mode-badge mode-badge-warning",
+  "sin-credenciales": "mode-badge mode-badge-neutral",
+  desconocido: "mode-badge mode-badge-danger",
+};
+
+const SHORT_LABEL: Record<string, string> = {
+  produccion: "Producción",
+  desarrollo: "Desarrollo",
+  "sin-credenciales": "Simulación local",
+  desconocido: "Modo desconocido",
 };
 
 export function DevModeBadge() {
@@ -35,25 +42,22 @@ export function DevModeBadge() {
     };
   }, []);
 
-  const palette = PALETTE[state?.mode ?? "sin-credenciales"] ?? PALETTE.desconocido;
+  const tone = TONE[state?.mode ?? "sin-credenciales"] ?? TONE.desconocido;
+  const label = state ? (SHORT_LABEL[state.mode] ?? state.label) : "Consultando modo…";
 
   return (
     <span
+      className={tone}
       title={
         state?.source
-          ? "Modo leído desde el panel de Wompi"
-          : "Configura WOMPI_CLIENT_ID y WOMPI_CLIENT_SECRET para consultar el modo real."
+          ? `${state.label} · Modo leído desde el panel de Wompi`
+          : state?.label
+            ? `${state.label} · Configura WOMPI_CLIENT_ID y WOMPI_CLIENT_SECRET para consultar el modo real.`
+            : "Configura WOMPI_CLIENT_ID y WOMPI_CLIENT_SECRET para consultar el modo real."
       }
-      style={{
-        fontSize: "0.76rem",
-        padding: "0.25rem 0.55rem",
-        borderRadius: "6px",
-        backgroundColor: palette.background,
-        color: palette.color,
-        fontWeight: 650,
-      }}
     >
-      {state?.label ?? "Consultando modo…"}
+      <span className="status-dot" aria-hidden="true" />
+      {label}
     </span>
   );
 }

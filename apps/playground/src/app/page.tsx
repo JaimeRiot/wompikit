@@ -3,18 +3,18 @@
 import type { KeyboardEvent } from "react";
 import { useState } from "react";
 import { CheckoutTab } from "../components/CheckoutTab";
-import { LinkIcon, LockIcon, SendIcon, ShieldIcon, ShoppingBagIcon } from "../components/icons";
+import { FlaskIcon } from "../components/icons";
 import { PaymentLinksTab } from "../components/PaymentLinksTab";
 import { ThreeDsTab } from "../components/ThreeDsTab";
 import { TokenizationTab } from "../components/TokenizationTab";
 import { WebhooksTab } from "../components/WebhooksTab";
 
 const TABS = [
-  { key: "checkout", label: "Pago guiado", icon: ShoppingBagIcon },
-  { key: "links", label: "Enlaces de pago", icon: LinkIcon },
-  { key: "tokenization", label: "Tokenización", icon: LockIcon },
-  { key: "webhooks", label: "Notificaciones", icon: SendIcon },
-  { key: "threeds", label: "3D Secure", icon: ShieldIcon },
+  { key: "checkout", label: "Pago guiado" },
+  { key: "links", label: "Enlaces de pago" },
+  { key: "tokenization", label: "Tokenización" },
+  { key: "webhooks", label: "Notificaciones" },
+  { key: "threeds", label: "3D Secure" },
 ] as const;
 
 type TabKey = (typeof TABS)[number]["key"];
@@ -37,18 +37,22 @@ export default function PlaygroundPage() {
   };
 
   return (
-    <div className="tabs-container">
-      <div className="hero">
-        <h1 className="hero-title">Playground de WompiKit</h1>
-        <p className="hero-subtitle">
-          Prueba los componentes de WompiKit. El pago guiado y la tokenización usan datos de
-          ejemplo; los enlaces de pago usan la API real si hay credenciales configuradas.
-        </p>
+    <div className="page">
+      <div className="page-head">
+        <div>
+          <h1 className="page-title">Playground</h1>
+          <p className="page-desc">
+            Prueba los componentes de WompiKit con datos de ejemplo. Ningún pago mueve dinero real.
+          </p>
+        </div>
+        <span className="sim-chip">
+          <FlaskIcon size={14} />
+          Datos de ejemplo
+        </span>
       </div>
 
-      <div className="tab-buttons" role="tablist" aria-label="Secciones del playground">
+      <div className="tabs" role="tablist" aria-label="Secciones del playground">
         {TABS.map((tab, index) => {
-          const Icon = tab.icon;
           const selected = activeTab === tab.key;
           return (
             <button
@@ -59,12 +63,11 @@ export default function PlaygroundPage() {
               aria-selected={selected}
               aria-controls={`panel-${tab.key}`}
               tabIndex={selected ? 0 : -1}
-              className="tab-btn"
+              className="tab"
               onClick={() => setActiveTab(tab.key)}
               onKeyDown={(event) => handleTabKeyDown(event, index)}
             >
-              <Icon size={17} />
-              <span>{tab.label}</span>
+              {tab.label}
             </button>
           );
         })}
@@ -74,7 +77,7 @@ export default function PlaygroundPage() {
         id={`panel-${activeTab}`}
         role="tabpanel"
         aria-labelledby={`tab-${activeTab}`}
-        className="panel"
+        className="tab-panel"
       >
         {activeTab === "checkout" && <CheckoutTab />}
         {activeTab === "links" && <PaymentLinksTab />}

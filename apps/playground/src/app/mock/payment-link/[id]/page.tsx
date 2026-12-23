@@ -5,14 +5,16 @@ import { InfoIcon } from "../../../../components/icons";
  * Local mock of a Wompi payment link, served by the playground itself.
  * It keeps the playground navigable without credentials and never contacts Wompi.
  */
-export default function MockPaymentLinkPage({
+export default async function MockPaymentLinkPage({
   params,
   searchParams,
 }: {
-  params: { id: string };
-  searchParams: { vista?: string };
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ vista?: string }>;
 }) {
-  const isQrView = searchParams.vista === "qr";
+  const { id } = await params;
+  const { vista } = await searchParams;
+  const isQrView = vista === "qr";
 
   return (
     <div className="mock-page">
@@ -21,29 +23,28 @@ export default function MockPaymentLinkPage({
         <span>Simulación local del playground. Este enlace no es de Wompi.</span>
       </div>
 
-      <div className="panel-card">
-        <div className="panel-heading">
-          <h1 className="panel-title" style={{ fontSize: "1.25rem" }}>
-            {isQrView ? "Código QR simulado" : "Enlace de pago simulado"}
-          </h1>
-          <p className="panel-subtitle">
-            Esta página la genera el propio playground cuando no hay credenciales configuradas. No
-            se realizó ninguna llamada a la API de Wompi.
-          </p>
+      <div className="panel">
+        <div className="panel-head">
+          <div>
+            <h1 className="panel-title">
+              {isQrView ? "Código QR simulado" : "Enlace de pago simulado"}
+            </h1>
+            <p className="panel-desc">
+              Esta página la genera el propio playground cuando no hay credenciales configuradas. No
+              se realizó ninguna llamada a la API de Wompi.
+            </p>
+          </div>
         </div>
 
-        <dl className="kv-list">
-          <div className="kv-row">
-            <dt>Identificador</dt>
-            <dd className="mono">{params.id}</dd>
-          </div>
-          <div className="kv-row">
-            <dt>Origen</dt>
-            <dd>Simulación local del playground</dd>
-          </div>
+        <dl className="kv">
+          <dt>Identificador</dt>
+          <dd className="mono">{id}</dd>
+          <dt>Origen</dt>
+          <dd>Simulación local del playground</dd>
         </dl>
 
-        <div className="notice notice-info" style={{ marginTop: "1.25rem" }}>
+        <div className="callout">
+          <InfoIcon size={16} />
           <p>
             Para generar enlaces reales, configura <code>WOMPI_CLIENT_ID</code> y{" "}
             <code>WOMPI_CLIENT_SECRET</code> en el playground. El modo de desarrollo de Wompi se
@@ -52,7 +53,7 @@ export default function MockPaymentLinkPage({
         </div>
 
         <div className="inline-actions">
-          <Link href="/" className="btn btn-outline">
+          <Link href="/" className="btn btn-secondary">
             Volver al playground
           </Link>
         </div>

@@ -58,7 +58,7 @@ export function CartItemList() {
               background: "none",
               border: "none",
               cursor: "pointer",
-              color: "#ef4444",
+              color: "var(--wk-danger, #be123c)",
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",

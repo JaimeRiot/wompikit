@@ -3,10 +3,12 @@
 import type React from "react";
 import { useState } from "react";
 import {
+  AlertTriangleIcon,
   CheckCircleIcon,
   CheckIcon,
   CopyIcon,
   ExternalLinkIcon,
+  LinkIcon,
   WhatsAppIcon,
   ZapIcon,
 } from "./icons";
@@ -91,110 +93,126 @@ export function PaymentLinksTab() {
 
   const modeBadge = result
     ? result.isMock
-      ? { label: "Datos de ejemplo", tone: "badge-warning" }
+      ? { label: "Datos de ejemplo", tone: "wk-badge wk-badge-warning" }
       : result.estaProductivo === false
-        ? { label: "Modo desarrollo", tone: "badge-warning" }
-        : { label: "Producción", tone: "badge-success" }
+        ? { label: "Modo desarrollo", tone: "wk-badge wk-badge-warning" }
+        : { label: "Producción", tone: "wk-badge wk-badge-success" }
     : null;
 
   return (
-    <div className="narrow">
-      <div className="panel-card">
-        <div className="panel-heading">
-          <h2 className="panel-title">Enlaces de pago</h2>
-          <p className="panel-subtitle">
-            Genera un enlace de cobro para compartir por WhatsApp, correo o redes sociales.
-          </p>
+    <div className="workspace workspace-split">
+      <form className="panel" onSubmit={handleGenerate}>
+        <div className="panel-head">
+          <div>
+            <h2 className="panel-title">Crear enlace de pago</h2>
+            <p className="panel-desc">
+              Genera un enlace de cobro para compartir por WhatsApp, correo o redes sociales.
+            </p>
+          </div>
         </div>
 
-        <form onSubmit={handleGenerate} className="form-stack">
-          <div className="field">
-            <label className="field-label" htmlFor="monto-input">
-              Monto (USD) *
-            </label>
-            <input
-              id="monto-input"
-              type="number"
-              step="0.01"
-              min="0.01"
-              value={monto}
-              onChange={(e) => setMonto(e.target.value)}
-              required
-              className="input"
-            />
-          </div>
+        <div className="field">
+          <label className="label" htmlFor="monto-input">
+            Monto (USD)
+          </label>
+          <input
+            id="monto-input"
+            type="number"
+            inputMode="decimal"
+            step="0.01"
+            min="0.01"
+            value={monto}
+            onChange={(e) => setMonto(e.target.value)}
+            required
+            className="input"
+            aria-describedby="monto-help"
+          />
+          <span id="monto-help" className="helper">
+            Ejemplo: 25.00
+          </span>
+        </div>
 
-          <div className="field">
-            <label className="field-label" htmlFor="nombre-input">
-              Concepto *
-            </label>
-            <input
-              id="nombre-input"
-              type="text"
-              value={nombre}
-              onChange={(e) => setNombre(e.target.value)}
-              required
-              className="input"
-            />
-          </div>
+        <div className="field">
+          <label className="label" htmlFor="nombre-input">
+            Concepto
+          </label>
+          <input
+            id="nombre-input"
+            type="text"
+            value={nombre}
+            onChange={(e) => setNombre(e.target.value)}
+            required
+            className="input"
+          />
+        </div>
 
-          <div className="field">
-            <label className="field-label" htmlFor="desc-input">
-              Descripción
-            </label>
-            <textarea
-              id="desc-input"
-              value={descripcion}
-              onChange={(e) => setDescripcion(e.target.value)}
-              rows={3}
-              className="textarea"
-            />
-          </div>
+        <div className="field">
+          <label className="label" htmlFor="desc-input">
+            Descripción
+          </label>
+          <textarea
+            id="desc-input"
+            value={descripcion}
+            onChange={(e) => setDescripcion(e.target.value)}
+            rows={3}
+            className="textarea"
+          />
+        </div>
 
-          <button type="submit" disabled={loading} className="btn btn-primary btn-block">
-            {loading ? (
-              <span>Generando enlace…</span>
-            ) : (
-              <>
-                <ZapIcon size={18} />
-                <span>Generar enlace de pago</span>
-              </>
-            )}
-          </button>
-        </form>
+        <button type="submit" disabled={loading} className="btn btn-primary btn-block">
+          {loading ? (
+            <span>Generando enlace…</span>
+          ) : (
+            <>
+              <ZapIcon size={16} />
+              <span>Generar enlace de pago</span>
+            </>
+          )}
+        </button>
+      </form>
+
+      <div className="panel">
+        <div className="panel-head">
+          <div>
+            <h2 className="panel-title">Resultado</h2>
+            <p className="panel-desc">El enlace generado y su modo de origen.</p>
+          </div>
+        </div>
+
+        {!result && !error && (
+          <div className="empty-state">
+            <LinkIcon size={20} />
+            <span className="empty-title">Aún no hay enlace</span>
+            <span className="empty-desc">
+              Completa el formulario y genera un enlace para verlo aquí.
+            </span>
+          </div>
+        )}
 
         {error && (
-          <div className="notice notice-error" role="alert" style={{ marginTop: "1rem" }}>
+          <div className="notice notice-error" role="alert">
+            <AlertTriangleIcon size={16} />
             <p>{error}</p>
           </div>
         )}
 
         {result && (
-          <output className="result-box result-success">
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                justifyContent: "space-between",
-                alignItems: "center",
-                gap: "0.5rem",
-                marginBottom: "0.75rem",
-              }}
-            >
-              <span className="result-title">
-                <CheckCircleIcon size={18} />
+          <output className="result-stack">
+            <div className="result-head">
+              <span className="result-title result-title-success">
+                <CheckCircleIcon size={16} />
                 Enlace generado
               </span>
-              {modeBadge && <span className={`badge ${modeBadge.tone}`}>{modeBadge.label}</span>}
+              {modeBadge && <span className={modeBadge.tone}>{modeBadge.label}</span>}
             </div>
 
-            <div className="link-row">
+            <div className="url-row">
               <input
                 type="text"
                 readOnly
                 value={result.urlEnlace}
                 aria-label="Enlace de pago generado"
-                className="input"
+                className="input mono"
               />
               <button type="button" onClick={copyToClipboard} className="btn btn-secondary">
                 {copied ? (
@@ -211,24 +229,27 @@ export function PaymentLinksTab() {
               </button>
             </div>
 
-            <div className="inline-actions" style={{ marginTop: 0 }}>
+            <dl className="kv">
+              <dt>Concepto</dt>
+              <dd>{result.nombre}</dd>
+              <dt>Monto</dt>
+              <dd className="tabular">${result.monto.toFixed(2)} USD</dd>
+              <dt>ID</dt>
+              <dd className="mono">{result.idEnlace}</dd>
+            </dl>
+
+            <div className="inline-actions">
               <a
                 href={whatsappShareUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="btn btn-secondary"
               >
-                <WhatsAppIcon size={18} />
+                <WhatsAppIcon size={16} />
                 <span>Compartir por WhatsApp</span>
               </a>
-
-              <a
-                href={result.urlEnlace}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-outline"
-              >
-                <span>Abrir enlace de pago</span>
+              <a href={result.urlEnlace} target="_blank" rel="noreferrer" className="btn btn-ghost">
+                <span>Abrir enlace</span>
                 <ExternalLinkIcon size={14} />
               </a>
             </div>

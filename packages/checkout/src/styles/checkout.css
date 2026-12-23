@@ -1,14 +1,15 @@
 :root {
-  --wompi-checkout-primary: var(--wk-primary, #1743a7);
-  --wompi-checkout-primary-hover: var(--wk-primary, #143a91);
-  --wompi-checkout-accent: var(--wk-accent, #0b8c82);
-  --wompi-checkout-bg: var(--wk-canvas, #f5f7fa);
+  --wompi-checkout-primary: var(--wk-primary, #1f4fd8);
+  --wompi-checkout-primary-hover: var(--wk-primary, #1a43b8);
+  --wompi-checkout-primary-contrast: var(--wk-primary-contrast, #ffffff);
+  --wompi-checkout-accent: var(--wk-accent, #0a7ea4);
+  --wompi-checkout-bg: var(--wk-canvas, #f3f6fb);
   --wompi-checkout-surface: var(--wk-surface, #ffffff);
-  --wompi-checkout-border: var(--wk-border, #dce4ec);
-  --wompi-checkout-text: var(--wk-text, #122338);
-  --wompi-checkout-text-muted: var(--wk-text-muted, #526478);
+  --wompi-checkout-border: var(--wk-border, #d5dfed);
+  --wompi-checkout-text: var(--wk-text, #0c1b33);
+  --wompi-checkout-text-muted: var(--wk-text-muted, #566a85);
   --wompi-checkout-radius: var(--wk-radius-card, 16px);
-  --wompi-checkout-shadow: var(--wk-shadow-card, 0 1px 2px rgba(18, 35, 56, 0.05));
+  --wompi-checkout-shadow: var(--wk-shadow-card, 0 1px 2px rgba(12, 27, 51, 0.04));
 }
 
 .wompi-checkout-container {
@@ -115,12 +116,12 @@
 
 .wompi-checkout-step-pill.active .wompi-checkout-step-num {
   background: var(--wompi-checkout-primary);
-  color: #ffffff;
+  color: var(--wompi-checkout-primary-contrast);
 }
 
 .wompi-checkout-step-pill.completed .wompi-checkout-step-num {
   background: var(--wompi-checkout-accent);
-  color: #ffffff;
+  color: var(--wompi-checkout-primary-contrast);
 }
 
 /* Cart Items */
@@ -141,7 +142,7 @@
   height: 48px;
   border-radius: 8px;
   object-fit: cover;
-  background: #f1f5f4;
+  background: var(--wk-surface-alt, #e9eff8);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -158,6 +159,7 @@
   font-size: 0.9rem;
   font-weight: 600;
   margin: 0 0 0.2rem 0;
+  overflow-wrap: anywhere;
 }
 
 .wompi-cart-item-price {
@@ -186,7 +188,7 @@
 }
 
 .wompi-qty-btn:hover {
-  background: #f1f5f4;
+  background: var(--wk-surface-alt, #e9eff8);
 }
 
 .wompi-qty-val {
@@ -211,8 +213,9 @@
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--wompi-checkout-border);
   border-radius: 8px;
+  background: var(--wk-surface, #ffffff);
+  color: var(--wk-text, #0c1b33);
   font-size: 1rem;
-  text-transform: uppercase;
 }
 
 .wompi-coupon-badge {
@@ -220,9 +223,9 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.25rem 0.6rem;
-  background: #eefaf4;
-  color: #07543c;
-  border: 1px solid #bfe6d3;
+  background: var(--wk-success-bg, #e6f6f1);
+  color: var(--wk-success-fg, #075c46);
+  border: 1px solid color-mix(in srgb, var(--wk-success, #0a7a5c) 35%, transparent);
   border-radius: 9999px;
   font-size: 0.78rem;
   font-weight: 600;
@@ -248,7 +251,7 @@
 
 .wompi-shipping-option.selected {
   border-color: var(--wompi-checkout-primary);
-  background: #f4f7ff;
+  background: var(--wk-info-bg, #e8eefc);
 }
 
 /* Breakdown rows */
@@ -282,6 +285,26 @@
 }
 
 /* 320px minimum and focus-visible parity (§17, §25) */
+@media (max-width: 420px) {
+  .wompi-cart-item {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .wompi-cart-item-details {
+    flex: 1 1 140px;
+  }
+
+  .wompi-qty-controls {
+    order: 4;
+    margin-left: auto;
+  }
+
+  .wompi-cart-item > button {
+    order: 5;
+  }
+}
+
 @media (max-width: 359px) {
   .wompi-checkout-container {
     padding: 12px;
@@ -289,7 +312,7 @@
 }
 
 .wompi-checkout-container :focus-visible {
-  outline: 2px solid var(--wk-focus, #2257d5);
+  outline: 2px solid var(--wk-focus, #1f4fd8);
   outline-offset: 2px;
 }
 

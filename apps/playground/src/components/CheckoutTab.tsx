@@ -4,7 +4,7 @@ import { CheckoutProvider, WompiCheckout } from "@wompikit/checkout";
 import { WompiProvider } from "@wompikit/react";
 import { useMemo } from "react";
 import { createMockWompiClient } from "../lib/mock-client";
-import { InfoIcon } from "./icons";
+import { FlaskIcon } from "./icons";
 
 const DEMO_ITEMS = [
   {
@@ -42,25 +42,14 @@ export function CheckoutTab() {
   const client = useMemo(() => createMockWompiClient(), []);
 
   return (
-    <div>
-      <div className="notice notice-info" style={{ marginBottom: "1.25rem" }}>
-        <InfoIcon size={18} />
-        <div>
-          <p>
-            <strong>Pago guiado de demostración.</strong> Los pagos se simulan y no se realiza
-            ningún cargo.
-          </p>
-          <p>
-            Prueba el carrito con varios productos, aplica los cupones <strong>VERANO10</strong> (10
-            % de descuento) o <strong>ENVIOGRATIS</strong> ($5 de descuento) y usa la tarjeta de
-            prueba <code>4111 1111 1111 1111</code> con una fecha futura y el código{" "}
-            <code>123</code>.
-          </p>
-          <p>
-            Este entorno no tiene un servicio de pagos conectado: la aprobación es una simulación
-            explícita y no se cobra ninguna tarjeta.
-          </p>
-        </div>
+    <div className="stack">
+      <div className="test-strip">
+        <FlaskIcon size={14} />
+        <p>
+          Los pagos se simulan y no se realiza ningún cargo. Usa la tarjeta{" "}
+          <code>4111 1111 1111 1111</code>, una fecha futura y el código <code>123</code>. Cupones:{" "}
+          <code>VERANO10</code> (10 %) y <code>ENVIOGRATIS</code> ($5).
+        </p>
       </div>
 
       <WompiProvider client={client} locale="es">

@@ -5,24 +5,24 @@
 :root {
   --sl-font: var(--wk-font-sans, system-ui, -apple-system, "Segoe UI", sans-serif);
   --sl-font-mono: var(--wk-font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
-  --sl-color-accent-low: #dbe4f7;
-  --sl-color-accent: #1743a7;
-  --sl-color-accent-high: #0f2f78;
-  --sl-color-text-accent: #1743a7;
+  --sl-color-accent-low: #dfe7fb;
+  --sl-color-accent: #1f4fd8;
+  --sl-color-accent-high: #12308f;
+  --sl-color-text-accent: #1f4fd8;
 }
 
 :root[data-theme="dark"] {
-  --sl-color-accent-low: #17285e;
-  --sl-color-accent: #93b4ff;
-  --sl-color-accent-high: #dbe4f7;
-  --sl-color-text-accent: #b7c8f7;
+  --sl-color-accent-low: #14255c;
+  --sl-color-accent: #8fb0ff;
+  --sl-color-accent-high: #dbe6ff;
+  --sl-color-text-accent: #a9c3ff;
 }
 
 :root :focus-visible {
-  outline: 2px solid #2257d5;
+  outline: 2px solid #1f4fd8;
   outline-offset: 2px;
 }
 
 :root[data-theme="dark"] :focus-visible {
-  outline-color: #a8c3ff;
+  outline-color: #a6c0ff;
 }

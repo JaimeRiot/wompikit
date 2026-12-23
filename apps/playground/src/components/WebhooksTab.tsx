@@ -1,7 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { AlertTriangleIcon, CheckCircleIcon, SendIcon, XCircleIcon } from "./icons";
+import {
+  AlertTriangleIcon,
+  CheckCircleIcon,
+  CheckIcon,
+  CopyIcon,
+  SendIcon,
+  XCircleIcon,
+} from "./icons";
 
 const SAMPLE_PAYLOADS = {
   aprobada: JSON.stringify(
@@ -53,6 +60,7 @@ export function WebhooksTab() {
   const [selectedEvent, setSelectedEvent] = useState<"aprobada" | "declinada">("aprobada");
   const [payload, setPayload] = useState(SAMPLE_PAYLOADS.aprobada);
   const [testing, setTesting] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [testResult, setTestResult] = useState<{
     status: number;
     data: unknown;
@@ -62,11 +70,13 @@ export function WebhooksTab() {
     setSelectedEvent(type);
     setPayload(SAMPLE_PAYLOADS[type]);
     setTestResult(null);
+    setCopied(false);
   };
 
   const handleSendWebhook = async () => {
     setTesting(true);
     setTestResult(null);
+    setCopied(false);
 
     try {
       const secret = "demo_secret_key_123";
@@ -107,17 +117,29 @@ export function WebhooksTab() {
     }
   };
 
+  const copyResponse = async () => {
+    if (!testResult) return;
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(testResult.data, null, 2));
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopied(false);
+    }
+  };
+
   const isOk = testResult?.status === 200;
 
   return (
-    <div className="narrow" style={{ maxWidth: "800px" }}>
-      <div className="panel-card">
-        <div className="panel-heading">
-          <h2 className="panel-title">Notificaciones (webhooks)</h2>
-          <p className="panel-subtitle">
-            Envía un evento de ejemplo firmado con HMAC-SHA256 y comprueba la validación y la
-            ventana de 300 segundos contra eventos repetidos.
-          </p>
+    <div className="workspace workspace-split">
+      <div className="panel">
+        <div className="panel-head">
+          <div>
+            <h2 className="panel-title">Evento</h2>
+            <p className="panel-desc">
+              Elige un evento de ejemplo, ajusta el JSON y envíalo firmado con HMAC-SHA256.
+            </p>
+          </div>
         </div>
 
         <fieldset className="segmented field-reset" aria-label="Tipo de evento">
@@ -141,18 +163,18 @@ export function WebhooksTab() {
           </button>
         </fieldset>
 
-        <div className="field" style={{ marginBottom: "1rem" }}>
-          <label className="field-label" htmlFor="payload-textarea">
-            Contenido JSON del evento
+        <div className="field">
+          <label className="label" htmlFor="payload-textarea">
+            Payload JSON
           </label>
           <textarea
             id="payload-textarea"
             value={payload}
             onChange={(e) => setPayload(e.target.value)}
-            rows={12}
+            rows={14}
             className="textarea code"
           />
-          <span className="field-help">
+          <span className="helper">
             La firma se calcula en el navegador con la clave de demostración.
           </span>
         </div>
@@ -167,23 +189,59 @@ export function WebhooksTab() {
             <span>Validando firma…</span>
           ) : (
             <>
-              <SendIcon size={18} />
-              <span>Firmar y enviar notificación</span>
+              <SendIcon size={16} />
+              <span>Firmar y enviar</span>
             </>
           )}
         </button>
+      </div>
+
+      <div className="panel">
+        <div className="panel-head">
+          <div>
+            <h2 className="panel-title">Respuesta del receptor</h2>
+            <p className="panel-desc">
+              Resultado de la validación y de la ventana de 300 segundos.
+            </p>
+          </div>
+        </div>
+
+        {!testResult && (
+          <div className="empty-state">
+            <SendIcon size={20} />
+            <span className="empty-title">Sin envíos todavía</span>
+            <span className="empty-desc">
+              Firma y envía una notificación para ver la respuesta aquí.
+            </span>
+          </div>
+        )}
 
         {testResult && (
-          <output className={`result-box ${isOk ? "result-success" : "result-error"}`}>
-            <span className="result-title">
-              {isOk ? <CheckCircleIcon size={18} /> : <AlertTriangleIcon size={18} />}
-              <span>
-                {isOk
-                  ? "Notificación verificada (código 200)"
-                  : `Firma no válida (código ${testResult.status})`}
+          <output className="result-stack">
+            <div className="result-head">
+              <span
+                className={
+                  isOk ? "result-title result-title-success" : "result-title result-title-error"
+                }
+              >
+                {isOk ? <CheckCircleIcon size={16} /> : <AlertTriangleIcon size={16} />}
+                {isOk ? "Notificación verificada" : `Firma no válida (código ${testResult.status})`}
               </span>
-            </span>
-            <pre className="code-block">{JSON.stringify(testResult.data, null, 2)}</pre>
+              <span className={`wk-badge ${isOk ? "wk-badge-success" : "wk-badge-danger"}`}>
+                HTTP {testResult.status}
+              </span>
+            </div>
+
+            <div className="code-block">
+              <div className="code-head">
+                <span>Respuesta JSON</span>
+                <button type="button" className="btn btn-ghost btn-sm" onClick={copyResponse}>
+                  {copied ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
+                  <span>{copied ? "Copiado" : "Copiar"}</span>
+                </button>
+              </div>
+              <pre>{JSON.stringify(testResult.data, null, 2)}</pre>
+            </div>
           </output>
         )}
       </div>

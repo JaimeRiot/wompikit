@@ -107,7 +107,8 @@ export function WompiThreeDsChallenge({
     >
       <div
         style={{
-          backgroundColor: "#ffffff",
+          backgroundColor: "var(--wk-surface, #ffffff)",
+          color: "var(--wk-text, #0c1b33)",
           borderRadius: "12px",
           width: "100%",
           maxWidth: "480px",
@@ -122,7 +123,7 @@ export function WompiThreeDsChallenge({
         <div
           style={{
             padding: "16px 20px",
-            borderBottom: "1px solid #e2e8f0",
+            borderBottom: "1px solid var(--wk-border, #d5dfed)",
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
@@ -134,7 +135,7 @@ export function WompiThreeDsChallenge({
               margin: 0,
               fontSize: "1rem",
               fontWeight: 600,
-              color: "#0f172a",
+              color: "var(--wk-text, #0c1b33)",
             }}
           >
             {defaultTitle}
@@ -154,7 +155,7 @@ export function WompiThreeDsChallenge({
               borderRadius: "8px",
               fontSize: "1.25rem",
               cursor: "pointer",
-              color: "#475569",
+              color: "var(--wk-text-muted, #566a85)",
               flexShrink: 0,
             }}
           >
