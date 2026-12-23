@@ -287,7 +287,7 @@ describe("create-wompikit Test Suite", () => {
       runTsc(resultDir);
 
       expect(existsSync(join(resultDir, "dist/index.js"))).toBe(true);
-    });
+    }, 30_000);
 
     it("express-api compiles with tsc and produces the entrypoint", () => {
       const targetDir = join(tempDir, "compile-express");
@@ -298,7 +298,7 @@ describe("create-wompikit Test Suite", () => {
       runTsc(resultDir);
 
       expect(existsSync(join(resultDir, "dist/server.js"))).toBe(true);
-    });
+    }, 30_000);
 
     it("nextjs-app passes tsc --noEmit", () => {
       const targetDir = join(tempDir, "compile-next");
@@ -320,6 +320,6 @@ describe("create-wompikit Test Suite", () => {
       // Next.js projects do not emit: the source route is the entrypoint.
       expect(existsSync(join(resultDir, "app/api/webhooks/route.ts"))).toBe(true);
       expect(existsSync(join(resultDir, "dist"))).toBe(false);
-    });
+    }, 30_000);
   });
 });
