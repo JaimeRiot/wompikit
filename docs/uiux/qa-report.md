@@ -21,7 +21,7 @@ Modernización visual transversal sin tocar lógica de pagos, importes, firma de
 | `pnpm lint`      | 400 archivos, 0 errores, 0 advertencias                                                         |
 | `pnpm typecheck` | 26/26 tareas                                                                                    |
 | `pnpm build`     | 18/18 tareas; docs 46 archivos `index.html` (incluye ES/EN `guides/design-system`)              |
-| `pnpm test`      | 23/23 tareas; `@wompikit/integration-lab` 39/39 pruebas (incluye CORS), `@wompikit/theme` 11/11 |
+| `pnpm test`      | 23/23 tareas; `@wompikit/integration-lab` 39/39 pruebas (incluye CORS), `@wompikit/theme` 12/12 |
 
 ## 3. Evidencia de navegador (real)
 
@@ -49,7 +49,7 @@ Servidores locales: Playground `http://127.0.0.1:3001/`, Integration Lab SV REST
   - `Base` claro 8/8 (margen mínimo 1.19×), `Base` oscuro 8/8 (1.60×)
   - `Minimal` claro 8/8 (1.19×), `Minimal` oscuro 8/8 (1.60×)
   - `Contraste alto` claro 8/8 (1.86×), `Contraste alto` oscuro 8/8 (2.19×)
-- **Importación segura** (`importThemeJson`): rechaza vacío, >64 KB, `<script>`, `@import`, contraste insuficiente y claves extra (`financialLogic`).
+- **Importación segura** (`importThemeJson`): rechaza vacío, >64 KB, `<script>`, `@import`, etiquetas ofuscadas con mucho espacio (escaneo lineal O(n), sin ReDoS), contraste insuficiente y claves extra (`financialLogic`).
 - **Aislamiento de CSS host**: 0 selectores globales de elemento (`body`, `html`, `*`, `button`, `input`, `select`, `textarea`, `a`, `h1`–`h6`, `p`) en `tokens.css`, `components.css`, `wompi-theme.css` y `checkout.css`.
 - **Responsive**: reglas `max-width: 359/420/560/760`, `@container (max-width: 420px)` y `prefers-reduced-motion` presentes en las superficies correspondientes.
 - **CORS del Lab**: `Origin: http://127.0.0.1:3001` → `Access-Control-Allow-Origin: http://127.0.0.1:3001`, `Vary: Origin`; preflight `OPTIONS` → 204; `Origin: https://evil.example` → sin header CORS.

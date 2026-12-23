@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   BASE_THEME,
   checkThemeContrast,
+  containsForbiddenMarkup,
   contrastRatio,
   DARK_COLORS,
   exportThemeJson,
@@ -69,11 +70,18 @@ describe("ThemeConfig schema and export", () => {
 describe("safe import (UX-13)", () => {
   it("rejects HTML, CSS imports and script fragments", () => {
     expect(importThemeJson("<script>alert(1)</script>").ok).toBe(false);
-    expect(
-      importThemeJson(`${exportThemeJson(BASE_THEME).replace("}", ', "css": "@import url(x)"}')}`)
-        .ok
-    ).toBe(false);
+    const injected = JSON.parse(exportThemeJson(BASE_THEME)) as {
+      colors: Record<string, unknown>;
+    };
+    injected.colors.css = "@import url(x)";
+    expect(importThemeJson(JSON.stringify(injected)).ok).toBe(false);
     expect(importThemeJson("not json").ok).toBe(false);
+  });
+
+  it("rejects obfuscated script tags without regex backtracking", () => {
+    expect(containsForbiddenMarkup(`<${"a".repeat(20_000)}`)).toBe(false);
+    expect(containsForbiddenMarkup(`<${" ".repeat(200)}/  ScRiPt >`)).toBe(true);
+    expect(importThemeJson(`<${" ".repeat(20_000)}/ script>`).ok).toBe(false);
   });
 
   it("rejects files larger than 64 KB", () => {

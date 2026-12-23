@@ -358,6 +358,35 @@ export function exportThemeJson(config: ThemeConfig): string {
 export type ImportThemeResult =
   { ok: true; config: ResolvedThemeConfig } | { ok: false; error: string };
 
+const FORBIDDEN_TAGS = ["script", "style", "iframe", "img"] as const;
+
+function isWhitespace(char: string | undefined): boolean {
+  return char === " " || char === "\t" || char === "\n" || char === "\r" || char === "\f";
+}
+
+/** Linear O(n) scan: avoids backtracking regexes on untrusted import strings. */
+export function containsForbiddenMarkup(raw: string): boolean {
+  const lower = raw.toLowerCase();
+  if (lower.includes("@import") || lower.includes("url(") || lower.includes("javascript:")) {
+    return true;
+  }
+  for (let i = 0; i < lower.length; i += 1) {
+    if (lower[i] !== "<") continue;
+    let j = i + 1;
+    while (isWhitespace(lower[j])) j += 1;
+    if (lower[j] === "/") {
+      j += 1;
+      while (isWhitespace(lower[j])) j += 1;
+    }
+    for (const tag of FORBIDDEN_TAGS) {
+      if (!lower.startsWith(tag, j)) continue;
+      const next = lower[j + tag.length];
+      if (next === undefined || !/[a-z0-9_-]/i.test(next)) return true;
+    }
+  }
+  return false;
+}
+
 export function importThemeJson(raw: string): ImportThemeResult {
   if (typeof raw !== "string" || raw.trim() === "") {
     return { ok: false, error: "El archivo está vacío." };
@@ -365,7 +394,7 @@ export function importThemeJson(raw: string): ImportThemeResult {
   if (new TextEncoder().encode(raw).length > MAX_THEME_IMPORT_BYTES) {
     return { ok: false, error: "El archivo supera el límite de 64 KB." };
   }
-  if (/<\s*\/?\s*(script|style|iframe|img)\b|@import|url\s*\(|javascript\s*:/i.test(raw)) {
+  if (containsForbiddenMarkup(raw)) {
     return {
       ok: false,
       error: "El archivo contiene contenido no permitido (HTML, CSS externo o scripts).",
