@@ -101,6 +101,14 @@ export default defineConfig({
               translations: { es: "Limitaciones de la API", en: "API Limitations" },
               link: "/guides/limitations",
             },
+            {
+              label: "Integration Lab SV (experimental)",
+              translations: {
+                es: "Integration Lab SV (experimental)",
+                en: "Integration Lab SV (experimental)",
+              },
+              link: "/guides/integration-lab",
+            },
           ],
         },
         {

@@ -1,0 +1,7 @@
+{
+  "provider": "wompi-sv",
+  "scenario": "timeout_after_commit",
+  "when": { "method": "POST", "path": "/TransaccionCompra" },
+  "params": { "delayMs": 31000 },
+  "seed": 42
+}

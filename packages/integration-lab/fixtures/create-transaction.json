@@ -1,0 +1,12 @@
+{
+  "monto": 2.5,
+  "emailCliente": "cliente@example.invalid",
+  "nombreCliente": "Cliente de ejemplo",
+  "idExterno": "ORD-LAB-0002",
+  "configuracion": {
+    "urlWebhook": "http://127.0.0.1:4242/hook"
+  },
+  "datosAdicionales": {
+    "origen": "integration-lab"
+  }
+}

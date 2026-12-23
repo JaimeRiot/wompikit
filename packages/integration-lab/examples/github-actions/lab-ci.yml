@@ -1,0 +1,49 @@
+# Example CI job: runs tests against Integration Lab SV started from the monorepo.
+# Copy this job into .github/workflows/ in your own project or adapt it to your test runner.
+name: Integration tests with Integration Lab SV
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    env:
+      LAB_REST_URL: http://127.0.0.1:4010
+      LAB_AUTH_URL: http://127.0.0.1:4011
+      LAB_SEED: "42"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+
+      - name: Start Integration Lab SV
+        run: |
+          node packages/integration-lab/dist/cli.js start > lab.log 2>&1 &
+          echo $! > lab.pid
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4010/_lab/health > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat lab.log
+          exit 1
+
+      - name: Run integration tests
+        run: pnpm --filter @wompikit/integration-lab test
+
+      - name: Stop Integration Lab SV
+        if: always()
+        run: kill "$(cat lab.pid)" || true

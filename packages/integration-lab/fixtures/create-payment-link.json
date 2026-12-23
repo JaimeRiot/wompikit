@@ -1,0 +1,12 @@
+{
+  "nombreProducto": "Suscripción mensual",
+  "monto": 2.5,
+  "identificadorEnlaceComercio": "ORD-LAB-0001",
+  "configuracion": {
+    "urlRedirect": "https://tienda.ejemplo.invalid/gracias",
+    "urlWebhook": "http://127.0.0.1:4242/hook"
+  },
+  "datosAdicionales": {
+    "origen": "integration-lab"
+  }
+}
