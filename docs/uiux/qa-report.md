@@ -20,7 +20,7 @@ Modernización visual transversal sin tocar lógica de pagos, importes, firma de
 | ---------------- | ----------------------------------------------------------------------------------------------- |
 | `pnpm lint`      | 400 archivos, 0 errores, 0 advertencias                                                         |
 | `pnpm typecheck` | 26/26 tareas                                                                                    |
-| `pnpm build`     | 18/18 tareas; docs 46 archivos `index.html` (incluye ES/EN `guides/design-system`)              |
+| `pnpm build`     | 18/18 tareas; docs 47 páginas (incluye ES/EN `guides/design-system`)                            |
 | `pnpm test`      | 23/23 tareas; `@wompikit/integration-lab` 39/39 pruebas (incluye CORS), `@wompikit/theme` 12/12 |
 
 ## 3. Evidencia de navegador (real)
