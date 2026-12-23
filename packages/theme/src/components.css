@@ -40,7 +40,8 @@
   text-decoration: none;
   transition:
     background-color var(--wk-motion-fast) ease,
-    border-color var(--wk-motion-fast) ease;
+    border-color var(--wk-motion-fast) ease,
+    color var(--wk-motion-fast) ease;
 }
 
 .wk-btn:disabled {
@@ -53,12 +54,13 @@
 }
 
 .wk-btn-primary {
-  background: var(--wk-primary);
-  color: var(--wk-primary-contrast);
+  background: var(--wk-btn-primary-bg, var(--wk-primary));
+  color: var(--wk-btn-primary-fg, var(--wk-primary-contrast));
+  border-color: var(--wk-btn-primary-border, transparent);
 }
 
 .wk-btn-primary:hover:not(:disabled) {
-  filter: brightness(0.94);
+  filter: brightness(0.95);
 }
 
 .wk-btn-secondary {
@@ -69,6 +71,7 @@
 
 .wk-btn-secondary:hover:not(:disabled) {
   background: var(--wk-surface-alt);
+  border-color: var(--wk-primary);
 }
 
 .wk-btn-ghost {
@@ -97,7 +100,7 @@
   width: 100%;
   min-height: var(--wk-control-height);
   padding: 0 var(--wk-space-3);
-  background: var(--wk-surface);
+  background: var(--wk-input-bg, var(--wk-surface));
   color: var(--wk-text);
   border: var(--wk-border-width) solid var(--wk-border);
   border-radius: var(--wk-radius-control);
@@ -159,25 +162,25 @@
 .wk-badge-success {
   background: var(--wk-success-bg);
   color: var(--wk-success-fg);
-  border-color: var(--wk-success);
+  border-color: color-mix(in srgb, var(--wk-success) 35%, transparent);
 }
 
 .wk-badge-warning {
   background: var(--wk-warning-bg);
   color: var(--wk-warning-fg);
-  border-color: var(--wk-warning);
+  border-color: color-mix(in srgb, var(--wk-warning) 35%, transparent);
 }
 
 .wk-badge-danger {
   background: var(--wk-danger-bg);
   color: var(--wk-danger-fg);
-  border-color: var(--wk-danger);
+  border-color: color-mix(in srgb, var(--wk-danger) 35%, transparent);
 }
 
 .wk-badge-info {
   background: var(--wk-info-bg);
   color: var(--wk-info-fg);
-  border-color: var(--wk-primary);
+  border-color: color-mix(in srgb, var(--wk-primary) 35%, transparent);
 }
 
 .wk-alert {
@@ -194,25 +197,25 @@
 .wk-alert-info {
   background: var(--wk-info-bg);
   color: var(--wk-info-fg);
-  border-color: var(--wk-primary);
+  border-color: color-mix(in srgb, var(--wk-primary) 30%, transparent);
 }
 
 .wk-alert-success {
   background: var(--wk-success-bg);
   color: var(--wk-success-fg);
-  border-color: var(--wk-success);
+  border-color: color-mix(in srgb, var(--wk-success) 35%, transparent);
 }
 
 .wk-alert-warning {
   background: var(--wk-warning-bg);
   color: var(--wk-warning-fg);
-  border-color: var(--wk-warning);
+  border-color: color-mix(in srgb, var(--wk-warning) 35%, transparent);
 }
 
 .wk-alert-danger {
   background: var(--wk-danger-bg);
   color: var(--wk-danger-fg);
-  border-color: var(--wk-danger);
+  border-color: color-mix(in srgb, var(--wk-danger) 35%, transparent);
 }
 
 .wk-stat {
@@ -231,6 +234,7 @@
   font-weight: 700;
   line-height: 1.15;
   overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
 }
 
 .wk-stat-context {
@@ -262,6 +266,10 @@
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
+}
+
+.wk-tab:hover {
+  color: var(--wk-text);
 }
 
 .wk-tab[aria-selected="true"] {
@@ -347,10 +355,15 @@
   font-size: var(--wk-text-sm);
   color: var(--wk-text-muted);
   font-weight: 600;
+  background: var(--wk-surface-alt);
 }
 
 .wk-table tr:last-child td {
   border-bottom: none;
+}
+
+.wk-table tbody tr:hover td {
+  background: color-mix(in srgb, var(--wk-surface-alt) 45%, transparent);
 }
 
 .wk-simulation-banner {
@@ -360,7 +373,7 @@
   padding: var(--wk-space-2) var(--wk-space-4);
   background: var(--wk-warning-bg);
   color: var(--wk-warning-fg);
-  border: var(--wk-border-width) solid var(--wk-warning);
+  border: var(--wk-border-width) solid color-mix(in srgb, var(--wk-warning) 35%, transparent);
   border-radius: var(--wk-radius-control);
   font-size: var(--wk-text-label);
   font-weight: 600;
@@ -388,6 +401,7 @@
 .wk-btn:focus-visible,
 .wk-input:focus-visible,
 .wk-select:focus-visible,
+.wk-textarea:focus-visible,
 .wk-switch:focus-visible,
 .wk-tab:focus-visible {
   outline: 2px solid var(--wk-focus);

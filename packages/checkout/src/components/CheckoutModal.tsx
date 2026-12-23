@@ -43,7 +43,8 @@ export function CheckoutModal({ isOpen, onClose, ...checkoutProps }: CheckoutMod
     >
       <div
         style={{
-          backgroundColor: "#ffffff",
+          backgroundColor: "var(--wk-surface, #ffffff)",
+          color: "var(--wk-text, #0c1b33)",
           borderRadius: "12px",
           width: "100%",
           maxWidth: "1000px",
@@ -64,7 +65,7 @@ export function CheckoutModal({ isOpen, onClose, ...checkoutProps }: CheckoutMod
             background: "none",
             border: "none",
             cursor: "pointer",
-            color: "#64748b",
+            color: "var(--wk-text-muted, #566a85)",
             width: "44px",
             height: "44px",
             display: "inline-flex",

@@ -12,7 +12,7 @@ Los tokens, presets y el editor «Apariencia» solo cambian presentación (color
 
 ## Tokens `--wk-*`
 
-Todos los tokens se declaran como custom properties en `packages/theme/src/tokens.css` y se consumen mediante alias en cada superficie:
+Todos los tokens se declaran como custom properties en `packages/theme/src/tokens.css` y se consumen mediante alias en cada superficie. La paleta base es fría y propia de una consola técnica: neutros azulados, azul cobalto como color primario, cian como acento, violeta para avisos de simulación y estados semánticos sin tonos cálidos.
 
 | Grupo                  | Ejemplos                                                                                                                                |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
@@ -29,7 +29,7 @@ Todos los tokens se declaran como custom properties en `packages/theme/src/token
 - `data-wk-theme="light" | "dark"` y `color-scheme` en `:root`.
 - Modo `system` sigue `prefers-color-scheme` y reacciona a cambios del sistema.
 - `prefers-reduced-motion` desactiva transiciones y animaciones.
-- `checkThemeContrast(config)` y `isThemeAccessible(config)` verifican 8 pares de contraste WCAG 2.2 AA. El editor muestra «Contraste WCAG AA verificado (8 pares)» únicamente cuando todos pasan.
+- `checkThemeContrast(config)` y `isThemeAccessible(config)` verifican 8 pares de contraste WCAG 2.2 AA. El editor muestra `AA 8/8` únicamente cuando todos pasan.
 - Presets incluidos: `Base`, `Minimal` y `Contraste alto` (con paleta adaptada a modo oscuro).
 
 ## Editor «Apariencia»
@@ -37,11 +37,13 @@ Todos los tokens se declaran como custom properties en `packages/theme/src/token
 Disponible en la pestaña **Apariencia** del Playground (`http://127.0.0.1:3001/#appearance`). Permite:
 
 1. Elegir tema `Claro`, `Oscuro` o `Sistema` y presets.
-2. Ajustar los 9 colores mediante selector o HEX, radios de control/tarjeta, densidad, familia y escala tipográfica, y variantes de botón/tarjeta.
+2. Ajustar los 9 colores mediante selector o HEX, radios de control/tarjeta, densidad, familia y escala tipográfica, y variantes de botón/input/tarjeta/insignia.
 3. Deshacer/rehacer (hasta 20 pasos) y restaurar valores por defecto con confirmación.
 4. Guardar en `localStorage` del navegador (con respaldo en memoria si el almacenamiento no está disponible).
 5. Exportar JSON/CSS, copiar CSS e importar JSON con validación estricta.
-6. Previsualizar a 320, 390, 768, 1024 y 1440 px y en estados `normal`, `loading`, `error`, `success` y `disabled`.
+6. Previsualizar a 320, 390, 768, 1024 y 1440 px y en estados normal, cargando, error, éxito y deshabilitado.
+
+La vista de escritorio usa una columna de controles de 340 px y un área de vista previa aislada; en móvil los controles se apilan sobre la vista previa y el ancho inicial se ajusta a 320 px.
 
 `importThemeJson` rechaza archivos vacíos, mayores a 64 KB, esquemas inválidos, HTML/scripts/`@import`/`url(`/`javascript:` y paletas que no cumplan WCAG AA.
 
@@ -69,7 +71,7 @@ Si consume `@wompikit/react` o `@wompikit/checkout`, puede sobrescribir únicame
 
 ```css
 .mi-app {
-  --wompi-primary: #1743a7;
+  --wompi-primary: #1f4fd8;
   --wompi-radius-control: 10px;
 }
 ```

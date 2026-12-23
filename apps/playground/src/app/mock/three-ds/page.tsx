@@ -16,25 +16,24 @@ export default function MockThreeDsPage() {
         Simulación local del playground. Este desafío no es un sitio de Wompi.
       </div>
 
-      <div className="panel-card">
-        <div className="panel-heading">
-          <h1 className="panel-title" style={{ fontSize: "1.15rem" }}>
-            Verificación del banco emisor
-          </h1>
-          <p className="panel-subtitle">
-            Elige un resultado para continuar el flujo de verificación.
-          </p>
+      <div className="panel">
+        <div className="panel-head">
+          <div>
+            <h1 className="panel-title">Verificación del banco emisor</h1>
+            <p className="panel-desc">
+              Elige un resultado para continuar el flujo de verificación.
+            </p>
+          </div>
         </div>
 
-        <div className="inline-actions" style={{ marginTop: 0 }}>
-          <button type="button" onClick={() => complete(true)} className="btn btn-wompi">
+        <div className="inline-actions">
+          <button type="button" onClick={() => complete(true)} className="btn btn-primary">
             Aprobar autenticación
           </button>
           <button
             type="button"
             onClick={() => complete(false)}
-            className="btn btn-secondary"
-            style={{ color: "var(--color-danger)" }}
+            className="btn btn-secondary btn-danger-ghost"
           >
             Rechazar autenticación
           </button>

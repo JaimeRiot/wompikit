@@ -33,7 +33,7 @@ Servidores locales: Playground `http://127.0.0.1:3001/`, Integration Lab SV REST
 | Integration Lab SV                   | `http://127.0.0.1:3001/#lab`                        | Banner `SIMULACIÓN — NO MUEVE DINERO REAL`, conexión activa (`Servidor local: Activo`, `Contrato 1.0.0 · wompi-sv`), vistas Inicio / Escenarios / Inspector / Transacciones. |
 | Escenario real                       | `PUT /_lab/scenario` vía botón «Preparar escenario» | `GET /_lab/state` devolvió `scenario: "approved"`, `when: { method: "POST", path: "/TransaccionCompra" }`, `remaining: 1`.                                                   |
 | Apariencia (claro)                   | `http://127.0.0.1:3001/#appearance`                 | Presets, tema, selectores HEX, «Contraste WCAG AA verificado (8 pares)».                                                                                                     |
-| Apariencia (oscuro)                  | botón `Oscuro`                                      | Paleta oscura aplicada (`#93B4FF` primario), fondos y bordes coherentes.                                                                                                     |
+| Apariencia (oscuro)                  | botón `Oscuro`                                      | Paleta oscura aplicada (`#8FB0FF` primario), fondos y bordes coherentes.                                                                                                     |
 | Apariencia (contraste alto + oscuro) | botón `Contraste alto`                              | Paleta `#C7DAFF` aplicada, 8/8 pares AA.                                                                                                                                     |
 | Vista previa 320 px                  | botón `320 px`, estado `normal`                     | Una sola columna, `$25.50 USD` sin cortes, badge contenido, CTA accesible.                                                                                                   |
 
@@ -79,3 +79,31 @@ Servidores locales: Playground `http://127.0.0.1:3001/`, Integration Lab SV REST
 1. Ejecutar auditoría automatizada de accesibilidad (axe/Lighthouse) y recorrido manual completo de teclado sobre todas las superficies.
 2. Completar la matriz de 13 anchos en navegador real (320/360/375/390/414/480/600/768/820/1024/1280/1440/1920) con capturas por superficie.
 3. Integrar capturas PNG como artefactos del PR (este documento describe capturas reales tomadas durante la sesión; los binarios no se versionan en el repositorio).
+
+## 7. Rediseño de consola de pruebas (2026-12-23)
+
+Segunda pasada visual centrada en las tres superficies de prueba del Playground (`Playground`, `Integration Lab SV` y `Apariencia`), sin cambios de lógica de pagos, credenciales, firma de webhooks ni contrato del Lab.
+
+**Decisiones visuales:**
+
+- Paleta fría de consola técnica: neutros azulados, primario cobalto `#1F4FD8`, acento cian `#0A7EA4`, avisos de simulación en violeta `#5B4BD6` (sin tonos cálidos) y estados semánticos en verde azulado y rosa frío. Se actualizaron los tokens de `@wompikit/theme`, los presets y los valores de respaldo de `@wompikit/react` y `@wompikit/checkout`.
+- Shell único con marca, navegación de superficies y estado de modo; las tres superficies permanecen montadas y solo se ocultan, por lo que cambiar de tema o visitar el Lab no reinicia el checkout ni los formularios.
+- Playground: encabezado compacto, pestañas subrayadas y espacios de trabajo simétricos de dos paneles para Enlaces, Tokenización, Notificaciones y 3D Secure; Pago guiado alineado al ancho del espacio de trabajo.
+- Integration Lab SV: cabecera con banner de simulación compacto, barra de conexión con estado, tarjetas de estado, escenarios filtrables en rejilla, inspector de solicitudes maestro-detalle con cuerpo redactado, tablas legibles y confirmación de reinicio con cancelar.
+- Apariencia: columna de controles de 340 px (tema, presets, 9 colores, forma, tipografía, componentes, archivo y contraste desplegable) y vista previa aislada con ancho/estado; las variantes de botón, input, tarjeta e insignia ahora alimentan de verdad a los primitivos `.wk-*`.
+- Se corrigió la lectura asíncrona de `params`/`searchParams` en la página de enlace simulado para mostrar el identificador.
+
+**Verificación ejecutada:**
+
+| Comprobación      | Resultado                                                                                                                                                                                  |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `pnpm lint`       | 402 archivos, 0 errores, 0 advertencias                                                                                                                                                    |
+| `pnpm typecheck`  | 26/26 tareas                                                                                                                                                                               |
+| `pnpm test`       | 23/23 tareas; theme 12/12, checkout 18/18, react 22/22                                                                                                                                     |
+| `pnpm build`      | 18/18 tareas; docs 47 páginas                                                                                                                                                              |
+| Navegador 1440 px | Playground (5 pestañas), Lab (Inicio, Escenarios, Solicitudes, Transacciones, Webhooks, Reloj) y Apariencia en claro y oscuro                                                              |
+| Navegador 320 px  | Sin scroll horizontal global (`scrollWidth === innerWidth === 320`) en Playground, Lab y Apariencia; controles de vista previa envueltos                                                   |
+| Interacciones     | Enlace de pago generado, tokenización correcta, webhook verificado HTTP 200, escenario activo, inspector con cuerpo redactado, reset con cancelar/confirmar, conexión offline con comandos |
+| Apariencia        | Preset Minimal y variantes outline/filled aplicadas en la vista previa, guardado persistido tras recargar, restauración a Base y estado del Playground conservado al cambiar de superficie |
+
+**Pendiente honesto:** auditoría automatizada axe/Lighthouse y recorrido completo de teclado en las tres superficies; el resto de la matriz de 13 anchos no se repitió en esta pasada.

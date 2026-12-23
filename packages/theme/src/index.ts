@@ -94,27 +94,27 @@ export type ResolvedThemeConfig = {
 };
 
 export const LIGHT_COLORS: ThemeColors = {
-  primary: "#1743A7",
-  accent: "#0B8C82",
+  primary: "#1F4FD8",
+  accent: "#0A7EA4",
   surface: "#FFFFFF",
-  canvas: "#F5F7FA",
-  text: "#122338",
-  border: "#DCE4EC",
-  success: "#0E7554",
-  warning: "#946000",
-  danger: "#B42335",
+  canvas: "#F3F6FB",
+  text: "#0C1B33",
+  border: "#D5DFED",
+  success: "#0A7A5C",
+  warning: "#5B4BD6",
+  danger: "#BE123C",
 };
 
 export const DARK_COLORS: ThemeColors = {
-  primary: "#93B4FF",
-  accent: "#4ED9C4",
-  surface: "#111C2C",
-  canvas: "#0B1220",
-  text: "#F0F5FA",
-  border: "#304053",
-  success: "#58D4A4",
-  warning: "#F7C66A",
-  danger: "#FF8291",
+  primary: "#8FB0FF",
+  accent: "#4CD7F0",
+  surface: "#0E1A2E",
+  canvas: "#081120",
+  text: "#EAF2FF",
+  border: "#263B57",
+  success: "#4ADEA6",
+  warning: "#B9A8FF",
+  danger: "#FF8A9E",
 };
 
 export const BASE_THEME: ResolvedThemeConfig = {
@@ -142,13 +142,13 @@ export const THEME_PRESETS: Record<"base" | "minimal" | "high-contrast", Resolve
     name: "Contraste alto",
     colors: {
       ...LIGHT_COLORS,
-      primary: "#0B2E8A",
-      accent: "#075E56",
+      primary: "#10349E",
+      accent: "#065F7A",
       text: "#000000",
-      border: "#122338",
-      success: "#07543C",
-      warning: "#6E4500",
-      danger: "#8E1123",
+      border: "#1B2A44",
+      success: "#065C45",
+      warning: "#4632B8",
+      danger: "#9F1239",
     },
     density: "comfortable",
     components: { button: "solid", input: "outlined", card: "outlined", badge: "pill" },
@@ -227,7 +227,7 @@ export function mixHex(a: string, b: string, weightB: number): string {
 
 export function pickReadableForeground(
   background: string,
-  dark = "#122338",
+  dark = "#0C1B33",
   light = "#FFFFFF"
 ): string {
   return contrastRatio(dark, background) >= contrastRatio(light, background) ? dark : light;
@@ -308,7 +308,7 @@ export function themeToCssVars(config: ThemeConfig): Record<string, string> {
     "--wk-success": colors.success,
     "--wk-warning": colors.warning,
     "--wk-danger": colors.danger,
-    "--wk-focus": theme.mode === "dark" ? "#A8C3FF" : "#2257D5",
+    "--wk-focus": theme.mode === "dark" ? "#A6C0FF" : "#1F4FD8",
     "--wk-success-bg": semanticBg(colors.success),
     "--wk-success-fg": semanticFg(colors.success),
     "--wk-warning-bg": semanticBg(colors.warning),
@@ -327,18 +327,21 @@ export function themeToCssVars(config: ThemeConfig): Record<string, string> {
         ? "none"
         : theme.components.card === "outlined"
           ? "none"
-          : "0 1px 2px rgba(18, 35, 56, 0.05), 0 12px 28px -22px rgba(18, 35, 56, 0.45)",
+          : "0 1px 2px rgba(12, 27, 51, 0.04), 0 10px 26px -22px rgba(12, 27, 51, 0.35)",
   };
 
   if (theme.components.button === "soft") {
     vars["--wk-btn-primary-bg"] = semanticBg(colors.primary);
     vars["--wk-btn-primary-fg"] = semanticFg(colors.primary);
+    vars["--wk-btn-primary-border"] = "transparent";
   } else if (theme.components.button === "outline") {
     vars["--wk-btn-primary-bg"] = "transparent";
     vars["--wk-btn-primary-fg"] = colors.primary;
+    vars["--wk-btn-primary-border"] = colors.primary;
   } else {
     vars["--wk-btn-primary-bg"] = colors.primary;
     vars["--wk-btn-primary-fg"] = primaryContrast;
+    vars["--wk-btn-primary-border"] = "transparent";
   }
 
   vars["--wk-input-bg"] = theme.components.input === "filled" ? colors.canvas : colors.surface;

@@ -51,8 +51,10 @@ export function CustomerForm() {
     width: "100%",
     minHeight: "44px",
     padding: "0.625rem 0.75rem",
-    border: `1px solid ${hasError ? "#b42318" : "var(--wompi-checkout-border)"}`,
+    border: `1px solid ${hasError ? "var(--wk-danger, #be123c)" : "var(--wompi-checkout-border)"}`,
     borderRadius: "6px",
+    backgroundColor: "var(--wk-surface, #ffffff)",
+    color: "var(--wk-text, #0c1b33)",
     fontSize: "1rem",
     marginTop: "4px",
     boxSizing: "border-box",
@@ -61,7 +63,7 @@ export function CustomerForm() {
   const errorStyle: React.CSSProperties = {
     display: "block",
     fontSize: "0.78rem",
-    color: "#b42318",
+    color: "var(--wk-danger, #be123c)",
     marginTop: "4px",
   };
 
@@ -214,7 +216,7 @@ export function CustomerForm() {
           minHeight: "44px",
           padding: "0.875rem",
           backgroundColor: "var(--wompi-checkout-primary)",
-          color: "#ffffff",
+          color: "var(--wompi-checkout-primary-contrast)",
           border: "none",
           borderRadius: "8px",
           fontWeight: 700,

@@ -12,7 +12,7 @@ Tokens, presets, and the "Apariencia" (Appearance) editor only change presentati
 
 ## `--wk-*` tokens
 
-All tokens are declared as custom properties in `packages/theme/src/tokens.css` and consumed through aliases in each surface:
+All tokens are declared as custom properties in `packages/theme/src/tokens.css` and consumed through aliases in each surface. The base palette is a cool, technical-console palette: blue-tinted neutrals, cobalt primary, cyan accent, violet simulation cues, and semantic states without warm hues.
 
 | Group             | Examples                                                                                                                                |
 | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
@@ -29,7 +29,7 @@ All tokens are declared as custom properties in `packages/theme/src/tokens.css` 
 - `data-wk-theme="light" | "dark"` and `color-scheme` on `:root`.
 - `system` mode follows `prefers-color-scheme` and reacts to OS changes.
 - `prefers-reduced-motion` disables transitions and animations.
-- `checkThemeContrast(config)` and `isThemeAccessible(config)` verify 8 WCAG 2.2 AA contrast pairs. The editor only shows "Contraste WCAG AA verificado (8 pares)" when all pass.
+- `checkThemeContrast(config)` and `isThemeAccessible(config)` verify 8 WCAG 2.2 AA contrast pairs. The editor only shows `AA 8/8` when all pass.
 - Included presets: `Base`, `Minimal`, and `Contraste alto` (high contrast, with a dark-mode palette).
 
 ## "Apariencia" (Appearance) editor
@@ -37,11 +37,13 @@ All tokens are declared as custom properties in `packages/theme/src/tokens.css` 
 Available in the **Apariencia** tab of the Playground (`http://127.0.0.1:3001/#appearance`). It lets you:
 
 1. Pick `Claro` (light), `Oscuro` (dark), or `Sistema` (system) mode and a preset.
-2. Adjust the 9 colors via picker or HEX, control/card radii, density, font family and scale, and button/card variants.
+2. Adjust the 9 colors via picker or HEX, control/card radii, density, font family and scale, and button/input/card/badge variants.
 3. Undo/redo (up to 20 steps) and restore defaults with confirmation.
 4. Save to browser `localStorage` (with in-memory fallback when storage is unavailable).
 5. Export JSON/CSS, copy CSS, and import JSON with strict validation.
-6. Preview at 320, 390, 768, 1024, and 1440 px and in `normal`, `loading`, `error`, `success`, and `disabled` states.
+6. Preview at 320, 390, 768, 1024, and 1440 px and in normal, loading, error, success, and disabled states.
+
+The desktop view uses a 340 px control rail and an isolated preview area; on mobile the controls stack above the preview and the initial preview width is set to 320 px.
 
 `importThemeJson` rejects empty files, files larger than 64 KB, invalid schemas, HTML/scripts/`@import`/`url(`/`javascript:`, and palettes that fail WCAG AA.
 
@@ -69,7 +71,7 @@ When consuming `@wompikit/react` or `@wompikit/checkout`, you may override only 
 
 ```css
 .my-app {
-  --wompi-primary: #1743a7;
+  --wompi-primary: #1f4fd8;
   --wompi-radius-control: 10px;
 }
 ```

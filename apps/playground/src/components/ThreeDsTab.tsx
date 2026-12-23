@@ -4,7 +4,7 @@ import { WompiCardForm, WompiProvider, WompiThreeDsChallenge } from "@wompikit/r
 import type { TokenizeCardOutput } from "@wompikit/types";
 import { useMemo, useState } from "react";
 import { createMockWompiClient } from "../lib/mock-client";
-import { CheckCircleIcon, InfoIcon } from "./icons";
+import { AlertTriangleIcon, CheckCircleIcon, InfoIcon, ShieldIcon } from "./icons";
 
 export function ThreeDsTab() {
   const client = useMemo(() => createMockWompiClient(), []);
@@ -20,23 +20,25 @@ export function ThreeDsTab() {
     setShow3Ds(false);
   };
 
+  const authFailed = authStatus?.startsWith("No se completó") ?? false;
+
   return (
-    <div className="two-col">
-      <div className="panel-card">
-        <div className="panel-heading">
-          <h2 className="panel-title">Verificación 3D Secure</h2>
-          <p className="panel-subtitle">
-            Prueba el formulario de tarjeta y la ventana de verificación del banco. La tarjeta se
-            tokeniza de forma simulada y el desafío se sirve desde este entorno.
-          </p>
+    <div className="workspace workspace-split">
+      <div className="panel">
+        <div className="panel-head">
+          <div>
+            <h2 className="panel-title">Verificación 3D Secure</h2>
+            <p className="panel-desc">
+              Tokeniza una tarjeta de prueba y abre el desafío simulado del banco.
+            </p>
+          </div>
         </div>
 
-        <div className="notice notice-warning" style={{ marginBottom: "1.25rem" }}>
-          <InfoIcon size={18} />
+        <div className="callout callout-warning">
+          <InfoIcon size={16} />
           <p>
-            Simulación local: el desafío 3D Secure lo sirve este playground, no un sitio de Wompi.
-            Con credenciales reales, la dirección debe ser la que devuelve la API al crear la
-            transacción.
+            Simulación local: el desafío 3D Secure lo sirve este playground. Con credenciales
+            reales, la dirección es la que devuelve la API al crear la transacción.
           </p>
         </div>
 
@@ -70,42 +72,82 @@ export function ThreeDsTab() {
         </WompiProvider>
       </div>
 
-      <div className="panel-card">
-        <div className="panel-heading">
-          <h2 className="panel-title">Resultado</h2>
-          <p className="panel-subtitle">Estados que devuelve el flujo de verificación.</p>
+      <div className="panel">
+        <div className="panel-head">
+          <div>
+            <h2 className="panel-title">Progreso</h2>
+            <p className="panel-desc">Etapas del flujo de verificación.</p>
+          </div>
         </div>
+
+        <ol className="steps">
+          <li className={token ? "step step-done" : "step step-active"}>
+            <span className="step-index" aria-hidden="true">
+              1
+            </span>
+            <div className="step-body">
+              <span className="step-title">Tarjeta tokenizada</span>
+              <span className="step-desc">
+                {token ? token.tarjetaEnmascarada : "Completa el formulario para comenzar."}
+              </span>
+            </div>
+          </li>
+          <li className={authStatus ? "step step-done" : show3Ds ? "step step-active" : "step"}>
+            <span className="step-index" aria-hidden="true">
+              2
+            </span>
+            <div className="step-body">
+              <span className="step-title">Desafío 3DS</span>
+              <span className="step-desc">
+                {show3Ds
+                  ? "Esperando la respuesta del banco simulado."
+                  : authStatus
+                    ? "Desafío completado."
+                    : "Se abre al tokenizar la tarjeta."}
+              </span>
+            </div>
+          </li>
+          <li className={authStatus ? (authFailed ? "step step-error" : "step step-done") : "step"}>
+            <span className="step-index" aria-hidden="true">
+              3
+            </span>
+            <div className="step-body">
+              <span className="step-title">Resultado</span>
+              <span className="step-desc">{authStatus ?? "Pendiente."}</span>
+            </div>
+          </li>
+        </ol>
+
+        {token && (
+          <dl className="kv">
+            <dt>Token</dt>
+            <dd className="mono">{token.token}</dd>
+            <dt>Tarjeta</dt>
+            <dd className="mono">{token.tarjetaEnmascarada}</dd>
+          </dl>
+        )}
 
         {error && (
           <div className="notice notice-error" role="alert">
+            <AlertTriangleIcon size={16} />
             <p>{error}</p>
           </div>
         )}
 
-        {token && (
-          <output className="result-box result-success">
-            <span className="result-title">
-              <CheckCircleIcon size={16} />
-              Tarjeta tokenizada
-            </span>
-            <dl className="result-meta">
-              <dt>Token</dt>
-              <dd className="mono">{token.token}</dd>
-              <dt>Tarjeta</dt>
-              <dd>{token.tarjetaEnmascarada}</dd>
-            </dl>
-          </output>
-        )}
-
         {authStatus && (
-          <output className="notice notice-info" style={{ marginTop: "0.75rem" }}>
+          <div className={`notice ${authFailed ? "notice-error" : "notice-success"}`} role="status">
+            {authFailed ? <AlertTriangleIcon size={16} /> : <CheckCircleIcon size={16} />}
             <p>{authStatus}</p>
-          </output>
+          </div>
         )}
 
         {!token && !error && !authStatus && (
-          <div className="notice notice-info">
-            <p>Completa el formulario para iniciar la verificación 3D Secure.</p>
+          <div className="empty-state">
+            <ShieldIcon size={20} />
+            <span className="empty-title">Flujo sin iniciar</span>
+            <span className="empty-desc">
+              Completa el formulario para iniciar la verificación 3D Secure.
+            </span>
           </div>
         )}
 

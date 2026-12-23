@@ -66,7 +66,7 @@ export function CouponInput({ validateCoupon }: CouponInputProps) {
               background: "none",
               border: "none",
               cursor: "pointer",
-              color: "#065f46",
+              color: "var(--wk-success-fg, #075c46)",
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
@@ -104,7 +104,7 @@ export function CouponInput({ validateCoupon }: CouponInputProps) {
           style={{
             padding: "0.5rem 1rem",
             backgroundColor: "var(--wompi-checkout-primary)",
-            color: "#ffffff",
+            color: "var(--wompi-checkout-primary-contrast)",
             border: "none",
             borderRadius: "6px",
             cursor: "pointer",
@@ -117,7 +117,10 @@ export function CouponInput({ validateCoupon }: CouponInputProps) {
         </button>
       </form>
       {errorMessage && (
-        <p role="alert" style={{ margin: "6px 0 0 0", fontSize: "0.8rem", color: "#b42318" }}>
+        <p
+          role="alert"
+          style={{ margin: "6px 0 0 0", fontSize: "0.8rem", color: "var(--wk-danger, #be123c)" }}
+        >
           {errorMessage}
         </p>
       )}

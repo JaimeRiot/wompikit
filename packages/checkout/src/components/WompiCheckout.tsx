@@ -162,7 +162,8 @@ export function WompiCheckout({
               <div
                 style={{
                   padding: "0.75rem",
-                  backgroundColor: "#f1f5f9",
+                  backgroundColor: "var(--wk-surface-alt, #e9eff8)",
+                  color: "var(--wk-text, #0c1b33)",
                   borderRadius: "6px",
                   fontSize: "0.85rem",
                   marginBottom: "1.25rem",
@@ -184,10 +185,11 @@ export function WompiCheckout({
                     display: "block",
                     padding: "0.6rem 0.75rem",
                     marginBottom: "1rem",
-                    backgroundColor: "#fef3c7",
-                    border: "1px solid #fcd34d",
+                    backgroundColor: "var(--wk-warning-bg, #eceafd)",
+                    border:
+                      "1px solid color-mix(in srgb, var(--wk-warning, #5b4bd6) 35%, transparent)",
                     borderRadius: "6px",
-                    color: "#92400e",
+                    color: "var(--wk-warning-fg, #4030a8)",
                     fontSize: "0.8rem",
                     fontWeight: 600,
                   }}
@@ -220,13 +222,12 @@ export function WompiCheckout({
                     marginBottom: "1rem",
                     padding: "0.35rem 0.85rem",
                     borderRadius: "9999px",
-                    backgroundColor: "#fef3c7",
-                    border: "1px solid #fcd34d",
-                    color: "#92400e",
-                    fontSize: "0.75rem",
-                    fontWeight: 700,
-                    letterSpacing: "0.04em",
-                    textTransform: "uppercase",
+                    backgroundColor: "var(--wk-warning-bg, #eceafd)",
+                    border:
+                      "1px solid color-mix(in srgb, var(--wk-warning, #5b4bd6) 35%, transparent)",
+                    color: "var(--wk-warning-fg, #4030a8)",
+                    fontSize: "0.78rem",
+                    fontWeight: 600,
                   }}
                 >
                   Simulación — sin cargo real
@@ -247,7 +248,7 @@ export function WompiCheckout({
                   style={{
                     padding: "0.75rem 1.5rem",
                     backgroundColor: "var(--wompi-checkout-primary)",
-                    color: "#ffffff",
+                    color: "var(--wompi-checkout-primary-contrast)",
                     border: "none",
                     borderRadius: "8px",
                     fontWeight: 600,

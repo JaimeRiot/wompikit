@@ -34,7 +34,7 @@ export function CheckoutSummary({ validateCoupon, showItemsList = true }: Checko
         </div>
 
         {summary.discount > 0 && (
-          <div className="wompi-breakdown-row" style={{ color: "#059669" }}>
+          <div className="wompi-breakdown-row" style={{ color: "var(--wk-success-fg, #075c46)" }}>
             <span>Descuento aplicado</span>
             <span>-${summary.discount.toFixed(2)}</span>
           </div>
@@ -67,17 +67,23 @@ export function CheckoutSummary({ validateCoupon, showItemsList = true }: Checko
         style={{
           marginTop: "1rem",
           padding: "0.75rem",
-          backgroundColor: "#f8fafc",
+          backgroundColor: "var(--wk-surface-alt, #e9eff8)",
           borderRadius: "8px",
           fontSize: "0.75rem",
           color: "var(--wompi-checkout-text-muted)",
           display: "flex",
           alignItems: "center",
           gap: "0.5rem",
-          border: "1px solid #e2e8f0",
+          border: "1px solid var(--wk-border, #d5dfed)",
         }}
       >
-        <span style={{ color: "#059669", display: "inline-flex", alignItems: "center" }}>
+        <span
+          style={{
+            color: "var(--wk-success-fg, #075c46)",
+            display: "inline-flex",
+            alignItems: "center",
+          }}
+        >
           <ShieldCheckIcon size={20} />
         </span>
         <span>Pago protegido con cifrado de Wompi El Salvador.</span>

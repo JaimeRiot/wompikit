@@ -53,7 +53,7 @@ describe("ThemeConfig schema and export", () => {
   it("generates CSS variables with no arbitrary selectors", () => {
     const css = themeToCss(BASE_THEME);
     expect(css).toContain("[data-wk-theme]");
-    expect(css).toContain("--wk-primary: #1743A7;");
+    expect(css).toContain("--wk-primary: #1F4FD8;");
     expect(css).not.toContain("<");
     expect(css).not.toContain("url(");
     expect(Object.keys(themeToCssVars(BASE_THEME)).length).toBeGreaterThan(20);
@@ -106,7 +106,7 @@ describe("safe import (UX-13)", () => {
       name: "Parcial",
       mode: "light",
       density: "compact",
-      colors: { primary: "#1743A7" },
+      colors: { primary: "#1F4FD8" },
     });
     expect(resolved.colors.canvas).toBe(LIGHT_COLORS.canvas);
     expect(resolved.radius.control).toBe(10);
