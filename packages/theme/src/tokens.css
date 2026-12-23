@@ -1,0 +1,147 @@
+/**
+ * WompiKit design tokens (§16).
+ * Neutral slightly cool base, deep blue primary, teal accent, semantic states.
+ * Only custom properties are declared here: no global element rules (§15.2.7).
+ */
+
+:root,
+[data-wk-theme="light"] {
+  color-scheme: light;
+
+  --wk-canvas: #f5f7fa;
+  --wk-surface: #ffffff;
+  --wk-surface-alt: #edf2f7;
+  --wk-text: #122338;
+  --wk-text-muted: #526478;
+  --wk-border: #dce4ec;
+  --wk-primary: #1743a7;
+  --wk-primary-contrast: #ffffff;
+  --wk-accent: #0b8c82;
+  --wk-success: #0e7554;
+  --wk-warning: #946000;
+  --wk-danger: #b42335;
+  --wk-focus: #2257d5;
+
+  /* Semantic surfaces (AA contrast with their foregrounds). */
+  --wk-success-bg: #e8f6f0;
+  --wk-success-fg: #0b5c42;
+  --wk-warning-bg: #fff6e5;
+  --wk-warning-fg: #7a4f00;
+  --wk-danger-bg: #fdeef0;
+  --wk-danger-fg: #971d2e;
+  --wk-info-bg: #eaf1fd;
+  --wk-info-fg: #143d99;
+
+  /* Typography */
+  --wk-font-sans: var(
+    --font-archivo,
+    "Inter",
+    "Archivo",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif
+  );
+  --wk-font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --wk-text-xs: 12px;
+  --wk-text-sm: 13px;
+  --wk-text-label: 14px;
+  --wk-text-body: 16px;
+  --wk-text-subtitle: 20px;
+  --wk-text-section: 26px;
+  --wk-text-h1: clamp(28px, 2.4vw, 38px);
+  --wk-leading-body: 1.6;
+  --wk-leading-heading: 1.2;
+
+  /* Spacing (multiples of 4px) */
+  --wk-space-1: 4px;
+  --wk-space-2: 8px;
+  --wk-space-3: 12px;
+  --wk-space-4: 16px;
+  --wk-space-5: 20px;
+  --wk-space-6: 24px;
+  --wk-space-8: 32px;
+  --wk-space-10: 40px;
+  --wk-space-12: 48px;
+  --wk-space-16: 64px;
+
+  /* Radii, elevation, motion, layout */
+  --wk-radius-control: 10px;
+  --wk-radius-card: 16px;
+  --wk-radius-dialog: 20px;
+  --wk-radius-pill: 999px;
+  --wk-border-width: 1px;
+  --wk-shadow-card: 0 1px 2px rgba(18, 35, 56, 0.05), 0 12px 28px -22px rgba(18, 35, 56, 0.45);
+  --wk-shadow-elevated: 0 8px 30px -12px rgba(18, 35, 56, 0.28);
+  --wk-motion-fast: 140ms;
+  --wk-motion-panel: 220ms;
+  --wk-focus-ring: 0 0 0 3px var(--wk-focus);
+  --wk-max-content: 75ch;
+  --wk-max-dashboard: 1440px;
+  --wk-tap-min: 44px;
+  --wk-control-height: 44px;
+}
+
+[data-wk-theme="dark"] {
+  color-scheme: dark;
+
+  --wk-canvas: #0b1220;
+  --wk-surface: #111c2c;
+  --wk-surface-alt: #192638;
+  --wk-text: #f0f5fa;
+  --wk-text-muted: #afc0d0;
+  --wk-border: #304053;
+  --wk-primary: #93b4ff;
+  --wk-primary-contrast: #08142a;
+  --wk-accent: #4ed9c4;
+  --wk-success: #58d4a4;
+  --wk-warning: #f7c66a;
+  --wk-danger: #ff8291;
+  --wk-focus: #a8c3ff;
+
+  --wk-success-bg: #102f28;
+  --wk-success-fg: #82e8bf;
+  --wk-warning-bg: #352a14;
+  --wk-warning-fg: #ffd58e;
+  --wk-danger-bg: #381c24;
+  --wk-danger-fg: #ff9faa;
+  --wk-info-bg: #16294c;
+  --wk-info-fg: #b7cfff;
+
+  --wk-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 28px -22px rgba(0, 0, 0, 0.7);
+  --wk-shadow-elevated: 0 8px 30px -12px rgba(0, 0, 0, 0.6);
+}
+
+/* Density variants — never reduce tap targets below 44px (§17). */
+[data-wk-density="compact"] {
+  --wk-space-4: 12px;
+  --wk-space-5: 16px;
+  --wk-space-6: 20px;
+  --wk-space-8: 24px;
+  --wk-card-padding: 16px;
+}
+
+[data-wk-density="comfortable"],
+:root {
+  --wk-card-padding: 20px;
+}
+
+/* Typography scale variants */
+[data-wk-scale="compact"] {
+  --wk-text-body: 15px;
+  --wk-text-subtitle: 18px;
+  --wk-text-section: 24px;
+}
+
+[data-wk-scale="comfortable"] {
+  --wk-text-body: 17px;
+  --wk-text-subtitle: 21px;
+  --wk-text-section: 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --wk-motion-fast: 0.01ms;
+    --wk-motion-panel: 0.01ms;
+  }
+}

@@ -1,15 +1,14 @@
 :root {
-  --wompi-checkout-primary: #102a83;
-  --wompi-checkout-primary-hover: #0a1e63;
-  --wompi-checkout-accent: #007a55;
-  --wompi-checkout-bg: #eef2f0;
-  --wompi-checkout-surface: #ffffff;
-  --wompi-checkout-border: #d6e0df;
-  --wompi-checkout-text: #0e2233;
-  --wompi-checkout-text-muted: #5d7180;
-  --wompi-checkout-radius: 12px;
-  --wompi-checkout-shadow:
-    0 1px 2px rgba(14, 34, 51, 0.05), 0 10px 24px -20px rgba(14, 34, 51, 0.4);
+  --wompi-checkout-primary: var(--wk-primary, #1743a7);
+  --wompi-checkout-primary-hover: var(--wk-primary, #143a91);
+  --wompi-checkout-accent: var(--wk-accent, #0b8c82);
+  --wompi-checkout-bg: var(--wk-canvas, #f5f7fa);
+  --wompi-checkout-surface: var(--wk-surface, #ffffff);
+  --wompi-checkout-border: var(--wk-border, #dce4ec);
+  --wompi-checkout-text: var(--wk-text, #122338);
+  --wompi-checkout-text-muted: var(--wk-text-muted, #526478);
+  --wompi-checkout-radius: var(--wk-radius-card, 16px);
+  --wompi-checkout-shadow: var(--wk-shadow-card, 0 1px 2px rgba(18, 35, 56, 0.05));
 }
 
 .wompi-checkout-container {
@@ -279,5 +278,26 @@
     transition-duration: 0.01ms !important;
     /* biome-ignore lint/complexity/noImportantStyles: reduced motion must override every rule */
     animation-duration: 0.01ms !important;
+  }
+}
+
+/* 320px minimum and focus-visible parity (§17, §25) */
+@media (max-width: 359px) {
+  .wompi-checkout-container {
+    padding: 12px;
+  }
+}
+
+.wompi-checkout-container :focus-visible {
+  outline: 2px solid var(--wk-focus, #2257d5);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wompi-checkout-container *,
+  .wompi-checkout-container *::before,
+  .wompi-checkout-container *::after {
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
   }
 }
