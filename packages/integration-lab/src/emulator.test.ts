@@ -126,6 +126,33 @@ describe("Integration Lab — startup and configuration", () => {
     await expect(startTestLab({ host: "0.0.0.0" })).rejects.toThrow(/loopback/i);
   });
 
+  it("allows loopback browser origins via CORS and rejects foreign origins", async () => {
+    const allowed = await fetch(`${lab.restUrl}/_lab/health`, {
+      headers: { Origin: "http://127.0.0.1:3001" },
+    });
+    expect(allowed.status).toBe(200);
+    expect(allowed.headers.get("access-control-allow-origin")).toBe("http://127.0.0.1:3001");
+    expect(allowed.headers.get("vary")).toBe("Origin");
+
+    const preflight = await fetch(`${lab.restUrl}/_lab/scenario`, {
+      method: "OPTIONS",
+      headers: {
+        Origin: "http://localhost:3000",
+        "Access-Control-Request-Method": "PUT",
+        "Access-Control-Request-Headers": "content-type, x-lab-admin-token",
+      },
+    });
+    expect(preflight.status).toBe(204);
+    expect(preflight.headers.get("access-control-allow-origin")).toBe("http://localhost:3000");
+    expect(preflight.headers.get("access-control-allow-headers")).toContain("x-lab-admin-token");
+
+    const foreign = await fetch(`${lab.restUrl}/_lab/health`, {
+      headers: { Origin: "https://evil.example" },
+    });
+    expect(foreign.status).toBe(200);
+    expect(foreign.headers.get("access-control-allow-origin")).toBeNull();
+  });
+
   it("AT-01: works fully offline with the local OAuth and REST listeners", async () => {
     const tokenResponse = await fetch(`${lab.authUrl}/connect/token`, {
       method: "POST",

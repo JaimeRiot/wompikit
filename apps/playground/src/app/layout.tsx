@@ -5,6 +5,7 @@ import "./globals.css";
 
 import { DevModeBadge } from "../components/DevModeBadge";
 import { ExternalLinkIcon, ZapIcon } from "../components/icons";
+import { SurfaceSwitcher } from "../components/SurfaceSwitcher";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -45,7 +46,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <DevModeBadge />
           </nav>
         </header>
-        <main>{children}</main>
+        <main>
+          <SurfaceSwitcher>{children}</SurfaceSwitcher>
+        </main>
       </body>
     </html>
   );

@@ -71,6 +71,8 @@ health and the simulated checkout.
 Any credential pair other than the configured demo pair is rejected with `401 invalid_client` and
 the error description states that real credentials are never forwarded.
 
+Browser CORS is restricted: when bound to loopback, only loopback origins (`127.0.0.1`, `localhost`, `::1`) are reflected with `Access-Control-Allow-Origin`, plus exact origins listed in `corsOrigins` / `LAB_CORS_ORIGINS` (comma-separated). Wildcard origins are never emitted. This lets the Playground UI at `http://127.0.0.1:3001` call the local Lab at `http://127.0.0.1:4010` without exposing the API to arbitrary websites.
+
 ## Emulated endpoints and fidelity
 
 Contract version `1.0.0`, verified at `2026-12-22` (`LAB_CONTRACT_VERSION` / `LAB_CONTRACT_VERIFIED_AT`).
@@ -245,6 +247,7 @@ Client commands accept `--admin-url` (default `http://127.0.0.1:4010`) and `--to
 | `LAB_WEBHOOK_SECRET`        | `--webhook-secret`     | `lab_webhook_secret_demo`     |
 | `LAB_WEBHOOK_URL`           | `--webhook-url`        | unset                         |
 | `LAB_ALLOWED_WEBHOOK_HOSTS` | `--allow-webhook-host` | empty (loopback always)       |
+| `LAB_CORS_ORIGINS`          | —                      | empty (loopback origins only) |
 | `LAB_PUBLIC_BASE_URL`       | `--public-base-url`    | request origin                |
 | `LAB_INITIAL_TIME`          | `--initial-time`       | current time                  |
 | `LAB_SEED`                  | `--seed`               | `42`                          |

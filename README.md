@@ -98,6 +98,31 @@ node packages/integration-lab/dist/cli.js start
 
 Consulta el [README del paquete](packages/integration-lab/README.md), la [guía en español](apps/docs/src/content/docs/es/guides/integration-lab.md) o el [registro de implementación](docs/integration-lab/implementation-log.md).
 
+### Cómo visualizar el trabajo localmente
+
+```bash
+# 1) Emulador del Integration Lab SV (REST :4010, OAuth :4011)
+pnpm --filter @wompikit/integration-lab build
+node packages/integration-lab/dist/cli.js start
+
+# 2) Playground modernizado + panel del Lab + editor de apariencia (:3001)
+pnpm --filter @wompikit/playground build
+pnpm --filter @wompikit/playground start
+
+# 3) Documentación bilingüe (:4321)
+pnpm --filter @wompikit/docs dev
+```
+
+| Superficie              | URL                                   | Qué observar                                                                   |
+| ----------------------- | ------------------------------------- | ------------------------------------------------------------------------------ |
+| Playground              | `http://127.0.0.1:3001/`              | Tokens `--wk-*`, navegación por pestañas, simulación local                     |
+| Integration Lab SV (UI) | `http://127.0.0.1:3001/#lab`          | Escenarios, inspector de solicitudes, transacciones, webhooks y reloj virtual  |
+| Apariencia              | `http://127.0.0.1:3001/#appearance`   | Editor visual, presets, claro/oscuro/sistema, exportación e importación segura |
+| Lab REST / health       | `http://127.0.0.1:4010/_lab/health`   | Estado del emulador y versión de contrato                                      |
+| Lab OAuth               | `http://127.0.0.1:4011/connect/token` | Credenciales de demostración `demo_client_id` / `demo_secret`                  |
+
+El sistema de diseño compartido vive en `packages/theme` (`@wompikit/theme`, privado). Consulta la [guía de sistema de diseño y apariencia](apps/docs/src/content/docs/es/guides/design-system.md) y el [inventario visual](docs/uiux/visual-inventory.md).
+
 ### SDKs para otros lenguajes
 
 | Lenguaje        | Alcance                                                                                             |
@@ -236,7 +261,8 @@ Los paquetes se organizan en capas con dependencias unidireccionales. Ninguna ap
 wompikit/
 ├── packages/    types, core, webhooks, react, checkout, billing, analytics,
 │                fraud-rules, dte, whatsapp, cli, create-wompikit,
-│                integration-lab (experimental, privado)
+│                integration-lab (experimental, privado),
+│                theme (sistema de diseño compartido, privado)
 ├── apps/        docs, playground, cloud, api
 ├── sdks/        php, python
 └── docs/        DEPLOYMENT.md y documentación adicional
@@ -329,6 +355,7 @@ Reconocimiento a quienes han contribuido a WompiKit con reportes, pruebas de rep
 - [Inicio rápido](apps/docs/src/content/docs/es/getting-started/quickstart.md)
 - [Límites de la API](apps/docs/src/content/docs/es/guides/limitations.md)
 - [Integration Lab SV (experimental)](apps/docs/src/content/docs/es/guides/integration-lab.md)
+- [Sistema de diseño y apariencia](apps/docs/src/content/docs/es/guides/design-system.md)
 - [Despliegue](docs/DEPLOYMENT.md)
 - [Contribución](CONTRIBUTING.md) · [Código de conducta](CODE_OF_CONDUCT.md) · [Seguridad](SECURITY.md)
 

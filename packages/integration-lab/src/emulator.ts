@@ -58,6 +58,8 @@ export interface LabConfig {
   webhookUrl?: string | undefined;
   /** Extra hostnames allowed as webhook destinations (loopback is always allowed). */
   allowedWebhookHosts?: string[] | undefined;
+  /** Exact browser origins allowed via CORS; loopback origins are allowed by default on loopback bind. */
+  corsOrigins?: string[] | undefined;
   /** Public base URL used in checkout links; defaults to the request origin. */
   publicBaseUrl?: string | undefined;
   /** Fixed initial time (ISO 8601) for reproducible timestamps; defaults to now. */
@@ -82,6 +84,7 @@ interface ResolvedLabConfig {
   webhookSecret: string;
   webhookUrl: string | undefined;
   allowedWebhookHosts: Set<string>;
+  corsOrigins: Set<string>;
   publicBaseUrl: string | undefined;
   initialTime: string | undefined;
   seed: number;
@@ -239,11 +242,27 @@ function resolveConfig(config: LabConfig): ResolvedLabConfig {
     }
   }
 
+  const corsOrigins = new Set<string>();
+  for (const origin of config.corsOrigins ?? []) {
+    const trimmed = origin.trim();
+    if (!trimmed) continue;
+    try {
+      const parsed = new URL(trimmed);
+      if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+        throw new Error(`Invalid corsOrigins entry: ${trimmed}`);
+      }
+      corsOrigins.add(parsed.origin);
+    } catch {
+      throw new Error(`Invalid corsOrigins entry: ${trimmed}`);
+    }
+  }
+
   return {
     restPort,
     authPort,
     host,
     adminToken: config.adminToken,
+    corsOrigins,
     clientId: config.clientId ?? LAB_DEMO_CLIENT_ID,
     clientSecret: config.clientSecret ?? LAB_DEMO_CLIENT_SECRET,
     webhookSecret: config.webhookSecret ?? LAB_DEFAULT_WEBHOOK_SECRET,
@@ -524,12 +543,52 @@ export class LabEmulator {
 
   private registerMiddleware(): void {
     for (const app of [this.restApp, this.authApp]) {
+      app.use("*", async (c, next) => this.corsMiddleware(c, next));
       app.use("*", async (c, next) => this.loggingMiddleware(c, next));
       app.use("*", async (c, next) => this.scenarioMiddleware(c, next));
     }
     this.restApp.use("*", async (c, next) => this.restAuthMiddleware(c, next));
     this.restApp.use("*", async (c, next) => this.adminAuthMiddleware(c, next));
     this.authApp.use("*", async (c, next) => this.adminAuthMiddleware(c, next));
+  }
+
+  /**
+   * Only reflects loopback browser origins when bound to loopback, or exact origins
+   * explicitly configured via corsOrigins. Never uses a wildcard origin.
+   */
+  private allowedCorsOrigin(origin: string): string | null {
+    let parsed: URL;
+    try {
+      parsed = new URL(origin);
+    } catch {
+      return null;
+    }
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
+    if (this.config.corsOrigins.has(parsed.origin)) return parsed.origin;
+    if (isLoopbackHost(this.config.host) && isLoopbackHost(parsed.hostname)) {
+      return parsed.origin;
+    }
+    return null;
+  }
+
+  private async corsMiddleware(c: Context, next: Next): Promise<Response | undefined> {
+    const origin = c.req.header("origin");
+    const allowed = origin ? this.allowedCorsOrigin(origin) : null;
+    if (allowed) {
+      c.header("Access-Control-Allow-Origin", allowed);
+      c.header("Vary", "Origin");
+      c.header("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS");
+      c.header(
+        "Access-Control-Allow-Headers",
+        "Content-Type, Accept, Authorization, x-lab-admin-token"
+      );
+      c.header("Access-Control-Max-Age", "600");
+    }
+    if (c.req.method.toUpperCase() === "OPTIONS") {
+      return c.body(null, 204);
+    }
+    await next();
+    return undefined;
   }
 
   private async loggingMiddleware(c: Context, next: Next): Promise<void> {

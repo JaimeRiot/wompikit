@@ -109,6 +109,14 @@ export default defineConfig({
               },
               link: "/guides/integration-lab",
             },
+            {
+              label: "Sistema de diseño y apariencia",
+              translations: {
+                es: "Sistema de diseño y apariencia",
+                en: "Design system and appearance",
+              },
+              link: "/guides/design-system",
+            },
           ],
         },
         {

@@ -1,19 +1,19 @@
 :root {
-  --wompi-primary: #102a83;
-  --wompi-primary-hover: #0a1e63;
-  --wompi-text: #0e2233;
-  --wompi-text-muted: #5d7180;
-  --wompi-bg: #ffffff;
-  --wompi-input-bg: #ffffff;
-  --wompi-border: #cbd5d8;
-  --wompi-border-focus: #102a83;
-  --wompi-radius: 8px;
-  --wompi-error: #b42318;
-  --wompi-success: #007a55;
-  --wompi-warning: #8a5300;
+  /* Isolated presentation tokens with defaults; override via --wk-* at runtime. */
+  --wompi-primary: var(--wk-primary, #1743a7);
+  --wompi-primary-hover: var(--wk-primary, #143a91);
+  --wompi-text: var(--wk-text, #122338);
+  --wompi-text-muted: var(--wk-text-muted, #526478);
+  --wompi-bg: var(--wk-surface, #ffffff);
+  --wompi-input-bg: var(--wk-surface, #ffffff);
+  --wompi-border: var(--wk-border, #dce4ec);
+  --wompi-border-focus: var(--wk-focus, #2257d5);
+  --wompi-radius: var(--wk-radius-control, 10px);
+  --wompi-error: var(--wk-danger, #b42335);
+  --wompi-success: var(--wk-success, #0e7554);
+  --wompi-warning: var(--wk-warning, #946000);
   --wompi-font:
-    var(--font-archivo, system-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    sans-serif;
+    var(--wk-font-sans, var(--font-archivo, system-ui, -apple-system, "Segoe UI")), sans-serif;
 }
 
 .wompi-card-form {
@@ -161,5 +161,20 @@
   [style*="animation: spin"] {
     /* biome-ignore lint/complexity/noImportantStyles: reduced motion must override the inline animation */
     animation: none !important;
+  }
+}
+
+/* Focus-visible parity and reduced motion (§25) */
+.wompi-card-form :focus-visible,
+.wompi-quick-pay-button:focus-visible {
+  outline: 2px solid var(--wompi-border-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wompi-card-form *,
+  .wompi-quick-pay-button {
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
   }
 }

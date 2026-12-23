@@ -1,0 +1,49 @@
+# Inventario visual — Integration Lab SV Parte II (B0)
+
+**Fecha:** 22 de diciembre de 2026
+**Rama base:** `main` tras PR #36 (`5c2237f`)
+**Propósito:** cumplir UX-01 y la puerta B0 antes de cualquier reestilización. Registra el estado real de todas las superficies de la §15, sus breakpoints, defectos reproducibles y riesgos de compatibilidad. No se afirman capturas que no se hayan generado.
+
+## 1. Línea base funcional
+
+`pnpm lint` (386 archivos, 0 errores), `pnpm typecheck` (24/24), `pnpm build` (17/17; docs 45 páginas), `pnpm test` (21/21 tareas; 38 pruebas del Lab). Todo en verde antes de tocar estilos.
+
+## 2. Inventario por superficie
+
+| Superficie          | Archivos reales                                                                                                                                                                                                                                 | Estado actual                                                                                                                                                                          | Breakpoints detectados                                                                        | Defectos / riesgos                                                                                                                                                                                                                                                        |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Playground          | `apps/playground/src/app/{layout,page,globals.css}`, `components/{CheckoutTab,PaymentLinksTab,TokenizationTab,WebhooksTab,ThreeDsTab,DevModeBadge,icons}.tsx`, `app/mock/payment-link/[id]/page.tsx`, `app/mock/three-ds/page.tsx`, `app/api/*` | 5 pestañas con roles ARIA y navegación por flechas/Home/End; badge de modo; tipografía Archivo vía `next/font/google`; paleta propia en `:root` (`--bg-main`, `--color-primary`, etc.) | `min-width: 520/720/768/900`; `prefers-reduced-motion`                                        | Sin modo oscuro ni selector de tema; tokens distintos a Cloud y a los paquetes; `DevModeBadge` usa estilos en línea y colores fijos; sin editor de apariencia; no hay vista UI del Integration Lab SV; `hero-title` y `panel-title` usan pesos 750 no previstos en §16.2. |
+| Cloud               | `apps/cloud/src/app/{layout,globals.css,page,credentials,links,transactions,subscriptions,reconciliation,cards}`, `components/{CloudShell,DemoBanner,Header,Sidebar,icons}.tsx`, `context/CloudContext.tsx`                                     | Panel demo con banner persistente (`DEMO`), sidebar, header y 7 rutas; paleta propia en `:root` (`--bg-app`, `--color-wompi`, etc.)                                                    | `min-width: 520/640/680/760/768/900/960/1024`; `max-width: 560/760`; `prefers-reduced-motion` | Sin modo oscuro; tokens duplicados e incompatibles con Playground; nombres `--color-wompi` sugieren marca del proveedor (§15.2.4 exige identidad propia); requiere revisión de tablas a 320 px y alternativa textual de gráficos.                                         |
+| Docs                | `apps/docs/astro.config.mjs`, `src/styles/custom.css`, `src/content/docs/{es,en}/**`                                                                                                                                                            | Starlight bilingüe ES/EN, sidebar con 4 grupos, búsqueda Pagefind, 45 páginas generadas                                                                                                | Gobernado por Starlight                                                                       | `custom.css` importa Archivo desde Google Fonts (§16.2: no exigir fuentes descargadas); solo redefine 4 variables `--sl-color-accent*`; sin alineación con tokens `--wk-*` ni modo oscuro explícito del sistema de diseño.                                                |
+| `packages/react`    | `src/styles/wompi-theme.css`; `components/{WompiCardForm,WompiQuickPayButton,WompiRedirectHandler,WompiStatus,WompiThreeDsChallenge}.tsx`                                                                                                       | Estilos scoped bajo `.wompi-*` con prefijo `--wompi-`; sin reglas globales de `body`/`button`/`input`                                                                                  | `max-width: 420`                                                                              | Variables no conectadas al sistema `--wk-*`; sin modo oscuro; sin demostración de estados `loading`/`success`/`error` en catálogo aislado.                                                                                                                                |
+| `packages/checkout` | `src/styles/checkout.css`; `components/{WompiCheckout,CheckoutModal,CheckoutProgress,CheckoutSummary,CartItemList,CouponInput,CustomerForm,ShippingSelector}.tsx`                                                                               | Estilos scoped bajo `.wompi-checkout-*` con prefijo `--wompi-checkout-`; sin reglas globales                                                                                           | `min-width: 768`                                                                              | Variables no conectadas a `--wk-*`; sin modo oscuro; requiere comprobación de stepper móvil y total USD a 320 px.                                                                                                                                                         |
+| Integration Lab SV  | `packages/integration-lab/src/emulator.ts` (`/_lab/checkout/:id` HTML), sin interfaz de panel aún                                                                                                                                               | Backend completo (38 pruebas); checkout simulado HTML con badgel «SIMULACIÓN — NO ES UN PAGO REAL»                                                                                     | `viewport` meta; una sola columna                                                             | Sin panel de escenarios, inspector de solicitudes, transacciones, webhooks, reloj/reset ni configuración (§23). No se puede «visualizar» el trabajo del Lab desde la UI todavía.                                                                                          |
+
+## 3. Riesgos transversales
+
+1. **Duplicidad de tokens:** tres paletas independientes (Playground, Cloud, paquetes) impiden coherencia y tematización en tiempo real (§18.1).
+2. **Sin tema oscuro ni modo sistema** en ninguna superficie excepto variables parciales de Starlight (UX-07).
+3. **Fuente externa:** `custom.css` exige Google Fonts (§16.2).
+4. **Falta el editor «Apariencia»** (§24, UX-08/UX-13) y el panel UI del Lab (§23).
+5. **Sin evidencia de viewport/accesibilidad** a 320/768/1440 px (UX-02/UX-03/UX-06).
+
+## 4. Plan por lotes verificables (§27)
+
+- **B1:** paquete `@wompikit/theme` con tokens `--wk-*`, temas claro/oscuro/sistema, `ThemeConfig` validado, presets, contraste WCAG, exportación JSON/CSS e importación segura.
+- **C1:** modernización de `apps/playground` + vista UI del Lab (C6) + editor «Apariencia» (D1).
+- **C2/C3/C4/C5:** alineación de tokens en Cloud, `packages/react`, `packages/checkout` y Docs, sin cambios de lógica ni de props.
+- **D2/D3:** QA transversal, evidencia y PR.
+
+Cada lote se valida con `pnpm lint`, `pnpm typecheck`, `pnpm build` y `pnpm test`; el estado de cada fase se actualiza en este archivo al completarla.
+
+## 5. Estado final (23 de diciembre de 2026)
+
+| Lote  | Estado                               | Evidencia                                                                                                          |
+| ----- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| B0    | Completado                           | Este inventario                                                                                                    |
+| B1    | Completado                           | `packages/theme/` (tokens `--wk-*`, `.wk-*`, 11 pruebas)                                                           |
+| C1    | Completado                           | `apps/playground` + `SurfaceSwitcher` + `LabPanel` + `AppearanceEditor`                                            |
+| C2–C5 | Completado                           | Alineación de tokens en Cloud, Docs, `packages/react` y `packages/checkout`; 0 selectores globales de elemento     |
+| C6    | Completado                           | Panel UI del Lab conectado a `/_lab/*` con CORS loopback-only                                                      |
+| D1    | Completado                           | Editor «Apariencia» (§24)                                                                                          |
+| D2–D3 | Completado con pendientes declarados | [`qa-report.md`](qa-report.md): comandos, capturas reales, UX-01..UX-15 y auditoría axe/matriz completa pendientes |

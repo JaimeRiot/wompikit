@@ -141,6 +141,10 @@ async function runStart(values: Record<string, CliValue>): Promise<void> {
     ]
       .map((host) => host.trim())
       .filter(Boolean),
+    corsOrigins: envString("LAB_CORS_ORIGINS")
+      ?.split(",")
+      .map((origin) => origin.trim())
+      .filter(Boolean),
     publicBaseUrl: envString("LAB_PUBLIC_BASE_URL"),
     initialTime: stringValue(values["initial-time"]) ?? envString("LAB_INITIAL_TIME"),
     seed: numberValue(values.seed) ?? envInt("LAB_SEED"),

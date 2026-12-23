@@ -20,7 +20,8 @@
     "@wompikit/webhooks": "workspace:*",
     "next": "^16.5.3",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "@wompikit/theme": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
