@@ -1,6 +1,6 @@
 {
   "name": "@wompikit/checkout",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Hosted-style drop-in checkout experience with multi-item cart, coupon engine, and shipping calculator for Wompi Central America",
   "license": "MIT",
   "author": "Jaime Flores <dev@wompikit.dev>",
