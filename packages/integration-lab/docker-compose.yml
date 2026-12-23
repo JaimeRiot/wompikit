@@ -1,0 +1,32 @@
+services:
+  integration-lab:
+    build:
+      context: ../..
+      dockerfile: packages/integration-lab/Dockerfile
+    ports:
+      # Published on loopback only. The container binds 0.0.0.0 internally,
+      # which is why a demo admin token is required for /_lab/* requests.
+      - "127.0.0.1:${LAB_REST_PORT:-4010}:4010"
+      - "127.0.0.1:${LAB_AUTH_PORT:-4011}:4011"
+    environment:
+      LAB_HOST: 0.0.0.0
+      LAB_REST_PORT: "4010"
+      LAB_AUTH_PORT: "4011"
+      LAB_ADMIN_TOKEN: ${LAB_ADMIN_TOKEN:-lab-admin-token-demo}
+      LAB_SEED: ${LAB_SEED:-42}
+      LAB_WEBHOOK_SECRET: ${LAB_WEBHOOK_SECRET:-lab_webhook_secret_demo}
+      LAB_STORE: ${LAB_STORE:-memory}
+      LAB_INITIAL_TIME: ${LAB_INITIAL_TIME:-}
+      LAB_WEBHOOK_URL: ${LAB_WEBHOOK_URL:-}
+      LAB_ALLOWED_WEBHOOK_HOSTS: ${LAB_ALLOWED_WEBHOOK_HOSTS:-}
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:4010/_lab/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 10

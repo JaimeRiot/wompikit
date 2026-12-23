@@ -1,0 +1,6 @@
+{
+  "provider": "wompi-sv",
+  "scenario": "duplicate_webhook",
+  "when": { "method": "POST", "path": "/TransaccionCompra" },
+  "seed": 42
+}

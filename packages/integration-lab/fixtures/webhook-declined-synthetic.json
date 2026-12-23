@@ -1,0 +1,23 @@
+{
+  "IdCuenta": "lab_account_sv",
+  "FechaTransaccion": "2026-12-22T12:00:00.000Z",
+  "Monto": 2.5,
+  "ModuloUtilizado": "PagoNormal",
+  "FormaPagoUtilizada": "PagoNormal",
+  "IdTransaccion": "LAB-TX-EXAMPLE",
+  "ResultadoTransaccion": "ExitosaDeclinada",
+  "CodigoAutorizacion": null,
+  "IdIntentoPago": "LAB-ATT-EXAMPLE",
+  "Cantidad": 1,
+  "EsProductiva": false,
+  "Aplicativo": {
+    "Id": "lab_app",
+    "Nombre": "Integration Lab SV",
+    "Url": null
+  },
+  "EnlacePago": null,
+  "cliente": {
+    "Nombre": "Cliente de ejemplo",
+    "Email": "cliente@example.invalid"
+  }
+}

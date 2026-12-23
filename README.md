@@ -87,6 +87,17 @@ Los paquetes de TypeScript están publicados en npm. Los SDK de PHP y Python se 
 | `@wompikit/cli`         | `pnpm add -D @wompikit/cli`                   | `doctor`, `listen`, `test webhook` y `replay`           |
 | `create-wompikit`       | `pnpm create wompikit`                        | Generador de proyectos base                             |
 
+### Módulo experimental: Integration Lab SV
+
+`@wompikit/integration-lab` es un paquete **privado y experimental** del monorepo (no publicado en npm). Emula localmente la API REST y OAuth de Wompi El Salvador con estado determinista, checkout de simulación y webhooks firmados de prueba. No contacta con Wompi, no mueve dinero real y rechaza credenciales reales. Se inspira en la experiencia local de LocalStack, sin afiliación con LocalStack ni con Wompi.
+
+```bash
+pnpm --filter @wompikit/integration-lab build
+node packages/integration-lab/dist/cli.js start
+```
+
+Consulta el [README del paquete](packages/integration-lab/README.md), la [guía en español](apps/docs/src/content/docs/es/guides/integration-lab.md) o el [registro de implementación](docs/integration-lab/implementation-log.md).
+
 ### SDKs para otros lenguajes
 
 | Lenguaje        | Alcance                                                                                             |
@@ -224,7 +235,8 @@ Los paquetes se organizan en capas con dependencias unidireccionales. Ninguna ap
 ```text
 wompikit/
 ├── packages/    types, core, webhooks, react, checkout, billing, analytics,
-│                fraud-rules, dte, whatsapp, cli, create-wompikit
+│                fraud-rules, dte, whatsapp, cli, create-wompikit,
+│                integration-lab (experimental, privado)
 ├── apps/        docs, playground, cloud, api
 ├── sdks/        php, python
 └── docs/        DEPLOYMENT.md y documentación adicional
@@ -316,6 +328,7 @@ Reconocimiento a quienes han contribuido a WompiKit con reportes, pruebas de rep
 - [Instalación](apps/docs/src/content/docs/es/getting-started/installation.md)
 - [Inicio rápido](apps/docs/src/content/docs/es/getting-started/quickstart.md)
 - [Límites de la API](apps/docs/src/content/docs/es/guides/limitations.md)
+- [Integration Lab SV (experimental)](apps/docs/src/content/docs/es/guides/integration-lab.md)
 - [Despliegue](docs/DEPLOYMENT.md)
 - [Contribución](CONTRIBUTING.md) · [Código de conducta](CODE_OF_CONDUCT.md) · [Seguridad](SECURITY.md)
 
