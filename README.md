@@ -7,8 +7,9 @@
 [![MIT](https://img.shields.io/badge/licencia-MIT-blue)](LICENSE)
 [![Node](https://img.shields.io/badge/Node-22.12%2B-339933)](https://nodejs.org/)
 [![pnpm](https://img.shields.io/badge/pnpm-11.25.0-F69220)](https://pnpm.io/)
+[![Sponsor](https://img.shields.io/github/sponsors/JaimeRiot?label=Patrocinar&logo=github)](https://github.com/sponsors/JaimeRiot)
 
-[Descripción](#descripción-general) · [Inicio rápido](#inicio-rápido) · [Paquetes](#paquetes-y-sdks) · [Ejemplos](#ejemplos-de-uso) · [Límites](#límites-importantes) · [Documentación](#documentación)
+[Descripción](#descripción-general) · [Inicio rápido](#inicio-rápido) · [Paquetes](#paquetes-y-sdks) · [Ejemplos](#ejemplos-de-uso) · [Límites](#límites-importantes) · [Patrocinadores](#patrocinadores) · [Documentación](#documentación)
 
 > **Aviso de independencia:** WompiKit es un proyecto comunitario con licencia MIT. No es un SDK oficial y no cuenta con afiliación ni respaldo de Wompi ni de Bancolombia.
 >
@@ -348,6 +349,22 @@ Reconocimiento a quienes han contribuido a WompiKit con reportes, pruebas de rep
 - [@dgerardoflores](https://github.com/dgerardoflores) (Gerardo Flores): reportes con pruebas de reproducción de los issues #22–#25 y corrección de `VelocityTracker.count()` con marcas de tiempo desordenadas (#30, PR #31).
 - [@edgonzalez24](https://github.com/edgonzalez24) (Tux G.): reporte de #30 y corrección equivalente propuesta en el PR #32 (cerrado como duplicado del PR #31), y reporte de la divergencia de `WompiClientConfig` en la referencia de API (#34).
 
+## Patrocinadores
+
+Puedes financiar el mantenimiento de WompiKit en **[GitHub Sponsors](https://github.com/sponsors/JaimeRiot)**. Es un apoyo voluntario: no cambia la licencia MIT, no concede acceso exclusivo a funciones ni condiciona la hoja de ruta.
+
+Cómo reconocemos a quienes patrocinan:
+
+- **Insignia «Sponsor» de GitHub (automática):** aparece en tu perfil de GitHub y junto a tus comentarios en issues y pull requests del proyecto.
+- **Avatares y perfil en este README:** se listan quienes patrocinan de forma **pública y activa**, con enlace a su perfil, actualizados por GitHub Actions. **Nunca se publican patrocinios privados** ni datos de facturación.
+- **Privacidad bajo tu control:** puedes activar el modo privado en GitHub Sponsors en cualquier momento y tu entrada desaparece en la siguiente sincronización.
+
+Guía completa y política de privacidad: [Patrocinar WompiKit](apps/docs/src/content/docs/es/community/sponsors.md).
+
+<!-- SPONSORS:START -->
+_Aún no hay patrocinios públicos activos. Sé la primera persona en apoyar el proyecto en [GitHub Sponsors](https://github.com/sponsors/JaimeRiot)._
+<!-- SPONSORS:END -->
+
 ## Documentación
 
 - [Guía de inicio](apps/docs/src/content/docs/es/index.mdx)
@@ -357,7 +374,7 @@ Reconocimiento a quienes han contribuido a WompiKit con reportes, pruebas de rep
 - [Integration Lab SV (experimental)](apps/docs/src/content/docs/es/guides/integration-lab.md)
 - [Sistema de diseño y apariencia](apps/docs/src/content/docs/es/guides/design-system.md)
 - [Despliegue](docs/DEPLOYMENT.md)
-- [Contribución](CONTRIBUTING.md) · [Código de conducta](CODE_OF_CONDUCT.md) · [Seguridad](SECURITY.md)
+- [Contribución](CONTRIBUTING.md) · [Patrocinar WompiKit](apps/docs/src/content/docs/es/community/sponsors.md) · [Código de conducta](CODE_OF_CONDUCT.md) · [Seguridad](SECURITY.md)
 
 ## Licencia
 
@@ -375,5 +392,6 @@ WompiKit is an independent, MIT-licensed community toolkit for integrating **Wom
 - Community SDKs for PHP (8.1+) and Python (3.9+) are available from this repository.
 - El Salvador only. See the [limitations](apps/docs/src/content/docs/en/guides/limitations.md) before going live.
 - Community contributors are acknowledged in [Agradecimientos](#agradecimientos).
+- Maintenance funding is available via [GitHub Sponsors](https://github.com/sponsors/JaimeRiot); public sponsors are listed in [Patrocinadores](#patrocinadores) and described in the [sponsor guide](apps/docs/src/content/docs/en/community/sponsors.md).
 
 Licensed under [MIT](LICENSE).

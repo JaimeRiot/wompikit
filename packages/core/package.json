@@ -4,6 +4,10 @@
   "description": "Production-grade TypeScript SDK for Wompi Central America REST API with OAuth2 mutex, exponential retry, and idempotency",
   "license": "MIT",
   "author": "Jaime Flores <dev@wompikit.dev>",
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/JaimeRiot"
+  },
   "sideEffects": false,
   "type": "module",
   "main": "./dist/index.cjs",

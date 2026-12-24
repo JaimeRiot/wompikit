@@ -4,6 +4,10 @@
   "description": "Componentes y hooks React modernos para pagos con Wompi Centroamérica (El Salvador)",
   "license": "MIT",
   "author": "Jaime Flores <dev@wompikit.dev>",
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/JaimeRiot"
+  },
   "sideEffects": [
     "**/*.css"
   ],

@@ -150,6 +150,11 @@ export default defineConfig({
               link: "/community/contributing",
             },
             {
+              label: "Patrocinadores",
+              translations: { es: "Patrocinadores", en: "Sponsors" },
+              link: "/community/sponsors",
+            },
+            {
               label: "Código de Conducta",
               translations: { es: "Código de Conducta", en: "Code of Conduct" },
               link: "/community/code-of-conduct",

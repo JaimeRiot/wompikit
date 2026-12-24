@@ -1,0 +1,66 @@
+name: Sponsors
+
+on:
+  schedule:
+    # Every day at 06:30 UTC; runs on the default branch.
+    - cron: "30 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sponsors-update
+  cancel-in-progress: false
+
+jobs:
+  update-sponsors:
+    name: Update public sponsors list
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js (22 LTS)
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Update README sponsors block
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SPONSORS_TOKEN: ${{ secrets.SPONSORS_TOKEN }}
+        run: node .github/scripts/update-sponsors.mjs
+
+      - name: Open pull request if the list changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet README.md; then
+            echo "No sponsors changes to commit."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -B chore/sponsors-list
+          git add README.md
+          git commit -m "chore(sponsors): update public sponsors list"
+
+          # chore/sponsors-list is owned exclusively by this workflow.
+          git push --force origin chore/sponsors-list
+
+          if [ -z "$(gh pr list --head chore/sponsors-list --state open --json number --jq '.[].number')" ]; then
+            gh pr create \
+              --base main \
+              --head chore/sponsors-list \
+              --title "chore(sponsors): actualizar listado público de patrocinadores" \
+              --body "Actualización automática del bloque \`SPONSORS\` en \`README.md\` desde GitHub Sponsors (solo patrocinios públicos activos)."
+          else
+            echo "Pull request for chore/sponsors-list already open; branch updated."
+          fi

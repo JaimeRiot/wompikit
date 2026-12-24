@@ -4,6 +4,10 @@
   "description": "TypeScript type definitions for Wompi Central America API and WompiKit",
   "license": "MIT",
   "author": "Jaime Flores <dev@wompikit.dev>",
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/JaimeRiot"
+  },
   "sideEffects": false,
   "type": "module",
   "main": "./dist/index.cjs",

@@ -4,6 +4,10 @@
   "description": "Hosted-style drop-in checkout experience with multi-item cart, coupon engine, and shipping calculator for Wompi Central America",
   "license": "MIT",
   "author": "Jaime Flores <dev@wompikit.dev>",
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/JaimeRiot"
+  },
   "sideEffects": [
     "**/*.css"
   ],

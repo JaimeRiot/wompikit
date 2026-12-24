@@ -5,6 +5,10 @@
   "description": "SDK comunitario y herramientas para integrar pagos con Wompi El Salvador",
   "license": "MIT",
   "author": "Jaime Flores <dev@wompikit.dev>",
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/JaimeRiot"
+  },
   "engines": {
     "node": "^22.12.0 || ^24.0.0 || >=26.0.0",
     "pnpm": ">=11.0.0"
