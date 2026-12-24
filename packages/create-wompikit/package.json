@@ -4,6 +4,10 @@
   "description": "Interactive scaffolding CLI to create modern Wompi payments projects in seconds",
   "license": "MIT",
   "author": "Jaime Flores <dev@wompikit.dev>",
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/JaimeRiot"
+  },
   "sideEffects": false,
   "type": "module",
   "bin": {

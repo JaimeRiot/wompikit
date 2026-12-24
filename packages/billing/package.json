@@ -4,6 +4,10 @@
   "description": "Production-grade SaaS billing, subscriptions lifecycle, proration, and dunning engine for Wompi Central America",
   "license": "MIT",
   "author": "Jaime Flores <dev@wompikit.dev>",
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/JaimeRiot"
+  },
   "sideEffects": false,
   "type": "module",
   "main": "./dist/index.js",

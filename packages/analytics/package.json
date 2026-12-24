@@ -4,6 +4,10 @@
   "description": "Financial analytics, SaaS revenue metrics (MRR/ARR/Churn/LTV), cohort retention matrix, and Wompi settlement reconciliation engine",
   "license": "MIT",
   "author": "Jaime Flores <dev@wompikit.dev>",
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/JaimeRiot"
+  },
   "sideEffects": false,
   "type": "module",
   "main": "./dist/index.js",

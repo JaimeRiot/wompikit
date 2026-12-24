@@ -4,6 +4,10 @@
   "description": "Cryptographic webhook validator and typed event parser for Wompi Central America payments with replay protection",
   "license": "MIT",
   "author": "Jaime Flores <dev@wompikit.dev>",
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/JaimeRiot"
+  },
   "sideEffects": false,
   "type": "module",
   "main": "./dist/index.cjs",

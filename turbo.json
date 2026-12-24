@@ -1,6 +1,13 @@
 {
   "$schema": "https://turbo.build/schema.json",
   "ui": "tui",
+  "globalPassThroughEnv": [
+    "GITHUB_TOKEN",
+    "GH_TOKEN",
+    "SPONSORS_TOKEN",
+    "SPONSORS_LOGIN",
+    "README_PATH"
+  ],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
