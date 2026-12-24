@@ -1,5 +1,11 @@
 # @wompikit/dte
 
+## 0.1.3
+
+### Patch Changes
+
+- 6c8f009: Se añade el campo `funding` con el enlace de GitHub Sponsors (`https://github.com/sponsors/JaimeRiot`) para habilitar el botón de patrocinio en npm y en `npm fund`. Solo metadatos: el código, las dependencias y la licencia MIT no cambian.
+
 ## 0.1.2
 
 ### Patch Changes

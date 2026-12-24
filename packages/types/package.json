@@ -1,6 +1,6 @@
 {
   "name": "@wompikit/types",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "TypeScript type definitions for Wompi Central America API and WompiKit",
   "license": "MIT",
   "author": "Jaime Flores <dev@wompikit.dev>",
