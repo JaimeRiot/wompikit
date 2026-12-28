@@ -35,9 +35,9 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@hono/node-server": "^2.1.13",
+    "@hono/node-server": "^2.2.0",
     "@wompikit/webhooks": "workspace:*",
-    "hono": "^5.0.3",
+    "hono": "^5.0.5",
     "zod": "^4.6.7"
   },
   "optionalDependencies": {

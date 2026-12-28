@@ -16,7 +16,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@hono/node-server": "^2.1.13",
+    "@hono/node-server": "^2.2.0",
     "@wompikit/analytics": "workspace:*",
     "@wompikit/billing": "workspace:*",
     "@wompikit/core": "workspace:*",
@@ -24,7 +24,7 @@
     "@wompikit/webhooks": "workspace:*",
     "better-sqlite3": "^13.2.0",
     "drizzle-orm": "^0.45.4",
-    "hono": "^5.0.3",
+    "hono": "^5.0.5",
     "jsonwebtoken": "^9.0.2",
     "nanoid": "^6.0.2",
     "zod": "^4.6.7"
